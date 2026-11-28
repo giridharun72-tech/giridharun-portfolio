@@ -291,16 +291,29 @@ export const INTERNSHIP: InternshipRecord = {
   remarks: 'Demonstrated strong dedication, technical skills, and a positive learning attitude throughout the internship.',
   certificateImage: '/assets/codtech.jpg',
   repos: [
-    // Paste your exact CODTE... GitHub repository URLs below:
     {
-      label: 'Task 1 — C++ Repository',
-      url: 'https://github.com/giridharun72-tech?tab=repositories', // e.g., https://github.com/giridharun72-tech/CODTECH-Task-1
+      label: 'Task 1 — IoT Implementation',
+      url: 'https://github.com/giridharun72-tech/CODTECH-IT-Task1',
       language: 'C++',
+      description: 'Embedded IoT firmware and hardware interfacing task developed during the Codtech IT Solutions internship.', // TODO: Replace with exact Task 1 topic
     },
     {
-      label: 'Task 2 — C++ Repository',
-      url: 'https://github.com/giridharun72-tech?tab=repositories', // e.g., https://github.com/giridharun72-tech/CODTECH-Task-2
+      label: 'Task 2 — IoT Implementation',
+      url: 'https://github.com/giridharun72-tech/CODTECH-IT-Task2',
       language: 'C++',
+      description: 'Microcontroller sensor integration and automation logic built as part of the IoT internship track.', // TODO: Replace with exact Task 2 topic
+    },
+    {
+      label: 'Task 3 — Gas Leakage Monitor',
+      url: 'https://github.com/giridharun72-tech/Task-3-Gas-Leakage-Monitor',
+      language: 'C++',
+      description: 'Real-time IoT gas leakage detection and safety alert system monitoring hazardous levels with instant threshold alerts.',
+    },
+    {
+      label: 'Task 4 — IoT Implementation',
+      url: 'https://github.com/giridharun72-tech/CODTECH-IT-Task4',
+      language: 'C++',
+      description: 'Final IoT internship deliverable covering end-to-end embedded system design and testing.', // TODO: Replace with exact Task 4 topic
     },
   ],
 };

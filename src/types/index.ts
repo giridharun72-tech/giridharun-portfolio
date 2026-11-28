@@ -51,6 +51,7 @@ export interface InternshipRepo {
   label: string;
   url: string;
   language?: string;
+  description: string;
 }
 
 export interface InternshipRecord {

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, Cpu } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Cpu, Maximize2, Minimize2 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import type { Project } from '../../types';
 import { useTheme } from '../../context/ThemeContext';
@@ -16,17 +16,25 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { isDark } = useTheme();
   const [activeMediaIdx, setActiveMediaIdx] = useState(0);
   const [failedIndices, setFailedIndices] = useState<Record<number, boolean>>({});
+  const [isFullSize, setIsFullSize] = useState(false);
 
-  // Reset media index and error state whenever project changes
+  // Reset media index, error state, and full-size zoom whenever project changes
   useEffect(() => {
     setActiveMediaIdx(0);
     setFailedIndices({});
+    setIsFullSize(false);
   }, [project]);
 
   // Handle ESC key press & body scroll locking
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        if (isFullSize) {
+          setIsFullSize(false);
+        } else {
+          onClose();
+        }
+      }
     };
     if (project) {
       window.addEventListener('keydown', handleKeyDown);
@@ -36,7 +44,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = '';
     };
-  }, [project, onClose]);
+  }, [project, isFullSize, onClose]);
 
   const handleBackdrop = useCallback(
     (e: React.MouseEvent) => {
@@ -140,39 +148,64 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {/* 16:9 Multi-Media Gallery Showcase */}
               {mediaList.length > 0 && (
                 <div className="space-y-2.5">
-                  {/* Pill Tabs when project has multiple media items */}
-                  {mediaList.length > 1 && (
+                  {/* Pill Tabs + View Full Size Toggle */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      {mediaList.map((item, idx) => {
-                        const isActive = idx === activeMediaIdx;
-                        return (
-                          <button
-                            key={item.label}
-                            type="button"
-                            onClick={() => setActiveMediaIdx(idx)}
-                            className={`text-[11px] font-mono px-3 py-1 rounded-full border transition-all duration-200 cursor-pointer ${
-                              isActive
-                                ? isDark
-                                  ? 'bg-white text-zinc-950 border-white font-semibold shadow-sm'
-                                  : 'bg-zinc-950 text-white border-zinc-950 font-semibold shadow-sm'
-                                : isDark
-                                ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25'
-                                : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:text-black hover:border-black/25'
-                            }`}
-                          >
-                            {item.label}
-                          </button>
-                        );
-                      })}
+                      {mediaList.length > 1 &&
+                        mediaList.map((item, idx) => {
+                          const isActive = idx === activeMediaIdx;
+                          return (
+                            <button
+                              key={item.label}
+                              type="button"
+                              onClick={() => setActiveMediaIdx(idx)}
+                              className={`text-[11px] font-mono px-3 py-1 rounded-full border transition-all duration-200 cursor-pointer ${
+                                isActive
+                                  ? isDark
+                                    ? 'bg-white text-zinc-950 border-white font-semibold shadow-sm'
+                                    : 'bg-zinc-950 text-white border-zinc-950 font-semibold shadow-sm'
+                                  : isDark
+                                  ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25'
+                                  : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:text-black hover:border-black/25'
+                              }`}
+                            >
+                              {item.label}
+                            </button>
+                          );
+                        })}
                     </div>
-                  )}
 
-                  {/* 16:9 Viewport Container */}
+                    {!isMediaFailed && activeMedia && activeMedia.type === 'image' && (
+                      <button
+                        type="button"
+                        onClick={() => setIsFullSize(true)}
+                        className={`inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+                          isDark
+                            ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25'
+                            : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:text-black hover:border-black/25'
+                        }`}
+                      >
+                        <Maximize2 className="h-3 w-3" />
+                        <span>View Full Size</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* 16:9 Centered Studio Showcase Container */}
                   <div
-                    className={`relative aspect-video w-full rounded-xl overflow-hidden border transition-colors ${
-                      isDark ? 'border-white/10 bg-[#09090B]' : 'border-black/10 bg-zinc-100'
+                    className={`relative aspect-video w-full rounded-xl overflow-hidden border flex items-center justify-center p-2 transition-colors ${
+                      isDark ? 'border-white/10 bg-[#09090B]' : 'border-black/10 bg-zinc-950'
                     }`}
                   >
+                    {/* Subtle Ambient Dark Studio Vignette */}
+                    <div
+                      className="pointer-events-none absolute inset-0 z-10"
+                      style={{
+                        background:
+                          'radial-gradient(ellipse at center, transparent 58%, rgba(9, 9, 11, 0.7) 100%)',
+                      }}
+                    />
+
                     <AnimatePresence mode="wait">
                       <motion.div
                         key={`${project.id}-${activeMediaIdx}`}
@@ -180,7 +213,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.28, ease: STUDIO_EASE }}
-                        className="w-full h-full flex items-center justify-center"
+                        className="relative w-full h-full flex items-center justify-center"
                       >
                         {!isMediaFailed && activeMedia ? (
                           activeMedia.type === 'video' ? (
@@ -193,7 +226,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                               onError={() =>
                                 setFailedIndices((prev) => ({ ...prev, [activeMediaIdx]: true }))
                               }
-                              className="w-full h-full object-cover"
+                              className="max-w-full max-h-full w-full h-full object-contain rounded-lg"
                             />
                           ) : (
                             <img
@@ -201,29 +234,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                               alt={`${project.title} — ${activeMedia.label}`}
                               loading="lazy"
                               decoding="async"
+                              onClick={() => setIsFullSize(true)}
                               onError={() =>
                                 setFailedIndices((prev) => ({ ...prev, [activeMediaIdx]: true }))
                               }
-                              className="w-full h-full object-cover"
+                              className="max-w-full max-h-full w-full h-full object-contain rounded-lg cursor-zoom-in"
                             />
                           )
                         ) : (
                           /* Minimalist Dark Fallback Placeholder */
-                          <div className="flex flex-col items-center justify-center text-center p-6 space-y-2 select-none">
-                            <div
-                              className={`p-3 rounded-full border mb-1 ${
-                                isDark
-                                  ? 'border-white/10 bg-white/[0.03] text-zinc-400'
-                                  : 'border-black/10 bg-white text-zinc-600'
-                              }`}
-                            >
+                          <div className="relative z-20 flex flex-col items-center justify-center text-center p-6 space-y-2 select-none">
+                            <div className="p-3 rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 mb-1">
                               <Cpu className="h-6 w-6" />
                             </div>
-                            <span
-                              className={`font-mono text-xs uppercase tracking-wider font-semibold ${
-                                isDark ? 'text-zinc-300' : 'text-zinc-700'
-                              }`}
-                            >
+                            <span className="font-mono text-xs uppercase tracking-wider font-semibold text-zinc-300">
                               {activeMedia?.label || 'Hardware Build Showcase'}
                             </span>
                             <span className="text-[12px] text-zinc-500 max-w-sm">
@@ -352,6 +376,48 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </button>
             </div>
           </motion.div>
+
+          {/* Full-Size Lightbox Overlay */}
+          <AnimatePresence>
+            {isFullSize && activeMedia && activeMedia.type === 'image' && (
+              <motion.div
+                key="fullsize-lightbox"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setIsFullSize(false);
+                }}
+                className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-black/95 backdrop-blur-lg p-4 sm:p-8 cursor-zoom-out"
+              >
+                <div className="absolute top-4 right-4 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsFullSize(false)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:bg-white/20 transition-colors cursor-pointer"
+                  >
+                    <Minimize2 className="h-3.5 w-3.5" />
+                    <span>Exit Full Size</span>
+                  </button>
+                </div>
+                <motion.img
+                  initial={{ scale: 0.92, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.92, opacity: 0 }}
+                  transition={{ type: 'spring', damping: 25, stiffness: 280 }}
+                  src={activeMedia.src}
+                  alt={`${project.title} — ${activeMedia.label}`}
+                  className="max-w-full max-h-[85vh] object-contain rounded-xl border border-white/10 shadow-2xl"
+                />
+                {activeMedia.caption && (
+                  <p className="mt-4 text-xs font-mono text-zinc-400 text-center max-w-2xl">
+                    {activeMedia.caption}
+                  </p>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       )}
     </AnimatePresence>,

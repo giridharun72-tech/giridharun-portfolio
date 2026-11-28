@@ -128,33 +128,55 @@ export default function Internship() {
                   <span className="block font-mono text-[11px] tracking-widest text-zinc-500 uppercase mb-3">
                     // INTERNSHIP CODE &amp; DELIVERABLES
                   </span>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {INTERNSHIP.repos.map((repo) => (
                       <a
                         key={repo.label}
                         href={repo.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-[12px] font-medium transition-all duration-200 ${
+                        className={`group/repo flex flex-col justify-between gap-2.5 rounded-xl border p-4 transition-all duration-200 ${
                           isDark
-                            ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white'
-                            : 'border-black/10 bg-black/[0.03] text-zinc-800 hover:border-black/25 hover:bg-black/[0.06] hover:text-black'
+                            ? 'bg-[#09090B]/60 border-white/10 hover:border-white/25 hover:bg-[#09090B]/90'
+                            : 'bg-white/80 border-black/10 hover:border-black/25 hover:bg-white shadow-xs'
                         }`}
                       >
-                        <GithubIcon className="h-3.5 w-3.5 shrink-0" />
-                        <span>{repo.label}</span>
-                        {repo.language && (
-                          <span
-                            className={`font-mono text-[10px] px-1.5 py-0.5 rounded border ${
-                              isDark
-                                ? 'border-white/10 bg-white/[0.04] text-zinc-400'
-                                : 'border-black/10 bg-white text-zinc-600'
-                            }`}
-                          >
-                            {repo.language}
-                          </span>
-                        )}
-                        <ExternalLink className="h-3 w-3 opacity-60 shrink-0" />
+                        {/* Top row: Github icon + bold task label on left, language pill + ExternalLink on right */}
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2 min-w-0">
+                            <GithubIcon className={`h-4 w-4 shrink-0 ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`} />
+                            <span
+                              className={`text-[13px] font-semibold truncate transition-colors ${
+                                isDark ? 'text-zinc-100 group-hover/repo:text-white' : 'text-zinc-900 group-hover/repo:text-black'
+                              }`}
+                            >
+                              {repo.label}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            {repo.language && (
+                              <span
+                                className={`font-mono text-[10px] px-1.5 py-0.5 rounded border ${
+                                  isDark
+                                    ? 'border-white/10 bg-white/[0.04] text-zinc-400'
+                                    : 'border-black/10 bg-black/[0.03] text-zinc-600'
+                                }`}
+                              >
+                                {repo.language}
+                              </span>
+                            )}
+                            <ExternalLink
+                              className={`h-3.5 w-3.5 transition-transform duration-200 group-hover/repo:translate-x-0.5 group-hover/repo:-translate-y-0.5 ${
+                                isDark ? 'text-zinc-500 group-hover/repo:text-zinc-200' : 'text-zinc-400 group-hover/repo:text-black'
+                              }`}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Bottom row: Concise description */}
+                        <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                          {repo.description}
+                        </p>
                       </a>
                     ))}
                   </div>

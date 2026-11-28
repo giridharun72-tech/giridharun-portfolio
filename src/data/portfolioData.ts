@@ -81,14 +81,7 @@ export const PROJECTS: Project[] = [
     badge: 'SIH Internal College Round · Competed among 50 teams',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
-    media: [
-      {
-        label: 'System Architecture',
-        src: '/assets/projects/mine-architecture.jpg',
-        type: 'image',
-        caption: 'Offline LoRa multi-node subterranean deformation & early warning telemetry architecture',
-      },
-    ],
+    media: [],
     stack: ['LoRa Telemetry', 'Dual-Axis Pendulum Inclinometer', 'MEMS Inclinometers', 'Telescopic Jointmeters'],
     summary: 'Offline, multi-node structural subsidence and early warning network for underground mining safety without relying on external internet infrastructure.',
     highlights: [
@@ -301,7 +294,7 @@ export const INTERNSHIP: InternshipRecord = {
     {
       label: 'Task 2 — IoT Weather Station Protocols',
       url: 'https://github.com/giridharun72-tech/CODTECH-IT-Task2',
-      wokwiUrl: '', // TODO: Paste Task 2 Wokwi live project URL here
+      wokwiUrl: 'https://wokwi.com/projects/466592433088880641',
       language: 'C++',
       description: 'ESP32 environmental telemetry node sampling a DHT22 sensor (GPIO 15) and streaming live readings to an I2C 16x2 LCD (GPIO 21/22) and UART serial logs.',
     },

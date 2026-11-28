@@ -1,75 +1,99 @@
 %PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Catalog /Pages 2 0 R >>
+<<
+/F1 2 0 R /F2 3 0 R /F3 4 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
+>>
 endobj
 5 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/Contents 10 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
 endobj
 6 0 obj
-<< /Length 4256 >>
+<<
+/Contents 11 0 R /MediaBox [ 0 0 612 792 ] /Parent 9 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
+>>
+endobj
+7 0 obj
+<<
+/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+>>
+endobj
+8 0 obj
+<<
+/Author (\(anonymous\)) /CreationDate (D:20261128095402+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261128095402+05'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (\(anonymous\)) /Trapped /False
+>>
+endobj
+9 0 obj
+<<
+/Count 2 /Kids [ 5 0 R 6 0 R ] /Type /Pages
+>>
+endobj
+10 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 3204
+>>
 stream
-BT /F2 20 Tf 50 745 Td (GIRIDHARUN S) Tj ET
-BT /F2 10 Tf 50 730 Td (B.E. Electronics & Communication Engineering  |  Embedded Systems & IoT) Tj ET
-BT /F1 8.5 Tf 50 715 Td (Email: giridharun72@gmail.com  |  Phone: +91 8508277981  |  Location: Karur, Tamil Nadu, India) Tj ET
-BT /F1 8.5 Tf 50 703 Td (GitHub: https://github.com/giridharun72-tech  |  Portfolio: https://giridharun-portfolio.vercel.app) Tj ET
-50 694 m 562 694 l S
-BT /F2 11 Tf 50 680 Td (PROFESSIONAL SUMMARY) Tj ET
-BT /F1 8.5 Tf 50 666 Td (B.E. Electronics & Communication Engineering student specializing in end-to-end hardware-to-cloud systems,) Tj ET
-BT /F1 8.5 Tf 50 655 Td (analog closed-loop circuits, embedded microcontrollers, and full-stack software architectures.) Tj ET
-BT /F2 11 Tf 50 638 Td (EDUCATION) Tj ET
-BT /F2 9.5 Tf 50 624 Td (B.E. Electronics & Communication Engineering - M. Kumarasamy College of Engineering (Autonomous)) Tj ET
-BT /F1 8.5 Tf 50 612 Td (Anna University Affiliated | NAAC A Grade & NBA Accredited | 2024 - 2028 | Karur, Tamil Nadu) Tj ET
-BT /F2 8.5 Tf 50 601 Td (Cumulative CGPA: 8.18 / 10.0 (Semester 1: 8.24 CGPA, Semester 2: 8.12 CGPA)) Tj ET
-BT /F1 8.5 Tf 50 590 Td (HSC: 81.3% (Cheran Matric HSS)  |  SSLC: 86.8% (Cheran Matric HSS)) Tj ET
-BT /F2 11 Tf 50 573 Td (HONORS & AWARDS) Tj ET
-BT /F2 9 Tf 50 559 Td (1st Prize Winner - WHIZZHACK 26 National Mega Tech Hackathon (Hardware Track)) Tj ET
-BT /F1 8.5 Tf 50 548 Td (Dept. of ECE, Erode Sengunthar Engineering College (Autonomous) - Built MilkScan AI in 12-hour sprint) Tj ET
-BT /F2 9 Tf 50 535 Td (Top 50 Selection - Smart India Hackathon (SIH) Internal Round (Autonomous Mine Warning Network)) Tj ET
-BT /F2 11 Tf 50 518 Td (EXPERIENCE) Tj ET
-BT /F2 9.5 Tf 50 504 Td (Internet of Things (IoT) Intern - Codtech IT Solutions (Remote)) Tj ET
-BT /F1 8.5 Tf 50 493 Td (Duration: 10 June 2026 - 08 July 2026 (4 Weeks)  |  Credential ID: CITS4432) Tj ET
-BT /F1 8.5 Tf 50 482 Td (- Developed embedded IoT sensor arrays and cloud integration pipelines under ISO 9001:2015 standards.) Tj ET
-BT /F2 11 Tf 50 465 Td (KEY ENGINEERING PROJECTS) Tj ET
-BT /F2 9 Tf 50 451 Td (Autonomous Mine Subsidence Deformation & Early Warning System (SIH Top 50)) Tj ET
-BT /F1 8.5 Tf 50 440 Td (- Offline RF LoRa telemetry mesh for subterranean strata deformation monitoring with sub-mm accuracy.) Tj ET
-BT /F2 9 Tf 50 426 Td (MilkScan AI (ECOMilk System) - Real-Time Dairy Adulteration Tester (1st Prize Winner)) Tj ET
-BT /F1 8.5 Tf 50 415 Td (- Multi-sensor edge screening system evaluating milk quality, impedance, and adulterants on-device.) Tj ET
-BT /F2 9 Tf 50 401 Td (SeedVault - Bio-Preservation Chamber & Longevity Predictor (Indian Patent Form 2)) Tj ET
-BT /F1 8.5 Tf 50 390 Td (- Closed-loop Peltier & PID thermal regulation with mathematical Harrington Rule longevity forecasting.) Tj ET
-BT /F2 9 Tf 50 376 Td (100% Analog Temperature-Controlled 12V Fan Speed Regulator (Zero Microcontroller)) Tj ET
-BT /F1 8.5 Tf 50 365 Td (- Pure analog closed-loop PWM using LM35, LM358 op-amp comparator, and IRFZ44N MOSFET stage.) Tj ET
-BT /F2 9 Tf 50 351 Td (SmartBus - Real-Time Public Transit Tracking & Seat Booking Platform) Tj ET
-BT /F1 8.5 Tf 50 340 Td (- Full-stack enterprise Java & Spring Boot application with geospatial Haversine arrival algorithm.) Tj ET
-BT /F2 11 Tf 50 323 Td (TECHNICAL SKILLS) Tj ET
-BT /F2 8.5 Tf 50 310 Td (Microcontrollers & Hardware: ) Tj /F1 8.5 Tf (ESP32, Arduino Uno, Raspberry Pi, LoRa, STM32, Breadboard Circuitry) Tj ET
-BT /F2 8.5 Tf 50 298 Td (Sensors & Power Electronics: ) Tj /F1 8.5 Tf (LM35, LM358 Op-Amp, NE555 PWM, IRFZ44N MOSFET, SHT30-D, Buck Converters) Tj ET
-BT /F2 8.5 Tf 50 286 Td (Programming & Software: ) Tj /F1 8.5 Tf (C, Embedded C, Python, Java, SQL, HTML/CSS, JavaScript, TypeScript) Tj ET
-BT /F2 8.5 Tf 50 274 Td (Platforms, Cloud & Tools: ) Tj /F1 8.5 Tf (Spring Boot, Flask, React, Tailwind CSS, Git/GitHub, Render Cloud, REST APIs) Tj ET
-BT /F2 11 Tf 50 257 Td (CERTIFICATIONS) Tj ET
-BT /F1 8.5 Tf 50 244 Td (- NPTEL Elite: Programming in Java (Score: 60%) - IIT Kharagpur / Ministry of Education, Govt. of India) Tj ET
-BT /F1 8.5 Tf 50 232 Td (- Embedded Systems & Robotics Certification - Top Engineers India in association with IIT Madras RP event) Tj ET
-endstream
+Gau0E?!#cO&q/qEeB9UXO<%!&r/lD1@ncC1J7CU]3B=aZV6\lDX'='/K(0h0r17X06O"k])srOdZ9IPShl9m\m6_+>i4EKh!M$7Lm?nK6!36S(]ljoeF-s*?r\u=pnY%mV#;?G[&8)5t*4.f`0GsK@n_EI,h#Za3i+,j$Q]=42AaoCEJ=o8J%buDlhTqLoe+<,#dj7D#@.cU_I\i*R4S\^G&,(dRnq5i42&N\fH81gLGD6Xm_?S`M^^p=;-g.]ulutanE-0O"[UCX>[TZ6D)`WM-b-FA)Qs$R;9P)?mU?44bH^JD\9G1#Ag)5g:nR/4pE!U*1&?X$Zp]aL`(59n.3t)8O.-6mF>G_cg#l^$"N/Mk\1&uO=d=$9A3$.lL$p2@70Gk8tB0UlR]$MM"=N1MLZD?tt-54[rI`H>a28/nSdndD'`nP.0Hb?,=.r@4;E7MZk*M[;S4Khn=60H:S]_eqo,KD+>6q>_T:Qt<`G'-sZYs,:+q7.()%Xe'=TKO:fI")G!o;E<4LB/s`+%Z-B#,0pkpRqZjU)2]*qCdrO;:?&335hLuc_5j,q-tDE6/&GsrQg^VdB,S@SQgO*er)G6-o.Zf@G),;8dJ*&eE.]&?QY78X/*m;@BSL4-+i(r#R3!>Cq/EI@KKTH=@rdi,elcb\D;EafqO^if,tC:LGet#J,S!o2s:B-ZE+R&-Q##lZ9(9RWh[]5`V:G^g]"GRC&aGC\3>d("!8!r\:.?YU!qoJmUoY9RSM-]B9Vj*U(=U+]Ip[9HAtid*:<pmVoaD5FE5DY_VmZr^3f;1Bsd(.*fP5>E2bsU<YtE.>V2?K(Xn9JAhk-,WXLIoj2(Yf)j\O<#FEmn$pD,1MU&(L%i1?B3(:_`q0gkKK5P0Qca_7MQuaV'Ju*-e^c=D=p0cmr@V</BHLMlcA`YY(2:!keL".frnt-id_bkL+5K_AXQj?^)ZpnRP7(LJF-V@MPQH3N.$H'h'QO-?[aFfCVoPs<8R:,0sK?m:8*WV8_mV[q$ku!jJP5!9.HXUCi=%WckZjX_:7d999`Hfe37u-\FmD3FQd=X+;k)Oe-`m]lln:=A;ik]BAb>9>9GjkmgOc")(RMmS?1V$r!]_ZJ+=k2Sd0_dlnKMHSKiDE2)JkLbqUa7Itmgu?iM]I1R=q]<,_WgrBH_W`$IS^<^h[!XI4,962W$N+(*F,U2-Df'`<0ecN*6XR?+ma_JQ5R1[U$:1]3"-^g[qgIIJ?-paOR";^6<4B8>>caQ)4E-Z'UYTE4-4.EPeM^.dSNcYV:rc-kZMD<&_fW.!L],+Wqq=Bf,lo-ij<*f`W"p&Eg0-=M@:!<FO-STHS?k-d]b//0nccu@bo2:&A5YAX7ul3DK<R&bYVKIR`.5YE5GqFE%W3`6">q69Og-?Ef9!kKKF(\+B6Pfs,1Pi,^_171Q9k!NIVo3'P4q0]8HSgo/&mAP?rRK8dh6jdN(.YZkm!&6nslZT#(*IFE0edWpmZM;[,eWJ-FE'>ShV-a+=V8GAmiJU_";a)<`S-[S?jL5nd\o)[d%us$HLtV*kbEpi8RqqXo4uq=%&(-T'4mEr?4?TQRCE%Hf:V@AHtD%h[s-M/M3hXF,.iU,8*L=&Z0TnsB^oGa;jVA5%Z]R-!C#@T=9e`W_*/3DVmb'.qB`"SU@,#ndi\Wi:ofUK=;g+%TG<Q/F6T&MQcg&raAZjG[6ds+CLYFULT]/raGj6=+?"N/:h8EcIi]$\GLGAle.:4iDM$@F6*=Rg&B0&7OQliY!)jAkSqVSN(T3D\:P((C:qYPq3c2$]!`(L\mfj7;8b+`5)%jc`d*;-,i[#G(c61AqdI#(t4Fq0#;2Gf%^Gt6=[lBX#(g5$!46_7YCQGjOJ$&\f:>]d:bJUOK`,YdX5"c(aa3MFJa.LD&V3ISDW><-R0!4F?5%tmYXhA'qmJYW3Nnr2p%YJ:^3,L:b%5($Hl;!h4i2^J4%s)),J?()Uh$;NcfZQR%;*K8ViY==p\RlJW#R@^DfM^N/R[=U$Do8-BXfS9oQMQraK8<#c(;R,*d,PX!T6jAQh\`&P4C=i[pkI9-Os/(2IIiK]+YQ*+P"OiTtcX"Q;BULoK-[KUM420qEiXJ*U+W74:g1I'7@h@=;$eD7Q@I<!/d\[_3C!_<?@hM,n:3*,st_3raf:A4!,sH5)4eUh#P%"T716S1t=I:.qoEl)&3k3#KA/._-*B,BFs*h]&2:7BK`04P$NAZTns-'!ZjW]E]A=T"]s\*5\YoW'R?7"Rj"D9(+p])o_,)2eo:U[[K:.b$-F?X769C^0HoUo.ST#2@oBZNIMXI@o<CSHrVs%JI(B%[[!mTe1b*uII6\[X76I_4)X(17AmCAXm!G1]/=a2$)cdJbG9rbOQBZZWalB]A7MAP7OB^^7,l.NC):GcMoj)U+_SfVC"99j5"Ppu0FK4H24pJ+.E=330VKaUBl$%+;%oQff6'$uYJ4s7q)YM"R'nAr.Cla[6>]/Fg7h[W*`G?I%C]nW5ZSuTXMt/20Y44!i---ffnEIe"A4s^+ZRGGW1@_,m[qaUi4,<S^bO&qD$8Sdmkrc\k]E7>N#O`T>FTP.3ut'XM$=DA6PD1V*#DRR=6\LBPs^GOjNMWk?sOTlA\4dOBi35Z?Hsk2O2W47S&>r5U&)9a1!*<e^`]uQ[,<D[M+PEI@j+;::uP>in8Sc#dnC+IW8:LC$8hefND:k"r.9nnHu-_oRnkB'p3AMb)RV\qTi'V!_SB>*QGh!L/lU(^HG>8D_h=[&<<M;jn)sL"@8e=s-$It11K\(uPtJ!>@hm9f6Bl8'YhJ8e\q:W4eQpB-ec=oVRuQ8X\DF+n\1_L'E;[u-(@FJRR+am_ZF.LE*BcW3ebJt5S6;T.Q#ruG+5J?49ZVK>d9dM2?s?V</ZW&dou=%Eg%CS/HQ'pC>(XD/6qo<)rT89qb1a-4_O76'.AWSJAH4i9>,V7\o;VOr2j9JJBK'd8?;b<!X9s8`*L9I<UPL\qQRY*NkttI*%T-IJX"m4F`i'uFab.ngK;G"_#Z7t)W8I*/Z>XS8)S'29g#^&SJH>W6E]%-/7d%+spMCa0:6Z]fToU,75in(G/T&q=W0T6ih"kGSS[^9Lfa8oL$M(^#aho]%hje?7f%$P/Wa5P%,dbK`=XrXU79]-"4q,ou*_snP%joZ(ROJTqKW!UgqVH4+Li@56"q8galqu^!^T&pYD#~>endstream
+endobj
+11 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1192
+>>
+stream
+Gau1-?$"^Z'Sc)P(%5F:2bP^Tjs,*"EIo,P"M:.k%QB8*!B%;S-'9OBrqMNK8@lG#1<kIkM.%t$4R[RA3G.d=JZ[P:"Q!cN5%@t?fe$=Q%$1o0B=0D#bqfbo\&m%kgW^:T=o2*DT5BY$2*b2onRh!F\JKDDcW`4h5NLYYLHY-phhI_t5%X+>11BUd0]fs,ZkV5'>_pP^>$04K:CsF6T0lSP:idI"$^=7%]@)@HrHt,?_@NLQfS(ZY:rNi!/am7.LSdC#@_!tT]*Gl2D)@?&7eVU)];f08#ES`e^uHBH6tNkT@2G`%>%+8-:2nq53/=3M.(tP&L!p6beKd`l@MKLsJ[HOY#1;Zk%6N^"g;'?UfUHD"eD0DAo=>0Wo/CWVHB:/4Ku&;XSX:(FWfgEI'+D'fl'i'5K'oTlYZf?8U`J>8IUVfFN?]:>WPZpFl%tuhiShN+[CY;tn:D*UUadm8>ECR174#'XZ(4LnUrkZdp7oCNM&0Q"==oK3A<*Ke&$hGnEQ8V3Z];BW$i7l<L@i/_4*;'B]<rm]Fn#EapDs2%)+SmVfA((:mm[1#r];1@UFb5FA$EX"`7GpFLK_%5%2eEhH1-&fVo(5LY>snP,sp`Q>OYH3rTQD]2f9dS"NS#8:hRdWXQ:+4Ed->85(2_jU5O6.L!dL"7"Kp\+bhfia=(Dg0Ch25(TP?ZhA:M3<G4^r7=M^'h@Cd[J^(=A?k^`,hX1M1>K<&X'&;M!HpaFDd1OBo=4M,`L"mo!i#c'o2!H6a/86J"Ul'cdKS`l41Lt6WcpLD/j\DdVTl72k(K#R5$_^XJ%l*MoR.r]/B<i/(1j1s#U*LdK1"(&[Em`),Q_Sc;od]%ZC6%2kB&S<Ga$O!ubGC],CZ)HuT..7**u=E:3_`jV9^A1qHVL6=$_5YYbR(Q$`?S.";JoiE"(u`Iql4o-^oI$I/+3d3.W=*mEOs)bXJj8J4_%GDf5<Uc.4oBMl5$X_h%@<.*("jD$Y)nc.f95IKH:%=D*Eh)=`Tfr]e$]6m:l3$a*[DI+1;[8a%#)?*c/SU(5*4`d3U;@j`4qgGl;=23e#kmod%X5'Jh>bcg8=75p7hj:490b8K-KJk"=)/>3qW%hB!8]6as<kc)_jb8VU1Z/*Bg:rO?+AF0\PkCa#jig&>OuEf#UZQ+&LbQ@8l&qUaGq]<V#^<7JVa)R9((~>endstream
 endobj
 xref
-0 7
+0 12
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000115 00000 n 
-0000000244 00000 n 
-0000000317 00000 n 
-0000000395 00000 n 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000446 00000 n 
+0000000640 00000 n 
+0000000834 00000 n 
+0000000902 00000 n 
+0000001182 00000 n 
+0000001247 00000 n 
+0000004543 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<<
+/ID 
+[<21111e2cb3df6aaffb44d9f7a969a5c9><21111e2cb3df6aaffb44d9f7a969a5c9>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 8 0 R
+/Root 7 0 R
+/Size 12
+>>
 startxref
-4711
+5827
 %%EOF

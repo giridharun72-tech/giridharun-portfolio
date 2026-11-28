@@ -144,45 +144,48 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Column: Direct Contact Cards & Links */}
-          <div className="lg:col-span-5 space-y-3">
-            <CopyField label="Email" value={PERSONAL_INFO.email} icon={Mail} showCopiedText />
-            <CopyField label="Phone" value={PERSONAL_INFO.phone} icon={Phone} />
+          <div className="lg:col-span-5 flex flex-col justify-between gap-4 h-full">
+            <div className="space-y-4">
+              <CopyField label="Email" value={PERSONAL_INFO.email} icon={Mail} showCopiedText />
+              <CopyField label="Phone" value={PERSONAL_INFO.phone} icon={Phone} />
+            </div>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="grid grid-cols-2 gap-3">
               <a
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-[13px] transition-all duration-200 ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
                     ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-white/[0.2] hover:text-white'
                     : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-black/[0.2] hover:text-black font-medium shadow-xs'
                 }`}
               >
-                <GithubIcon className="h-4 w-4" /> GitHub
-                <ExternalLink className="h-3 w-3 text-zinc-500" />
+                <GithubIcon className="h-4 w-4 shrink-0" />
+                <span>GitHub</span>
+                <ExternalLink className="h-3 w-3 text-zinc-500 shrink-0" />
               </a>
               <a
                 href={PERSONAL_INFO.iotHub}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-[13px] transition-all duration-200 ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
                     ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-white/[0.2] hover:text-white'
                     : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-black/[0.2] hover:text-black font-medium shadow-xs'
                 }`}
               >
-                IoT Hub
-                <ExternalLink className="h-3 w-3 text-zinc-500" />
+                <span>IoT Hub</span>
+                <ExternalLink className="h-3 w-3 text-zinc-500 shrink-0" />
               </a>
             </div>
           </div>
 
           {/* Right Column: Compact Minimalist Direct Contact Form (Web3Forms) */}
-          <div className="lg:col-span-7">
-            <TiltCard className="p-6">
+          <div className="lg:col-span-7 h-full">
+            <TiltCard className="p-6 h-full">
               <form onSubmit={handleSubmit} className="space-y-4" style={{ transform: 'translateZ(18px)' }}>
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">

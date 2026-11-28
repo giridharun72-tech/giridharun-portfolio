@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Briefcase, CheckCircle, FileText, ExternalLink } from 'lucide-react';
+import { Briefcase, CheckCircle, FileText, Play } from 'lucide-react';
 import { INTERNSHIP } from '../data/portfolioData';
 import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
@@ -128,35 +128,29 @@ export default function Internship() {
                   <span className="block font-mono text-[11px] tracking-widest text-zinc-500 uppercase mb-3">
                     // INTERNSHIP CODE &amp; DELIVERABLES
                   </span>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                     {INTERNSHIP.repos.map((repo) => (
-                      <a
+                      <div
                         key={repo.label}
-                        href={repo.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`group/repo flex flex-col justify-between gap-2.5 rounded-xl border p-4 transition-all duration-200 ${
+                        className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
                           isDark
-                            ? 'bg-[#09090B]/60 border-white/10 hover:border-white/25 hover:bg-[#09090B]/90'
-                            : 'bg-white/80 border-black/10 hover:border-black/25 hover:bg-white shadow-xs'
+                            ? 'bg-[#09090B]/60 border-white/10 hover:border-white/25'
+                            : 'bg-white/80 border-black/10 hover:border-black/25 shadow-xs'
                         }`}
                       >
-                        {/* Top row: Github icon + bold task label on left, language pill + ExternalLink on right */}
-                        <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <GithubIcon className={`h-4 w-4 shrink-0 ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`} />
-                            <span
-                              className={`text-[13px] font-semibold truncate transition-colors ${
-                                isDark ? 'text-zinc-100 group-hover/repo:text-white' : 'text-zinc-900 group-hover/repo:text-black'
+                        {/* Header: Bold task label on left, subtle C++ badge on right */}
+                        <div className="space-y-2">
+                          <div className="flex items-start justify-between gap-2">
+                            <h4
+                              className={`text-[13px] font-semibold leading-snug ${
+                                isDark ? 'text-zinc-100' : 'text-zinc-950'
                               }`}
                             >
                               {repo.label}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-2 shrink-0">
+                            </h4>
                             {repo.language && (
                               <span
-                                className={`font-mono text-[10px] px-1.5 py-0.5 rounded border ${
+                                className={`shrink-0 font-mono text-[10px] px-2 py-0.5 rounded border ${
                                   isDark
                                     ? 'border-white/10 bg-white/[0.04] text-zinc-400'
                                     : 'border-black/10 bg-black/[0.03] text-zinc-600'
@@ -165,19 +159,47 @@ export default function Internship() {
                                 {repo.language}
                               </span>
                             )}
-                            <ExternalLink
-                              className={`h-3.5 w-3.5 transition-transform duration-200 group-hover/repo:translate-x-0.5 group-hover/repo:-translate-y-0.5 ${
-                                isDark ? 'text-zinc-500 group-hover/repo:text-zinc-200' : 'text-zinc-400 group-hover/repo:text-black'
-                              }`}
-                            />
                           </div>
+
+                          {/* Body: Concise description */}
+                          <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                            {repo.description}
+                          </p>
                         </div>
 
-                        {/* Bottom row: Concise description */}
-                        <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-                          {repo.description}
-                        </p>
-                      </a>
+                        {/* Action Footer: Two compact links side by side */}
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <a
+                            href={repo.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-colors ${
+                              isDark
+                                ? 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/30 hover:bg-white/[0.08] hover:text-white'
+                                : 'border-black/10 bg-black/[0.03] text-zinc-800 hover:border-black/30 hover:bg-black/[0.06] hover:text-black'
+                            }`}
+                          >
+                            <GithubIcon className="h-3.5 w-3.5 shrink-0" />
+                            <span>Code</span>
+                          </a>
+
+                          {repo.wokwiUrl && repo.wokwiUrl.trim() !== '' && (
+                            <a
+                              href={repo.wokwiUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-colors ${
+                                isDark
+                                  ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400/50 hover:bg-emerald-500/20'
+                                  : 'border-emerald-600/25 bg-emerald-50 text-emerald-700 hover:border-emerald-600/50 hover:bg-emerald-100'
+                              }`}
+                            >
+                              <Play className="h-3 w-3 shrink-0 fill-current" />
+                              <span>Wokwi Sim</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
                     ))}
                   </div>
                 </div>

@@ -193,10 +193,10 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
       {
-        label: 'Platform Interface',
+        label: 'Live Web Platform',
         src: '/assets/projects/smartbus-ui.jpg',
         type: 'image',
-        caption: 'Real-time transit tracking, Haversine ETA estimation, and passenger seat booking UI',
+        caption: 'Full-stack Java Spring Boot, MySQL, Leaflet.js & WebSockets public transit tracking, seat reservation, and BCU control portal',
       },
     ],
     stack: ['Java', 'Spring Boot', 'Thymeleaf', 'Haversine ETA Algorithm', 'Render Cloud'],
@@ -217,10 +217,10 @@ export const PROJECTS: Project[] = [
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
       {
-        label: 'Web Showcase',
+        label: 'Enterprise Landing UI',
         src: '/assets/projects/olymbia-ui.jpg',
         type: 'image',
-        caption: 'Interactive enterprise IoT prototype showcase and engineering workflow platform',
+        caption: 'Olymbia Technologies enterprise IoT & embedded industrial solutions web platform with SeedVault integration',
       },
     ],
     stack: ['React', 'Tailwind CSS', 'Lovable AI Cloud'],
@@ -292,28 +292,32 @@ export const INTERNSHIP: InternshipRecord = {
   certificateImage: '/assets/codtech.jpg',
   repos: [
     {
-      label: 'Task 1 — IoT Implementation',
+      label: 'Task 1 — Smart Plant Waterer System',
       url: 'https://github.com/giridharun72-tech/CODTECH-IT-Task1',
+      wokwiUrl: 'https://wokwi.com/projects/466584271604107265',
       language: 'C++',
-      description: 'Embedded IoT firmware and hardware interfacing task developed during the Codtech IT Solutions internship.', // TODO: Replace with exact Task 1 topic
+      description: 'ESP32 automated irrigation digital twin reading analog soil moisture (GPIO 34) to drive a relay-controlled water pump (GPIO 23) via threshold logic.',
     },
     {
-      label: 'Task 2 — IoT Implementation',
+      label: 'Task 2 — IoT Weather Station Protocols',
       url: 'https://github.com/giridharun72-tech/CODTECH-IT-Task2',
+      wokwiUrl: '', // TODO: Paste Task 2 Wokwi live project URL here
       language: 'C++',
-      description: 'Microcontroller sensor integration and automation logic built as part of the IoT internship track.', // TODO: Replace with exact Task 2 topic
+      description: 'ESP32 environmental telemetry node sampling a DHT22 sensor (GPIO 15) and streaming live readings to an I2C 16x2 LCD (GPIO 21/22) and UART serial logs.',
     },
     {
-      label: 'Task 3 — Gas Leakage Monitor',
+      label: 'Task 3 — Toxic Gas Leakage Safety Monitor',
       url: 'https://github.com/giridharun72-tech/Task-3-Gas-Leakage-Monitor',
+      wokwiUrl: 'https://wokwi.com/projects/466594322664158209',
       language: 'C++',
-      description: 'Real-time IoT gas leakage detection and safety alert system monitoring hazardous levels with instant threshold alerts.',
+      description: 'ESP32 industrial gas monitor polling analog gas levels (GPIO 34) to trigger an emergency LED (GPIO 23), siren buzzer (GPIO 25), and critical UART alerts.',
     },
     {
-      label: 'Task 4 — IoT Implementation',
+      label: 'Task 4 — Contactless Sanitizer Dispenser',
       url: 'https://github.com/giridharun72-tech/CODTECH-IT-Task4',
+      wokwiUrl: 'https://wokwi.com/projects/466595755163935745',
       language: 'C++',
-      description: 'Final IoT internship deliverable covering end-to-end embedded system design and testing.', // TODO: Replace with exact Task 4 topic
+      description: 'Touchless ESP32 proximity system using an HC-SR04 ultrasonic sensor (GPIO 5/18) to run timed pump cycles (GPIO 23) with anti-flooding interlocks.',
     },
   ],
 };

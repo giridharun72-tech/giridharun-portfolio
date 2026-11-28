@@ -50,6 +50,7 @@ export interface AcademicRecord {
 export interface InternshipRepo {
   label: string;
   url: string;
+  wokwiUrl?: string;
   language?: string;
   description: string;
 }

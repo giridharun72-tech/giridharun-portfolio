@@ -81,7 +81,15 @@ export const PROJECTS: Project[] = [
     badge: 'SIH Internal College Round · Competed among 50 teams',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
-    media: [],
+    media: [
+      {
+        label: 'In-House Sensor Schematic',
+        src: '/assets/projects/mine-architecture.jpg',
+        type: 'image' as const,
+        blueprintInvert: true,
+        caption: 'Custom 80mm gravity-referenced pendulum inclinometer with 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy, zero silicon thermal drift)',
+      },
+    ],
     stack: ['LoRa Telemetry', 'Dual-Axis Pendulum Inclinometer', 'MEMS Inclinometers', 'Telescopic Jointmeters'],
     summary: 'Offline, multi-node structural subsidence and early warning network for underground mining safety without relying on external internet infrastructure.',
     highlights: [

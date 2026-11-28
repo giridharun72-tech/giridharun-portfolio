@@ -238,7 +238,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                               onError={() =>
                                 setFailedIndices((prev) => ({ ...prev, [activeMediaIdx]: true }))
                               }
-                              className="max-w-full max-h-full w-full h-full object-contain rounded-lg cursor-zoom-in"
+                              className={`max-w-full max-h-full w-full h-full object-contain rounded-lg cursor-zoom-in transition-all duration-300${
+                                activeMedia.blueprintInvert ? ' invert contrast-125 mix-blend-screen' : ''
+                              }`}
                             />
                           )
                         ) : (
@@ -408,7 +410,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   transition={{ type: 'spring', damping: 25, stiffness: 280 }}
                   src={activeMedia.src}
                   alt={`${project.title} — ${activeMedia.label}`}
-                  className="max-w-full max-h-[85vh] object-contain rounded-xl border border-white/10 shadow-2xl"
+                  className={`max-w-full max-h-[85vh] object-contain rounded-xl border border-white/10 shadow-2xl${
+                    activeMedia.blueprintInvert ? ' invert contrast-125' : ''
+                  }`}
                 />
                 {activeMedia.caption && (
                   <p className="mt-4 text-xs font-mono text-zinc-400 text-center max-w-2xl">

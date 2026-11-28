@@ -3,6 +3,8 @@ export interface ProjectMediaItem {
   src: string;
   type: 'image' | 'video';
   caption?: string;
+  /** When true, inverts the image for white-on-dark blueprint rendering inside #09090B container */
+  blueprintInvert?: boolean;
 }
 
 export interface Project {

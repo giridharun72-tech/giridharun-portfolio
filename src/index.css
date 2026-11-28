@@ -71,6 +71,30 @@ section {
   animation: themeShockwave 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Fix Chrome/Edge/Safari autofill turning dark inputs white */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #09090B inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+html.light input:-webkit-autofill,
+html.light input:-webkit-autofill:hover,
+html.light input:-webkit-autofill:focus,
+html.light textarea:-webkit-autofill,
+html.light textarea:-webkit-autofill:hover,
+html.light textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #09090B !important;
+  caret-color: #09090B !important;
+}
+
 /* View transitions root animation support */
 ::view-transition-old(root),
 ::view-transition-new(root) {

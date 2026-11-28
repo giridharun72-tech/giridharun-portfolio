@@ -1,10 +1,11 @@
-import { useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { X, ExternalLink, CheckCircle2, Cpu } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import type { Project } from '../../types';
 import { useTheme } from '../../context/ThemeContext';
+import { STUDIO_EASE } from './SectionTransition';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -13,6 +14,14 @@ interface ProjectModalProps {
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { isDark } = useTheme();
+  const [activeMediaIdx, setActiveMediaIdx] = useState(0);
+  const [failedIndices, setFailedIndices] = useState<Record<number, boolean>>({});
+
+  // Reset media index and error state whenever project changes
+  useEffect(() => {
+    setActiveMediaIdx(0);
+    setFailedIndices({});
+  }, [project]);
 
   // Handle ESC key press & body scroll locking
   useEffect(() => {
@@ -38,6 +47,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   if (typeof document === 'undefined') return null;
 
+  const mediaList = project?.media ?? [];
+  const activeMedia = mediaList[activeMediaIdx];
+  const isMediaFailed = !!failedIndices[activeMediaIdx];
+  const githubHref = project?.githubUrl || project?.githubLink || 'https://github.com/giridharun72-tech';
+
   return createPortal(
     <AnimatePresence>
       {project && (
@@ -46,6 +60,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.25 }}
           onClick={handleBackdrop}
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
         >
@@ -122,6 +137,120 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </p>
               </div>
 
+              {/* 16:9 Multi-Media Gallery Showcase */}
+              {mediaList.length > 0 && (
+                <div className="space-y-2.5">
+                  {/* Pill Tabs when project has multiple media items */}
+                  {mediaList.length > 1 && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      {mediaList.map((item, idx) => {
+                        const isActive = idx === activeMediaIdx;
+                        return (
+                          <button
+                            key={item.label}
+                            type="button"
+                            onClick={() => setActiveMediaIdx(idx)}
+                            className={`text-[11px] font-mono px-3 py-1 rounded-full border transition-all duration-200 cursor-pointer ${
+                              isActive
+                                ? isDark
+                                  ? 'bg-white text-zinc-950 border-white font-semibold shadow-sm'
+                                  : 'bg-zinc-950 text-white border-zinc-950 font-semibold shadow-sm'
+                                : isDark
+                                ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25'
+                                : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:text-black hover:border-black/25'
+                            }`}
+                          >
+                            {item.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* 16:9 Viewport Container */}
+                  <div
+                    className={`relative aspect-video w-full rounded-xl overflow-hidden border transition-colors ${
+                      isDark ? 'border-white/10 bg-[#09090B]' : 'border-black/10 bg-zinc-100'
+                    }`}
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`${project.id}-${activeMediaIdx}`}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.28, ease: STUDIO_EASE }}
+                        className="w-full h-full flex items-center justify-center"
+                      >
+                        {!isMediaFailed && activeMedia ? (
+                          activeMedia.type === 'video' ? (
+                            <video
+                              src={activeMedia.src}
+                              autoPlay
+                              loop
+                              muted
+                              playsInline
+                              onError={() =>
+                                setFailedIndices((prev) => ({ ...prev, [activeMediaIdx]: true }))
+                              }
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <img
+                              src={activeMedia.src}
+                              alt={`${project.title} — ${activeMedia.label}`}
+                              loading="lazy"
+                              decoding="async"
+                              onError={() =>
+                                setFailedIndices((prev) => ({ ...prev, [activeMediaIdx]: true }))
+                              }
+                              className="w-full h-full object-cover"
+                            />
+                          )
+                        ) : (
+                          /* Minimalist Dark Fallback Placeholder */
+                          <div className="flex flex-col items-center justify-center text-center p-6 space-y-2 select-none">
+                            <div
+                              className={`p-3 rounded-full border mb-1 ${
+                                isDark
+                                  ? 'border-white/10 bg-white/[0.03] text-zinc-400'
+                                  : 'border-black/10 bg-white text-zinc-600'
+                              }`}
+                            >
+                              <Cpu className="h-6 w-6" />
+                            </div>
+                            <span
+                              className={`font-mono text-xs uppercase tracking-wider font-semibold ${
+                                isDark ? 'text-zinc-300' : 'text-zinc-700'
+                              }`}
+                            >
+                              {activeMedia?.label || 'Hardware Build Showcase'}
+                            </span>
+                            <span className="text-[12px] text-zinc-500 max-w-sm">
+                              {activeMedia?.caption || 'Hardware photo / architecture diagram coming soon'}
+                            </span>
+                          </div>
+                        )}
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Subtle Caption Bar */}
+                  {activeMedia?.caption && !isMediaFailed && (
+                    <div
+                      className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-[12px] leading-snug ${
+                        isDark
+                          ? 'border-white/[0.06] bg-white/[0.02] text-zinc-400'
+                          : 'border-black/[0.06] bg-black/[0.02] text-zinc-600'
+                      }`}
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+                      <span>{activeMedia.caption}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {/* Architecture & Key Technical Highlights */}
               {project.highlights && project.highlights.length > 0 && (
                 <div className="space-y-3">
@@ -182,7 +311,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <div className="flex flex-wrap items-center gap-3">
                 {/* GitHub Button */}
                 <a
-                  href={project.githubLink || 'https://github.com/giridharun72-tech'}
+                  href={githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold border transition-all duration-200 ${

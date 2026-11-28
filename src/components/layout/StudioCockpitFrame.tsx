@@ -71,16 +71,16 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
     <div className="relative min-h-screen p-2 sm:p-3 md:p-5 lg:p-6 transition-colors duration-400">
       {/* ─── Outer Cockpit Bezel Frame ─── */}
       <div
-        className={`relative w-full rounded-2xl md:rounded-[28px] lg:rounded-[32px] border backdrop-blur-[3px] overflow-hidden transition-all duration-400 ${
+        className={`relative w-full rounded-2xl md:rounded-[28px] lg:rounded-[32px] border overflow-hidden transition-all duration-400 ${
           isDark
-            ? 'border-white/[0.09] bg-[#09090B]/60 shadow-[0_0_50px_rgba(0,0,0,0.8)]'
-            : 'border-black/[0.09] bg-[#F8F9FA]/85 shadow-[0_12px_45px_rgba(0,0,0,0.06)]'
+            ? 'border-white/[0.09] bg-[#09090B]/45 shadow-[0_0_50px_rgba(0,0,0,0.8)]'
+            : 'border-black/[0.09] bg-[#F8F9FA]/75 shadow-[0_12px_45px_rgba(0,0,0,0.06)]'
         }`}
       >
         {/* Dynamic Scroll Progress Bar along top edge */}
         <motion.div
           style={{ scaleX }}
-          className={`absolute top-0 left-0 right-0 h-[2px] origin-left z-50 pointer-events-none ${
+          className={`fixed top-0 left-0 right-0 h-[1.5px] origin-left z-50 pointer-events-none ${
             isDark
               ? 'bg-gradient-to-r from-zinc-500 via-white to-zinc-400'
               : 'bg-gradient-to-r from-amber-500 via-zinc-950 to-amber-600'

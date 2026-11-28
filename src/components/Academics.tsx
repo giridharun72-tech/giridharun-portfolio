@@ -2,22 +2,16 @@ import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import { ACADEMICS } from '../data/portfolioData';
 import TiltCard from './common/TiltCard';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
-
-const fade = {
-  initial: { opacity: 0, y: 24 } as const,
-  whileInView: { opacity: 1, y: 0 } as const,
-  viewport: { once: true, margin: '-40px' } as const,
-  transition: { duration: 0.5, ease: 'easeOut' as const },
-};
 
 export default function Academics() {
   const { isDark } = useTheme();
 
   return (
-    <section id="academics" className="py-24 md:py-32">
+    <SectionTransition id="academics" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <motion.div {...fade} className="mb-12">
+        <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 04</span>
             <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
@@ -31,14 +25,17 @@ export default function Academics() {
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
             Academic background in Electronics &amp; Communication Engineering.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="space-y-5">
+        <motion.div
+          variants={staggerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="space-y-5"
+        >
           {ACADEMICS.map((rec, idx) => (
-            <motion.div
-              key={idx}
-              {...fade}
-            >
+            <motion.div key={idx} variants={staggerItemVariants}>
               <TiltCard className="p-6">
                 <div className="flex items-start gap-4">
                   <div
@@ -113,8 +110,8 @@ export default function Academics() {
               </TiltCard>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </SectionTransition>
   );
 }

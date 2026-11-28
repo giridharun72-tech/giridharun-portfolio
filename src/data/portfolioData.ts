@@ -79,7 +79,16 @@ export const PROJECTS: Project[] = [
     title: 'Autonomous Mine Deformation & Early Warning System',
     category: 'Hardware & IoT',
     badge: 'SIH Internal College Round · Competed among 50 teams',
-    githubLink: 'https://github.com/giridharun72-tech',
+    // Paste your exact GitHub repository URL below when published:
+    githubUrl: 'https://github.com/giridharun72-tech',
+    media: [
+      {
+        label: 'System Architecture',
+        src: '/assets/projects/mine-architecture.jpg',
+        type: 'image',
+        caption: 'Offline LoRa multi-node subterranean deformation & early warning telemetry architecture',
+      },
+    ],
     stack: ['LoRa Telemetry', 'Dual-Axis Pendulum Inclinometer', 'MEMS Inclinometers', 'Telescopic Jointmeters'],
     summary: 'Offline, multi-node structural subsidence and early warning network for underground mining safety without relying on external internet infrastructure.',
     highlights: [
@@ -94,7 +103,16 @@ export const PROJECTS: Project[] = [
     title: 'MilkScan AI (ECOMilk System) – Multi-Parameter Milk Quality & Adulteration Tester',
     category: 'Hardware & IoT',
     badge: "1st Prize Winner · WHIZZHACK'26 (ESEC) / 12-Hr Hackathon",
-    githubLink: 'https://github.com/giridharun72-tech',
+    // Paste your exact GitHub repository URL below when published:
+    githubUrl: 'https://github.com/giridharun72-tech',
+    media: [
+      {
+        label: 'Sensor Chamber',
+        src: '/assets/projects/milkscan-chamber.jpg',
+        type: 'image',
+        caption: 'Portable multi-sensor dairy screening enclosure with pH probe, sensor array, and LCD display',
+      },
+    ],
     stack: ['Embedded Microcontrollers', 'Multi-Sensor Array', 'Real-Time Edge Analytics'],
     summary: 'Portable multi-parameter hardware screening unit engineered to detect adulteration and evaluate dairy purity in real time.',
     highlights: [
@@ -109,7 +127,22 @@ export const PROJECTS: Project[] = [
     title: 'SeedVault – IoT Seed Viability Predictor & Bio-Preservation System',
     category: 'Hardware & IoT',
     badge: 'Indian Patent Structured (Form 2)',
-    githubLink: 'https://github.com/giridharun72-tech',
+    // Paste your exact GitHub repository URL below when published:
+    githubUrl: 'https://github.com/giridharun72-tech',
+    media: [
+      {
+        label: 'Hardware Chamber',
+        src: '/assets/projects/seedvault-chamber.jpg',
+        type: 'image',
+        caption: 'Live ESP32 closed-loop chamber with Peltier cooling, heatsink/fan, relay, load cell, and MQ-135 gas sensor',
+      },
+      {
+        label: 'Live OLED Telemetry',
+        src: '/assets/projects/seedvault-oled.jpg',
+        type: 'image',
+        caption: "Real-time Harrington's Law seed viability prediction & environmental telemetry on I2C OLED",
+      },
+    ],
     stack: ['ESP32', 'SHT30-D', 'DHT11', 'MQ-135', 'Load Cell', 'Peltier Module', '12V Cooling Fan', 'I2C OLED', 'Python (Flask)', "Harrington's Laws"],
     summary: "Closed-loop environmental bio-preservation chamber and cloud telemetry dashboard predicting seed viability across 55+ species; structured for Indian Patent filing (Form 2).",
     highlights: [
@@ -125,7 +158,22 @@ export const PROJECTS: Project[] = [
     title: '100% Analog Temperature-Controlled 12V Fan Speed Regulator',
     category: 'Analog Electronics',
     badge: 'Zero-Microcontroller Pure Hardware · UN SDG 7 & 9',
-    githubLink: 'https://github.com/giridharun72-tech',
+    // Paste your exact GitHub repository URL below when published:
+    githubUrl: 'https://github.com/giridharun72-tech',
+    media: [
+      {
+        label: 'Prototype Exterior',
+        src: '/assets/projects/analog-fan-front.jpg',
+        type: 'image',
+        caption: '12V cooling fan enclosure with passive Arduino Uno + 0.96" I2C OLED temperature readout',
+      },
+      {
+        label: 'Soldered Dot-PCB',
+        src: '/assets/projects/analog-fan-pcb.jpg',
+        type: 'image',
+        caption: 'Pure analog LM35 + LM358 + NE555 PWM + IRFZ44N MOSFET stage hand-soldered on dot-PCB',
+      },
+    ],
     stack: ['LM35 Sensor', 'LM358 Op-Amp', 'NE555 Timer PWM', 'IRFZ44N MOSFET', 'LM2596 Buck Converter', 'Arduino Uno + 0.96" I2C OLED (Passive Telemetry)'],
     summary: 'Pure analog closed-loop PWM motor controller featuring hardware manual override and voltage-divider protection, aligned with UN SDG 7 and SDG 9.',
     highlights: [
@@ -141,7 +189,16 @@ export const PROJECTS: Project[] = [
     title: 'SmartBus – Real-Time Public Transit Tracking & Booking Platform',
     category: 'Full-Stack & Cloud',
     badge: 'Production Cloud Deployment',
-    githubLink: 'https://github.com/giridharun72-tech',
+    // Paste your exact GitHub repository URL below when published:
+    githubUrl: 'https://github.com/giridharun72-tech',
+    media: [
+      {
+        label: 'Platform Interface',
+        src: '/assets/projects/smartbus-ui.jpg',
+        type: 'image',
+        caption: 'Real-time transit tracking, Haversine ETA estimation, and passenger seat booking UI',
+      },
+    ],
     stack: ['Java', 'Spring Boot', 'Thymeleaf', 'Haversine ETA Algorithm', 'Render Cloud'],
     summary: 'Full-stack transit web application featuring dynamic Haversine-based arrival time estimation, seat booking, and passenger manifest verification.',
     highlights: [
@@ -156,7 +213,16 @@ export const PROJECTS: Project[] = [
     title: 'Olymbia Technologies – Enterprise IoT & Engineering Showcase',
     category: 'Full-Stack & Cloud',
     badge: 'Production Web Platform',
-    githubLink: 'https://github.com/giridharun72-tech',
+    // Paste your exact GitHub repository URL below when published:
+    githubUrl: 'https://github.com/giridharun72-tech',
+    media: [
+      {
+        label: 'Web Showcase',
+        src: '/assets/projects/olymbia-ui.jpg',
+        type: 'image',
+        caption: 'Interactive enterprise IoT prototype showcase and engineering workflow platform',
+      },
+    ],
     stack: ['React', 'Tailwind CSS', 'Lovable AI Cloud'],
     summary: 'Interactive web platform showcasing enterprise IoT prototypes and engineering workflows.',
     highlights: [
@@ -224,6 +290,19 @@ export const INTERNSHIP: InternshipRecord = {
   recognitions: ['ISO 9001:2015', 'AICTE Recognized', 'MSME Registered', '#StartupIndia Certified'],
   remarks: 'Demonstrated strong dedication, technical skills, and a positive learning attitude throughout the internship.',
   certificateImage: '/assets/codtech.jpg',
+  repos: [
+    // Paste your exact CODTE... GitHub repository URLs below:
+    {
+      label: 'Task 1 — C++ Repository',
+      url: 'https://github.com/giridharun72-tech?tab=repositories', // e.g., https://github.com/giridharun72-tech/CODTECH-Task-1
+      language: 'C++',
+    },
+    {
+      label: 'Task 2 — C++ Repository',
+      url: 'https://github.com/giridharun72-tech?tab=repositories', // e.g., https://github.com/giridharun72-tech/CODTECH-Task-2
+      language: 'C++',
+    },
+  ],
 };
 
 export const CERTIFICATIONS: Certification[] = [

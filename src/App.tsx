@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
 import StudioCockpitFrame from './components/layout/StudioCockpitFrame';
 import Esp32ParallaxBackground from './components/Esp32ParallaxBackground';
@@ -39,6 +40,7 @@ export default function App() {
         </main>
         <Footer />
       </StudioCockpitFrame>
+      <Analytics />
     </ThemeProvider>
   );
 }

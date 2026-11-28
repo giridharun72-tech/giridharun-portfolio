@@ -5,14 +5,8 @@ import { ACHIEVEMENTS } from '../data/portfolioData';
 import type { Achievement } from '../types';
 import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
-
-const fade = {
-  initial: { opacity: 0, y: 24 } as const,
-  whileInView: { opacity: 1, y: 0 } as const,
-  viewport: { once: true, margin: '-40px' } as const,
-  transition: { duration: 0.5, ease: 'easeOut' as const },
-};
 
 function AchievementCard({
   item,
@@ -25,7 +19,7 @@ function AchievementCard({
   const { isDark } = useTheme();
 
   return (
-    <motion.div {...fade} className="h-full">
+    <motion.div variants={staggerItemVariants} className="h-full">
       <TiltCard className="p-5 h-full flex flex-col justify-between">
         <div className="flex items-start gap-3">
           <div
@@ -97,13 +91,13 @@ export default function Achievements() {
   const { isDark } = useTheme();
 
   return (
-    <section id="achievements" className="py-24 md:py-32">
+    <SectionTransition id="achievements" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <motion.div {...fade} className="mb-12">
+        <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 03</span>
             <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">COMPETITIVE WINS & LEADERSHIP</span>
+            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">HONORS &amp; LEADERSHIP</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
             isDark ? 'text-white' : 'text-zinc-950'
@@ -111,11 +105,17 @@ export default function Achievements() {
             Achievements
           </h2>
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-            Hackathon wins, national competitions, and technical leadership.
+            Hackathons, national competitions, and leadership in electronics &amp; embedded systems.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <motion.div
+          variants={staggerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid gap-5 md:grid-cols-2"
+        >
           {ACHIEVEMENTS.map((a) => (
             <AchievementCard
               key={a.id}
@@ -123,7 +123,7 @@ export default function Achievements() {
               onViewCert={(img, title) => setModal({ img, title })}
             />
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {modal && (
@@ -134,6 +134,6 @@ export default function Achievements() {
           title={modal.title}
         />
       )}
-    </section>
+    </SectionTransition>
   );
 }

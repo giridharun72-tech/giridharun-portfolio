@@ -3,12 +3,13 @@ import { MapPin, ArrowDown, Mail, ArrowUpRight, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
 import ProfilePortrait from './common/ProfilePortrait';
+import { STUDIO_EASE } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 22 } as const,
-  animate: { opacity: 1, y: 0 } as const,
-  transition: { duration: 0.65, delay, ease: 'easeOut' as const },
+  initial: { opacity: 0, y: 28, scale: 0.98 } as const,
+  animate: { opacity: 1, y: 0, scale: 1 } as const,
+  transition: { duration: 0.7, delay, ease: STUDIO_EASE },
 });
 
 export default function Hero() {

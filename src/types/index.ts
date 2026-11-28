@@ -1,3 +1,10 @@
+export interface ProjectMediaItem {
+  label: string;
+  src: string;
+  type: 'image' | 'video';
+  caption?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -7,8 +14,10 @@ export interface Project {
   summary: string;
   highlights?: string[];
   liveLink?: string;
+  githubUrl?: string;
   githubLink?: string;
   image?: string;
+  media?: ProjectMediaItem[];
   iconName: string;
 }
 
@@ -38,6 +47,12 @@ export interface AcademicRecord {
   details?: string[];
 }
 
+export interface InternshipRepo {
+  label: string;
+  url: string;
+  language?: string;
+}
+
 export interface InternshipRecord {
   role: string;
   organization: string;
@@ -48,6 +63,7 @@ export interface InternshipRecord {
   recognitions: string[];
   remarks: string;
   certificateImage: string;
+  repos?: InternshipRepo[];
 }
 
 export interface Certification {

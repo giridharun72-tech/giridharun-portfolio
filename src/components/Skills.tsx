@@ -1,22 +1,35 @@
 import { motion } from 'framer-motion';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import TiltCard from './common/TiltCard';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
-const fade = {
-  initial: { opacity: 0, y: 24 } as const,
-  whileInView: { opacity: 1, y: 0 } as const,
-  viewport: { once: true, margin: '-40px' } as const,
-  transition: { duration: 0.5, ease: 'easeOut' as const },
+const pillContainerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.035,
+    },
+  },
+};
+
+const pillItemVariants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
+  },
 };
 
 export default function Skills() {
   const { isDark } = useTheme();
 
   return (
-    <section id="skills" className="py-24 md:py-32">
+    <SectionTransition id="skills" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
-        <motion.div {...fade} className="mb-12">
+        <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 06</span>
             <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
@@ -30,13 +43,19 @@ export default function Skills() {
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
             Core competencies across hardware, firmware, software, and cloud platforms.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="grid gap-5 md:grid-cols-2">
+        <motion.div
+          variants={staggerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid gap-5 md:grid-cols-2"
+        >
           {SKILL_CATEGORIES.map((cat, idx) => (
             <motion.div
               key={idx}
-              {...fade}
+              variants={staggerItemVariants}
               className="h-full"
             >
               <TiltCard className="p-6 h-full flex flex-col justify-between">
@@ -57,13 +76,15 @@ export default function Skills() {
                   </p>
                 </div>
 
-                <div
+                <motion.div
+                  variants={pillContainerVariants}
                   className="flex flex-wrap gap-1.5 pt-2 select-none"
                   style={{ transform: 'translateZ(20px)' }}
                 >
                   {cat.skills.map((s) => (
-                    <span
+                    <motion.span
                       key={s.name}
+                      variants={pillItemVariants}
                       className={`text-[11px] rounded px-2.5 py-1 select-none cursor-default border transition-colors ${
                         isDark
                           ? 'text-zinc-300 bg-white/[0.04] border-white/[0.06] hover:border-white/20 hover:text-white'
@@ -71,14 +92,14 @@ export default function Skills() {
                       }`}
                     >
                       {s.name}
-                    </span>
+                    </motion.span>
                   ))}
-                </div>
+                </motion.div>
               </TiltCard>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </SectionTransition>
   );
 }

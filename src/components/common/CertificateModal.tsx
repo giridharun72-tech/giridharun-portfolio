@@ -73,6 +73,8 @@ export default function CertificateModal({ isOpen, onClose, imageSrc, title }: P
               <img
                 src={imageSrc}
                 alt={title}
+                loading="lazy"
+                decoding="async"
                 className={`w-full transition-transform duration-300 ${zoomed ? 'scale-150 cursor-zoom-out' : 'cursor-zoom-in'}`}
                 onClick={() => setZoomed(!zoomed)}
               />

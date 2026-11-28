@@ -6,16 +6,10 @@ import { PROJECTS } from '../data/portfolioData';
 import type { Project } from '../types';
 import TiltCard from './common/TiltCard';
 import ProjectModal from './common/ProjectModal';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 const CATEGORIES = ['All', 'Hardware & IoT', 'Analog Electronics', 'Full-Stack & Cloud'] as const;
-
-const cardFade = {
-  initial: { opacity: 0, y: 24 } as const,
-  whileInView: { opacity: 1, y: 0 } as const,
-  viewport: { once: true, margin: '-40px' } as const,
-  transition: { duration: 0.5, ease: 'easeOut' as const },
-};
 
 function ProjectCard({
   project,
@@ -25,9 +19,10 @@ function ProjectCard({
   onSelect: (p: Project) => void;
 }) {
   const { isDark } = useTheme();
+  const githubHref = project.githubUrl || project.githubLink;
 
   return (
-    <motion.div {...cardFade} className="h-full">
+    <motion.div variants={staggerItemVariants} className="h-full">
       <TiltCard
         onClick={() => onSelect(project)}
         className="p-6 h-full flex flex-col justify-between cursor-pointer group transition-all duration-300"
@@ -47,9 +42,9 @@ function ProjectCard({
 
             {/* Quick Action Icons (Top-Right) */}
             <div className="flex items-center gap-2 shrink-0">
-              {project.githubLink && (
+              {githubHref && (
                 <a
-                  href={project.githubLink}
+                  href={githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
@@ -159,10 +154,10 @@ export default function Projects() {
     : PROJECTS.filter((p) => p.category === active);
 
   return (
-    <section id="projects" className="py-24 md:py-32">
+    <SectionTransition id="projects" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         {/* Header */}
-        <motion.div {...cardFade} className="mb-12">
+        <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 01</span>
             <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
@@ -176,7 +171,7 @@ export default function Projects() {
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
             End-to-end engineering — from analog circuitry and embedded telemetry to full-stack cloud platforms.
           </p>
-        </motion.div>
+        </div>
 
         {/* Filters */}
         <div className="flex flex-wrap gap-2 mb-10">
@@ -199,12 +194,19 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Grid */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {/* Grid with Staggered Reveal */}
+        <motion.div
+          key={active}
+          variants={staggerContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+        >
           {filtered.map((p) => (
             <ProjectCard key={p.id} project={p} onSelect={setSelectedProject} />
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {/* Interactive Project Detail Modal */}
@@ -212,6 +214,6 @@ export default function Projects() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-    </section>
+    </SectionTransition>
   );
 }

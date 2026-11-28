@@ -69,7 +69,9 @@ export const ACHIEVEMENTS: Achievement[] = [
     organization: 'Department of Electronics & Communication Engineering, MKCE, Karur',
     date: '2025 – Present',
     badge: 'Technical Leader',
-    summary: 'Assisting in organizing departmental technical symposiums, hands-on hardware workshops, and student engineering competitions within the ECE community.',
+    certificateUrl: '/assets/certificates/gencraft26-organiser.jpg',
+    certificateTitle: "Certificate of Recognition — Student Organiser, Gencraft'26 (MAHTRIX Hackathon)",
+    summary: "Served as a Student Organiser for Gencraft'26 (MAHTRIX Hackathon, Oct 2026) and assisted in organizing departmental technical symposiums, hands-on hardware workshops, and student engineering competitions within the ECE community.",
   },
 ];
 

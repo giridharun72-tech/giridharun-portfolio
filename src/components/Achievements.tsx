@@ -68,9 +68,14 @@ function AchievementCard({
             </p>
             <div className="flex items-center gap-4" style={{ transform: 'translateZ(18px)' }}>
               <span className={`font-mono text-[11px] ${isDark ? 'text-zinc-600' : 'text-zinc-500'}`}>{item.date}</span>
-              {item.certificateImage && (
+              {(item.certificateImage || item.certificateUrl) && (
                 <button
-                  onClick={() => onViewCert(item.certificateImage!, item.title)}
+                  onClick={() =>
+                    onViewCert(
+                      (item.certificateUrl || item.certificateImage)!,
+                      item.certificateTitle || item.title
+                    )
+                  }
                   className={`inline-flex items-center gap-1 text-[12px] font-medium transition-colors cursor-pointer ${
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
                   }`}

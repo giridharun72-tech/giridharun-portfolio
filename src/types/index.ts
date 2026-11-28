@@ -33,6 +33,8 @@ export interface Achievement {
   badge: string;
   certificateKey?: string;
   certificateImage?: string;
+  certificateUrl?: string;
+  certificateTitle?: string;
   summary: string;
 }
 

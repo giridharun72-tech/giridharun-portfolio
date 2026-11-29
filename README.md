@@ -1,32 +1,91 @@
-# React + TypeScript + Vite
+# Giridharun S — ECE & IoT Engineering Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal engineering portfolio showcasing hands-on electronics, embedded systems, IoT telemetry, and full-stack software projects. Built for fast scanning by core hardware and software recruiters.
 
-Currently, two official plugins are available:
+**Live Site:** [giridharun-portfolio.vercel.app](https://giridharun-portfolio.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![React](https://img.shields.io/badge/React-19-09090B?style=flat-square&logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-09090B?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-Build-09090B?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styled-09090B?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed-Vercel-E3101E?style=flat-square&logo=vercel&logoColor=white)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Key Features
 
-## Expanding the Oxlint configuration
+- **Hardware-First Project Modals:** Full-frame (`object-contain`) build photos, PCB close-ups, and dark-mode technical schematic blueprints.
+- **Verifiable Proof of Work:** Direct links to 4 runnable **Wokwi ESP32 simulations**, GitHub repositories, live web apps, and interactive certificate modals (NPTEL ELITE, Codtech Internship, Gencraft'26).
+- **High-Contrast 3-Color UI:** Minimalist dark cockpit theme (`#09090B` / `#111113` base, crisp `#FFFFFF` / `#D4D4D8` typography, and `#E3101E` Racing Red accents) optimized for readability on desktop and mobile.
+- **Live Contact Dispatch:** Integrated with **Web3Forms** for direct email delivery with custom dark-mode autofill styling.
+- **Production Optimized:** Lazy-loaded media assets, SEO/OpenGraph metadata, and Vercel Analytics.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+---
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Featured Projects
+
+| Project | Focus Area | Highlights |
+| :--- | :--- | :--- |
+| **SeedVault** | IoT & Predictive Web App | ESP32 temperature/humidity storage monitor with a Python/Flask shelf-life dashboard. |
+| **Analog Fan Regulator** | Pure Analog Hardware | 12V temperature-controlled PWM fan built on a hand-soldered dot-PCB using LM35, LM358, and NE555 (zero microcontroller). |
+| **MilkScan AI** | Embedded Hardware | Portable ESP32 milk quality and adulteration analyzer — **1st Prize** at a 12-hour hardware hackathon. |
+| **NEURONEX Mine Monitor** | LoRa & Custom Mechanics | Battery-less solar + supercapacitor LoRa node with a custom 14-bit AS5048A magnetic encoder pendulum tilt sensor (SIH 2026). |
+| **SmartBus** | Full-Stack Java | Real-time public bus tracking and seat reservation web app built with Java Spring Boot and WebSockets. |
+| **Olymbia Technologies** | Web Platform | Modern web interface showcasing IoT telemetry dashboards and embedded engineering solutions. |
+
+---
+
+## Tech Stack
+
+- **Frontend:** React, TypeScript, Tailwind CSS
+- **Build & Tooling:** Vite, Oxlint
+- **Icons & Analytics:** Lucide React, `@vercel/analytics`
+- **Forms & Hosting:** Web3Forms, Vercel
+
+---
+
+## Project Structure
+
+```text
+giridharun-portfolio/
+├── public/
+│   └── assets/
+│       ├── certificates/    # NPTEL, Codtech, and Gencraft'26 certificates
+│       └── ...              # Hardware photos, schematics, ESP32 backdrop, resume PDF
+├── src/
+│   ├── components/          # Navbar, Hero, Projects, Experience, Modals, Contact
+│   ├── data/
+│   │   └── portfolioData.ts # Single source of truth for projects, skills, and academics
+│   ├── index.css            # Global styles, theme tokens, and autofill fixes
+│   └── App.tsx              # Main layout and Vercel Analytics mount
+├── index.html               # SEO and OpenGraph metadata
+└── vite.config.ts           # Vite build configuration
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## Local Development
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/giridharun72-tech/giridharun-portfolio.git
+cd giridharun-portfolio
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the local dev server
+npm run dev
+
+# 4. Run a production build check
+npm run build
+```
+
+---
+
+## Contact
+
+- **Author:** Giridharun S — B.E. Electronics & Communication Engineering (MKCE, Karur | 2025–2029)
+- **Portfolio:** [giridharun-portfolio.vercel.app](https://giridharun-portfolio.vercel.app/)
+- **Email:** giridharun72@gmail.com
+- **GitHub:** [@giridharun72-tech](https://github.com/giridharun72-tech)

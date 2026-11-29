@@ -8,6 +8,7 @@ export const PERSONAL_INFO = {
   email: 'giridharun72@gmail.com',
   phone: '+91 8508277981',
   github: 'https://github.com/giridharun72-tech',
+  linkedin: 'https://www.linkedin.com/in/giridharun-s',
   iotHub: 'https://olymbia.lovable.app',
   profileImage: '/assets/profile-nobg.png',
   profileImageRaw: '/assets/profile.jpg',
@@ -242,7 +243,7 @@ export const ACADEMICS: AcademicRecord[] = [
     degree: 'B.E. Electronics & Communication Engineering',
     institution: 'M. Kumarasamy College of Engineering (Autonomous)',
     location: 'Karur, Tamil Nadu',
-    durationOrStatus: '2nd Year (Semester 3) · 2024 – 2028',
+    durationOrStatus: '2nd Year (Semester 3) · 2025 – 2029',
     scores: [
       { label: 'Semester 1', value: '8.24 CGPA' },
       { label: 'Semester 2', value: '8.12 CGPA' },
@@ -258,7 +259,7 @@ export const ACADEMICS: AcademicRecord[] = [
     degree: 'Higher Secondary Certificate (HSC / Class 12)',
     institution: 'Cheran Matriculation Higher Secondary School',
     location: 'Punnam Chathiram, Karur, Tamil Nadu',
-    durationOrStatus: 'Completed · 2024',
+    durationOrStatus: 'Completed · 2025',
     scores: [
       { label: 'Aggregate Score', value: '461 / 600', highlight: true },
       { label: 'Percentage', value: '76.83%' },
@@ -272,7 +273,7 @@ export const ACADEMICS: AcademicRecord[] = [
     degree: 'Secondary School Leaving Certificate (SSLC / Class 10)',
     institution: 'Cheran Matriculation Higher Secondary School',
     location: 'Punnam Chathiram, Karur, Tamil Nadu',
-    durationOrStatus: 'Completed · 2022',
+    durationOrStatus: 'Completed · 2023',
     scores: [
       { label: 'Aggregate Score', value: '437 / 500', highlight: true },
       { label: 'Percentage', value: '87.40%', highlight: true },

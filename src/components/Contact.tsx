@@ -152,14 +152,14 @@ export default function Contact() {
               <CopyField label="Phone" value={PERSONAL_INFO.phone} icon={Phone} />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <a
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-white/[0.2] hover:text-white'
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/60 hover:text-white'
                     : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-black/[0.2] hover:text-black font-medium shadow-xs'
                 }`}
               >
@@ -168,12 +168,31 @@ export default function Contact() {
                 <ExternalLink className="h-3 w-3 text-zinc-500 shrink-0" />
               </a>
               <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
+                  isDark
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/60 hover:text-white'
+                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-black/[0.2] hover:text-black font-medium shadow-xs'
+                }`}
+              >
+                {/* LinkedIn icon — inline SVG (lucide-react version has no Linkedin export) */}
+                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+                <span>LinkedIn</span>
+                <ExternalLink className="h-3 w-3 text-zinc-500 shrink-0" />
+              </a>
+              <a
                 href={PERSONAL_INFO.iotHub}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-white/[0.2] hover:text-white'
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/60 hover:text-white'
                     : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-black/[0.2] hover:text-black font-medium shadow-xs'
                 }`}
               >

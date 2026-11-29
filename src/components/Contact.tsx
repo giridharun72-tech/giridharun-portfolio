@@ -51,17 +51,17 @@ function CopyField({
         className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-mono transition-all cursor-pointer ${
           copied
             ? isDark
-              ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400'
-              : 'border-emerald-600/30 bg-emerald-50 text-emerald-700'
+              ? 'border-[#E3101E]/40 bg-[#E3101E]/15 text-[#FF4D58]'
+              : 'border-[#E3101E]/40 bg-[#E3101E]/10 text-[#E3101E]'
             : isDark
-            ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-zinc-100'
-            : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:border-black/25 hover:text-black'
+            ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-[#E3101E]/60 hover:text-zinc-100'
+            : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:border-[#E3101E]/60 hover:text-black'
         }`}
         aria-label={`Copy ${label}`}
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-emerald-500" />
+            <Check className="h-3.5 w-3.5 text-[#E3101E]" />
             <span>Copied!</span>
           </>
         ) : (
@@ -130,8 +130,8 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 07</span>
-            <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+            <span className="font-mono text-[11px] tracking-widest text-[#E3101E] uppercase">// 07</span>
+            <span className="h-px w-6 bg-[#E3101E]/40" />
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">TRANSMISSION &amp; COLLABORATION</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
@@ -159,8 +159,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/60 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-black/[0.2] hover:text-black font-medium shadow-xs'
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
+                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#E3101E]/70 hover:text-black font-medium shadow-xs'
                 }`}
               >
                 <GithubIcon className="h-4 w-4 shrink-0" />
@@ -173,8 +173,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/60 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-black/[0.2] hover:text-black font-medium shadow-xs'
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
+                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#E3101E]/70 hover:text-black font-medium shadow-xs'
                 }`}
               >
                 {/* LinkedIn icon — inline SVG (lucide-react version has no Linkedin export) */}
@@ -192,8 +192,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/60 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-black/[0.2] hover:text-black font-medium shadow-xs'
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
+                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#E3101E]/70 hover:text-black font-medium shadow-xs'
                 }`}
               >
                 <span>IoT Hub</span>
@@ -312,8 +312,8 @@ export default function Contact() {
                   </button>
 
                   {status === 'sent' && (
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-emerald-500">
-                      <CheckCircle2 className="h-4 w-4" />
+                    <span className={`inline-flex items-center gap-1.5 text-[12px] font-medium ${isDark ? 'text-[#FF4D58]' : 'text-[#E3101E]'}`}>
+                      <CheckCircle2 className="h-4 w-4 text-[#E3101E]" />
                       Message Sent
                     </span>
                   )}

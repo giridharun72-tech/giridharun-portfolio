@@ -20,7 +20,7 @@ function AchievementCard({
 
   return (
     <motion.div variants={staggerItemVariants} className="h-full">
-      <TiltCard className="p-5 h-full flex flex-col justify-between">
+      <TiltCard className="p-5 h-full flex flex-col justify-between hover:border-[#E3101E]/70">
         <div className="flex items-start gap-3">
           <div
             className={`shrink-0 mt-0.5 h-9 w-9 rounded-lg border flex items-center justify-center transition-colors ${
@@ -31,7 +31,7 @@ function AchievementCard({
             style={{ transform: 'translateZ(20px)' }}
           >
             {isWinner ? (
-              <Trophy className="h-4 w-4 text-amber-500" />
+              <Trophy className="h-4 w-4 text-[#E3101E]" />
             ) : (
               <Users className="h-4 w-4" />
             )}
@@ -100,8 +100,8 @@ export default function Achievements() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 03</span>
-            <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+            <span className="font-mono text-[11px] tracking-widest text-[#E3101E] uppercase">// 03</span>
+            <span className="h-px w-6 bg-[#E3101E]/40" />
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">HONORS &amp; LEADERSHIP</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${

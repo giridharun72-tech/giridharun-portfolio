@@ -31,8 +31,8 @@ export default function ProfilePortrait({ className = '', size = 'md' }: Profile
       <div
         className={`absolute -inset-3 rounded-3xl blur-xl transition-all duration-700 pointer-events-none ${
           isDark
-            ? 'opacity-40 group-hover:opacity-80 bg-gradient-to-tr from-white/10 via-cyan-500/15 to-transparent'
-            : 'opacity-50 group-hover:opacity-90 bg-gradient-to-tr from-amber-400/20 via-orange-300/15 to-transparent'
+            ? 'opacity-40 group-hover:opacity-80 bg-gradient-to-tr from-white/10 via-[#E3101E]/15 to-transparent'
+            : 'opacity-50 group-hover:opacity-90 bg-gradient-to-tr from-[#E3101E]/15 via-zinc-300/15 to-transparent'
         }`}
       />
 
@@ -49,8 +49,8 @@ export default function ProfilePortrait({ className = '', size = 'md' }: Profile
           className="absolute inset-0 pointer-events-none transition-opacity duration-500"
           style={{
             background: isDark
-              ? 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.16) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 75%)'
-              : 'radial-gradient(circle at 50% 32%, rgba(245, 158, 11, 0.22) 0%, rgba(251, 191, 36, 0.1) 45%, transparent 75%)',
+              ? 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.16) 0%, rgba(227, 16, 30, 0.08) 45%, transparent 75%)'
+              : 'radial-gradient(circle at 50% 32%, rgba(227, 16, 30, 0.14) 0%, rgba(227, 16, 30, 0.05) 45%, transparent 75%)',
           }}
         />
 
@@ -112,13 +112,13 @@ export default function ProfilePortrait({ className = '', size = 'md' }: Profile
         <div
           className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-mono tracking-wider shadow-lg backdrop-blur-md transition-all duration-300 ${
             isDark
-              ? 'border-emerald-500/30 bg-[#09090B]/95 text-emerald-300 shadow-emerald-500/10'
-              : 'border-emerald-600/25 bg-white/95 text-emerald-700 shadow-black/5'
+              ? 'border-[#E3101E]/40 bg-[#09090B]/95 text-[#FF4D58] shadow-[#E3101E]/10'
+              : 'border-[#E3101E]/40 bg-white/95 text-[#E3101E] shadow-black/5'
           }`}
         >
           <span className="relative flex h-1.5 w-1.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E3101E] opacity-75" />
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#E3101E]" />
           </span>
           <span className="font-semibold text-[9.5px]">VERIFIED</span>
         </div>

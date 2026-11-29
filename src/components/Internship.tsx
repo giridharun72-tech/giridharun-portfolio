@@ -16,8 +16,8 @@ export default function Internship() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 02</span>
-            <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+            <span className="font-mono text-[11px] tracking-widest text-[#E3101E] uppercase">// 02</span>
+            <span className="h-px w-6 bg-[#E3101E]/40" />
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">INDUSTRY EXPERIENCE</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
@@ -30,7 +30,7 @@ export default function Internship() {
           </p>
         </div>
 
-        <TiltCard className="p-6 md:p-8">
+        <TiltCard className="p-6 md:p-8 hover:border-[#E3101E]/70">
           <div className="flex items-start gap-4">
             <div
               className={`shrink-0 mt-0.5 h-10 w-10 rounded-lg border flex items-center justify-center transition-colors ${
@@ -72,9 +72,15 @@ export default function Internship() {
                   </span>
                 </div>
                 <span className="text-zinc-400">·</span>
-                <div className="inline-flex items-center gap-1.5 text-emerald-500 font-medium">
-                  <CheckCircle className="h-3.5 w-3.5" />
-                  <span className={isDark ? 'text-zinc-300' : 'text-zinc-800'}>{INTERNSHIP.status}</span>
+                <div
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${
+                    isDark
+                      ? 'border-[#E3101E]/40 bg-[#E3101E]/15 text-[#FF4D58]'
+                      : 'border-[#E3101E]/40 bg-[#E3101E]/10 text-[#E3101E]'
+                  }`}
+                >
+                  <CheckCircle className="h-3.5 w-3.5 text-[#E3101E] shrink-0" />
+                  <span>{INTERNSHIP.status}</span>
                 </div>
               </div>
 
@@ -134,8 +140,8 @@ export default function Internship() {
                         key={repo.label}
                         className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
                           isDark
-                            ? 'bg-[#09090B]/60 border-white/10 hover:border-white/25'
-                            : 'bg-white/80 border-black/10 hover:border-black/25 shadow-xs'
+                            ? 'bg-[#09090B]/60 border-white/10 hover:border-[#E3101E]/70'
+                            : 'bg-white/80 border-black/10 hover:border-[#E3101E]/70 shadow-xs'
                         }`}
                       >
                         {/* Header: Bold task label on left, subtle C++ badge on right */}
@@ -190,8 +196,8 @@ export default function Internship() {
                               rel="noopener noreferrer"
                               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-colors ${
                                 isDark
-                                  ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400/50 hover:bg-emerald-500/20'
-                                  : 'border-emerald-600/25 bg-emerald-50 text-emerald-700 hover:border-emerald-600/50 hover:bg-emerald-100'
+                                  ? 'bg-[#E3101E]/15 text-[#FF4D58] border-[#E3101E]/40 hover:bg-[#E3101E] hover:text-white'
+                                  : 'bg-[#E3101E]/10 text-[#E3101E] border-[#E3101E]/40 hover:bg-[#E3101E] hover:text-white'
                               }`}
                             >
                               <Play className="h-3 w-3 shrink-0 fill-current" />

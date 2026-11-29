@@ -104,8 +104,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <span
                   className={`text-[11px] font-medium rounded-md px-2.5 py-1 border ${
                     isDark
-                      ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300'
-                      : 'border-emerald-600/25 bg-emerald-50 text-emerald-800'
+                      ? 'border-[#E3101E]/40 bg-[#E3101E]/15 text-[#FF4D58]'
+                      : 'border-[#E3101E]/40 bg-[#E3101E]/10 text-[#E3101E]'
                   }`}
                 >
                   {project.badge}
@@ -270,7 +270,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                           : 'border-black/[0.06] bg-black/[0.02] text-zinc-600'
                       }`}
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#E3101E] shrink-0" />
                       <span>{activeMedia.caption}</span>
                     </div>
                   )}

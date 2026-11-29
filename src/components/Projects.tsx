@@ -25,7 +25,7 @@ function ProjectCard({
     <motion.div variants={staggerItemVariants} className="h-full">
       <TiltCard
         onClick={() => onSelect(project)}
-        className="p-6 h-full flex flex-col justify-between cursor-pointer group transition-all duration-300"
+        className="p-6 h-full flex flex-col justify-between cursor-pointer group transition-all duration-300 hover:border-[#E3101E]/70"
       >
         <div>
           {/* Badge & Quick Links */}
@@ -159,8 +159,8 @@ export default function Projects() {
         {/* Header */}
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 01</span>
-            <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+            <span className="font-mono text-[11px] tracking-widest text-[#E3101E] uppercase">// 01</span>
+            <span className={`h-px w-6 ${isDark ? 'bg-[#E3101E]/40' : 'bg-[#E3101E]/40'}`} />
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">ENGINEERING SHOWCASE</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
@@ -182,11 +182,11 @@ export default function Projects() {
               className={`text-[12px] font-medium rounded-lg px-3.5 py-1.5 border transition-all duration-200 cursor-pointer ${
                 active === cat
                   ? isDark
-                    ? 'bg-white text-zinc-900 border-white shadow-sm'
-                    : 'bg-zinc-950 text-white border-zinc-950 shadow-sm'
+                    ? 'bg-[#E3101E]/15 text-[#FF4D58] border-[#E3101E]/40 hover:bg-[#E3101E] hover:text-white shadow-sm'
+                    : 'bg-[#E3101E]/10 text-[#E3101E] border-[#E3101E]/40 hover:bg-[#E3101E] hover:text-white shadow-sm'
                   : isDark
-                  ? 'text-zinc-400 border-white/10 hover:border-white/20 hover:text-zinc-200'
-                  : 'text-zinc-600 border-black/10 hover:border-black/25 hover:text-zinc-950'
+                  ? 'text-zinc-300 border-white/10 hover:border-[#E3101E]/50 hover:text-white'
+                  : 'text-zinc-600 border-black/10 hover:border-[#E3101E]/50 hover:text-zinc-950'
               }`}
             >
               {cat}

@@ -36,8 +36,8 @@ export default function Hero() {
                   }`}
                 >
                   <span className="relative flex h-2 w-2">
-                    <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`} />
-                    <span className={`relative inline-flex rounded-full h-2 w-2 ${isDark ? 'bg-emerald-500' : 'bg-emerald-600'}`} />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-[#E3101E]" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E3101E]" />
                   </span>
                   <span className="text-[11px] font-mono tracking-wider uppercase">
                     {isDark ? 'HARDWARE ONLINE' : 'SOLAR HARVEST ACTIVE'}

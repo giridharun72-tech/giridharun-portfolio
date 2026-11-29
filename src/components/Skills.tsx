@@ -31,8 +31,8 @@ export default function Skills() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">// 06</span>
-            <span className={`h-px w-6 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+            <span className="font-mono text-[11px] tracking-widest text-[#E3101E] uppercase">// 06</span>
+            <span className="h-px w-6 bg-[#E3101E]/40" />
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">TECHNICAL ARSENAL</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${

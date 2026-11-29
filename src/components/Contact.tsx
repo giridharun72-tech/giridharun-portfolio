@@ -210,9 +210,6 @@ export default function Contact() {
                   <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
                     // DIRECT MESSAGE
                   </span>
-                  <span className="font-mono text-[10px] text-zinc-500">
-                    WEB3FORMS DISPATCH
-                  </span>
                 </div>
 
                 <div className="grid gap-4 sm:grid-cols-2">

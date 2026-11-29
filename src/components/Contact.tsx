@@ -6,9 +6,6 @@ import SectionTransition from './common/SectionTransition';
 import TiltCard from './common/TiltCard';
 import { useTheme } from '../context/ThemeContext';
 
-// Paste your free Web3Forms Access Key from https://web3forms.com/ below:
-const WEB3FORMS_ACCESS_KEY = '2d402a99-cf83-4cdf-89ad-0cdf082b2c61';
-
 function CopyField({
   label,
   value,
@@ -80,6 +77,7 @@ export default function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [botcheck, setBotcheck] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -91,27 +89,31 @@ export default function Contact() {
     setErrorMessage('');
 
     try {
-      const response = await fetch('https://api.web3forms.com/submit', {
+      const response = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Portfolio Contact from ${name} (${email})`,
-          from_name: name,
+          name,
           email,
           message,
+          botcheck,
         }),
       });
 
-      const data = await response.json();
-      if (data.success) {
+      const contentType = response.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await response.json()
+        : { success: false, message: '' };
+
+      if (response.ok && data.success) {
         setStatus('sent');
         setName('');
         setEmail('');
         setMessage('');
+        setBotcheck('');
         setTimeout(() => setStatus('idle'), 5000);
       } else {
         setStatus('error');
@@ -202,10 +204,20 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right Column: Compact Minimalist Direct Contact Form (Web3Forms) */}
+          {/* Right Column: Compact Minimalist Direct Contact Form */}
           <div className="lg:col-span-7 h-full">
             <TiltCard className="p-6 h-full">
               <form onSubmit={handleSubmit} className="space-y-4" style={{ transform: 'translateZ(18px)' }}>
+                <input
+                  type="text"
+                  name="botcheck"
+                  value={botcheck}
+                  onChange={(e) => setBotcheck(e.target.value)}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
                     // DIRECT MESSAGE

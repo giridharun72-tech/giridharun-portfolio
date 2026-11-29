@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { PERSONAL_INFO } from '../../data/portfolioData';
-import { GithubIcon } from '../common/Icons';
+import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import { useTheme } from '../../context/ThemeContext';
 import ThemeToggle from '../common/ThemeToggle';
 
@@ -112,7 +112,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
           <div className="mx-auto flex h-14 md:h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
             
             {/* Left: Brand Identity & Live Pulse */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
               <a href="#" className="flex items-center gap-2 group">
                 <span className="relative flex h-2 w-2">
                   <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`} />
@@ -139,7 +139,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   <a
                     key={link.href}
                     href={link.href}
-                    className={`relative rounded-full px-3.5 py-1 text-[12px] font-medium transition-colors duration-200 ${
+                    className={`relative whitespace-nowrap rounded-full px-2 lg:px-3 py-1 text-[12px] font-medium transition-colors duration-200 ${
                       isActive
                         ? (isDark ? 'text-zinc-100' : 'text-zinc-950 font-semibold')
                         : (isDark ? 'text-zinc-400 hover:text-zinc-200' : 'text-zinc-600 hover:text-zinc-950')
@@ -162,31 +162,46 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               })}
             </nav>
 
-            {/* Right: Theme Toggle, Clock & GitHub Button */}
-            <div className="flex items-center gap-2.5 sm:gap-3">
+            {/* Right: Theme Toggle, Clock, GitHub & LinkedIn Buttons */}
+            <div className="flex items-center gap-2 shrink-0">
               {/* Day / Night Mode Creative Toggle */}
               <ThemeToggle />
 
               {time && (
-                <div className={`hidden lg:flex items-center gap-1.5 text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-zinc-500'}`}>
+                <div className={`hidden lg:flex items-center gap-1.5 whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-zinc-500'}`}>
                   <span className={`inline-block w-1 h-1 rounded-full ${isDark ? 'bg-zinc-600' : 'bg-zinc-400'}`} />
                   {time}
                 </div>
               )}
 
-              <a
-                href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`hidden sm:inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-[12px] font-medium transition-all duration-200 ${
-                  isDark
-                    ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white'
-                    : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-black/25 hover:text-black'
-                }`}
-              >
-                <GithubIcon className="h-3.5 w-3.5" />
-                <span>GitHub</span>
-              </a>
+              <div className="hidden sm:flex items-center gap-2">
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[12px] font-medium transition-all duration-200 ${
+                    isDark
+                      ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white'
+                      : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-black/25 hover:text-black'
+                  }`}
+                >
+                  <GithubIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>GitHub</span>
+                </a>
+                <a
+                  href={PERSONAL_INFO.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[12px] font-medium transition-all duration-200 ${
+                    isDark
+                      ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white'
+                      : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-black/25 hover:text-black'
+                  }`}
+                >
+                  <LinkedinIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
 
               {/* Mobile Menu Button */}
               <button
@@ -225,15 +240,34 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                     {link.label}
                   </a>
                 ))}
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`mt-2 flex items-center gap-2 py-2 text-[14px] ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
-                >
-                  <GithubIcon className="h-4 w-4" />
-                  GitHub Repository
-                </a>
+                <div className={`mt-2 flex items-center gap-3 border-t pt-3 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
+                  <a
+                    href={PERSONAL_INFO.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                      isDark
+                        ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white'
+                        : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-black/25 hover:text-black'
+                    }`}
+                  >
+                    <GithubIcon className="h-4 w-4 shrink-0" />
+                    <span>GitHub</span>
+                  </a>
+                  <a
+                    href={PERSONAL_INFO.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                      isDark
+                        ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white'
+                        : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-black/25 hover:text-black'
+                    }`}
+                  >
+                    <LinkedinIcon className="h-4 w-4 shrink-0" />
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
               </div>
             </motion.div>
           )}

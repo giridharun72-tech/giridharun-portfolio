@@ -89,3 +89,5 @@ npm run build
 - **Portfolio:** [giridharun-portfolio.vercel.app](https://giridharun-portfolio.vercel.app/)
 - **Email:** giridharun72@gmail.com
 - **GitHub:** [@giridharun72-tech](https://github.com/giridharun72-tech)
+
+- © 2026 Giridharun S. All rights reserved. This repository is public for review and demonstration purposes only—please do not copy or redistribute.

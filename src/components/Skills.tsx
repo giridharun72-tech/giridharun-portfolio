@@ -31,8 +31,8 @@ export default function Skills() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[#E3101E] uppercase">// 06</span>
-            <span className="h-px w-6 bg-[#E3101E]/40" />
+            <span className="font-mono text-[11px] tracking-widest text-[#F59E0B] uppercase">// 06</span>
+            <span className="h-px w-6 bg-[#F59E0B]/40" />
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">TECHNICAL ARSENAL</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
@@ -58,7 +58,7 @@ export default function Skills() {
               variants={staggerItemVariants}
               className="h-full"
             >
-              <TiltCard className="p-6 h-full flex flex-col justify-between">
+              <TiltCard className="p-6 h-full flex flex-col justify-between hover:border-[#F59E0B]/70">
                 <div>
                   <h3
                     className={`text-[15px] font-semibold mb-1 transition-colors ${
@@ -87,8 +87,8 @@ export default function Skills() {
                       variants={pillItemVariants}
                       className={`text-[11px] rounded px-2.5 py-1 select-none cursor-default border transition-colors ${
                         isDark
-                          ? 'text-zinc-300 bg-white/[0.04] border-white/[0.06] hover:border-white/20 hover:text-white'
-                          : 'text-zinc-800 bg-black/[0.03] border-black/[0.08] hover:border-black/20 hover:text-black font-medium'
+                          ? 'text-zinc-300 bg-white/[0.04] border-white/[0.06] hover:border-[#F59E0B]/50 hover:text-[#FBBF24]'
+                          : 'text-zinc-800 bg-black/[0.03] border-black/[0.08] hover:border-[#D97706]/50 hover:text-black font-medium'
                       }`}
                     >
                       {s.name}

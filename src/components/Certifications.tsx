@@ -26,7 +26,7 @@ function CertCard({
 
   return (
     <motion.div variants={staggerItemVariants} className="h-full">
-      <TiltCard className="p-6 h-full flex flex-col justify-between">
+      <TiltCard className="p-6 h-full flex flex-col justify-between hover:border-[#F59E0B]/70">
         <div className="flex items-start gap-4">
           <div
             className={`shrink-0 mt-0.5 h-10 w-10 rounded-lg border flex items-center justify-center transition-colors ${
@@ -145,8 +145,8 @@ export default function Certifications() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[#E3101E] uppercase">// 05</span>
-            <span className="h-px w-6 bg-[#E3101E]/40" />
+            <span className="font-mono text-[11px] tracking-widest text-[#F59E0B] uppercase">// 05</span>
+            <span className="h-px w-6 bg-[#F59E0B]/40" />
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">VERIFIED CREDENTIALS</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${

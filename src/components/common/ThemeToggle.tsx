@@ -80,7 +80,7 @@ export default function ThemeToggle() {
       {/* Subtle indicator beacon */}
       <span
         className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-          isDark ? 'bg-[#E3101E] shadow-[0_0_6px_rgba(227,16,30,0.7)]' : 'bg-[#E3101E] shadow-[0_0_6px_rgba(227,16,30,0.5)]'
+          isDark ? 'bg-[#F59E0B] shadow-[0_0_6px_rgba(245,158,11,0.75)]' : 'bg-[#D97706] shadow-[0_0_6px_rgba(217,119,6,0.55)]'
         }`}
       />
     </button>

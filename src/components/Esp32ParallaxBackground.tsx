@@ -84,8 +84,8 @@ export default function Esp32ParallaxBackground() {
           className="w-full h-full rounded-full transition-all duration-700"
           style={{
             background: isDark
-              ? 'radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(200, 210, 230, 0.04) 38%, rgba(227, 16, 30, 0.02) 58%, transparent 75%)'
-              : 'radial-gradient(circle, rgba(227, 16, 30, 0.08) 0%, rgba(255, 255, 255, 0.05) 38%, transparent 75%)',
+              ? 'radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(200, 210, 230, 0.04) 38%, rgba(245, 158, 11, 0.02) 58%, transparent 75%)'
+              : 'radial-gradient(circle, rgba(217, 119, 6, 0.08) 0%, rgba(255, 255, 255, 0.05) 38%, transparent 75%)',
           }}
         />
       </motion.div>

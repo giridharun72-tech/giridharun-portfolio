@@ -8,7 +8,7 @@ Personal engineering portfolio showcasing hands-on electronics, embedded systems
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-09090B?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-Build-09090B?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Styled-09090B?style=flat-square&logo=tailwindcss&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deployed-Vercel-E3101E?style=flat-square&logo=vercel&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployed-Vercel-F59E0B?style=flat-square&logo=vercel&logoColor=16171A)
 
 ---
 
@@ -16,7 +16,7 @@ Personal engineering portfolio showcasing hands-on electronics, embedded systems
 
 - **Hardware-First Project Modals:** Full-frame (`object-contain`) build photos, PCB close-ups, and dark-mode technical schematic blueprints.
 - **Verifiable Proof of Work:** Direct links to 4 runnable **Wokwi ESP32 simulations**, GitHub repositories, live web apps, and interactive certificate modals (NPTEL ELITE, Codtech Internship, Gencraft'26).
-- **High-Contrast 3-Color UI:** Minimalist dark cockpit theme (`#09090B` / `#111113` base, crisp `#FFFFFF` / `#D4D4D8` typography, and `#E3101E` Racing Red accents) optimized for readability on desktop and mobile.
+- **High-Contrast Dark Hardware UI:** Minimalist dark cockpit theme (`#16171A` / `#111113` Carbon Black base, crisp `#F4F4F5` / `#B9BDC3` Titanium Silver typography, and `#F59E0B` / `#FBBF24` PCB Copper & ENIG Gold accents) optimized for readability on desktop and mobile.
 - **Live Contact Dispatch:** Integrated with **Web3Forms** for direct email delivery with custom dark-mode autofill styling.
 - **Production Optimized:** Lazy-loaded media assets, SEO/OpenGraph metadata, and Vercel Analytics.
 

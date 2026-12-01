@@ -49,22 +49,22 @@ export default function ProfilePortrait({ className = '' }: ProfilePortraitProps
         transition={{ type: 'spring', stiffness: 260, damping: 22 }}
         className="relative group w-[280px] sm:w-[340px] lg:w-[365px] xl:w-[390px] mx-auto"
       >
-        {/* Soft Ambient Racing Red Outer Glow */}
+        {/* Warm Deep Copper Outer Ambient Glow */}
         <div
           className="pointer-events-none absolute -inset-4 rounded-3xl blur-2xl transition-opacity duration-500"
           style={{
             background:
-              'radial-gradient(circle at 50% 45%, rgba(227, 16, 30, 0.28) 0%, rgba(227, 16, 30, 0.08) 55%, transparent 78%)',
+              'radial-gradient(circle at 50% 45%, rgba(217, 119, 6, 0.32) 0%, rgba(245, 158, 11, 0.1) 55%, transparent 78%)',
             opacity: isHovered ? 0.95 : 0.65,
           }}
         />
 
-        {/* Clean Rounded-2xl Portrait Card */}
+        {/* Clean Rounded-2xl Portrait Card (Zero Overlays / Zero Brackets) */}
         <div
           className={`relative aspect-[4/4.5] w-full rounded-2xl overflow-hidden border-2 transition-all duration-500 ${
             isDark
-              ? 'border-[#E3101E]/85 bg-[#16171A] shadow-[0_0_48px_rgba(227,16,30,0.28)] group-hover:border-[#E3101E] group-hover:shadow-[0_0_64px_rgba(227,16,30,0.42)]'
-              : 'border-[#E3101E]/85 bg-zinc-900 shadow-[0_14px_45px_rgba(227,16,30,0.2)]'
+              ? 'border-[#F59E0B]/90 bg-[#16171A] shadow-[0_0_48px_rgba(217,119,6,0.28)] group-hover:border-[#FBBF24] group-hover:shadow-[0_0_64px_rgba(245,158,11,0.42)]'
+              : 'border-[#D97706]/90 bg-zinc-900 shadow-[0_14px_45px_rgba(217,119,6,0.22)]'
           }`}
         >
           <img

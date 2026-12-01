@@ -194,7 +194,7 @@ export default function CertificateModal({
                     href={pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E3101E]/40 bg-[#E3101E]/15 px-4 py-2.5 text-xs font-semibold text-[#FF4D58] hover:bg-[#E3101E] hover:text-white transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-4 py-2.5 text-xs font-semibold text-[#FBBF24] hover:bg-[#F59E0B] hover:text-[#16171A] transition-colors"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Open Full-Clarity PDF</span>

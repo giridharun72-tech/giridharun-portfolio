@@ -80,7 +80,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
         {/* Top Signal-Trace Scroll Progress Bar */}
         <motion.div
           style={{ scaleX }}
-          className="fixed top-0 left-0 right-0 h-[2.5px] origin-left z-50 pointer-events-none bg-gradient-to-r from-[#E3101E]/85 via-[#E3101E] to-[#FF4D58] shadow-[0_0_12px_rgba(227,16,30,0.85),0_1px_6px_rgba(227,16,30,0.5)]"
+          className="fixed top-0 left-0 right-0 h-[2.5px] origin-left z-50 pointer-events-none bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FBBF24] shadow-[0_0_12px_rgba(245,158,11,0.85),0_1px_6px_rgba(217,119,6,0.5)]"
         />
 
         {/* ─── Cockpit Corner HUD Bracket Accents ─── */}
@@ -111,8 +111,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
             <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
               <a href="#" className="flex items-center gap-2 group">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-[#E3101E]" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E3101E]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-[#F59E0B]" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F59E0B]" />
                 </span>
                 <span className={`text-[14px] font-bold tracking-tight transition-colors ${isDark ? 'text-zinc-100 group-hover:text-white' : 'text-zinc-950 group-hover:text-black'}`}>
                   {PERSONAL_INFO.name}
@@ -177,8 +177,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[12px] font-medium transition-all duration-200 ${
                     isDark
-                      ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
-                      : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#E3101E]/70 hover:text-black'
+                      ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
+                      : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#D97706]/70 hover:text-black'
                   }`}
                 >
                   <GithubIcon className="h-3.5 w-3.5 shrink-0" />
@@ -190,8 +190,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[12px] font-medium transition-all duration-200 ${
                     isDark
-                      ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
-                      : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#E3101E]/70 hover:text-black'
+                      ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
+                      : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#D97706]/70 hover:text-black'
                   }`}
                 >
                   <LinkedinIcon className="h-3.5 w-3.5 shrink-0" />
@@ -243,8 +243,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${
                       isDark
-                        ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
-                        : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#E3101E]/70 hover:text-black'
+                        ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
+                        : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#D97706]/70 hover:text-black'
                     }`}
                   >
                     <GithubIcon className="h-4 w-4 shrink-0" />
@@ -256,8 +256,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${
                       isDark
-                        ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
-                        : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#E3101E]/70 hover:text-black'
+                        ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
+                        : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#D97706]/70 hover:text-black'
                     }`}
                   >
                     <LinkedinIcon className="h-4 w-4 shrink-0" />

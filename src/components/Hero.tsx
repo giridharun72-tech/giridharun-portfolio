@@ -36,13 +36,13 @@ export default function Hero() {
               <div
                 className={`inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 backdrop-blur-md transition-colors ${
                   isDark
-                    ? 'border-white/15 bg-[#16171A]/85 text-[#B9BDC3]'
+                    ? 'border-[#F59E0B]/25 bg-[#16171A]/85 text-[#B9BDC3]'
                     : 'border-black/10 bg-white/80 text-zinc-700 shadow-xs'
                 }`}
               >
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E3101E] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E3101E]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F59E0B] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F59E0B]" />
                 </span>
                 <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
                   Open to Internships · Embedded Systems · IoT · Core ECE
@@ -53,7 +53,7 @@ export default function Hero() {
             {/* Greeting */}
             <motion.p
               {...fade(0.14)}
-              className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#E3101E] font-semibold mb-2"
+              className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#F59E0B] font-semibold mb-2"
             >
               Hello, I&apos;m
             </motion.p>
@@ -61,7 +61,7 @@ export default function Hero() {
             {/* Hero Display Name */}
             <motion.h1
               {...fade(0.2)}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.03] text-[#E3101E] mb-5 drop-shadow-[0_0_28px_rgba(227,16,30,0.42)]"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.03] text-[#F59E0B] mb-5 drop-shadow-[0_0_28px_rgba(245,158,11,0.38)]"
             >
               {PERSONAL_INFO.name}
             </motion.h1>
@@ -86,7 +86,7 @@ export default function Hero() {
             >
               <MagneticButton
                 href="#projects"
-                className="rounded-full bg-[#E3101E] px-6 py-3 text-[13px] font-bold text-white shadow-[0_0_28px_rgba(227,16,30,0.45)] hover:bg-[#c80d19] hover:shadow-[0_0_36px_rgba(227,16,30,0.65)] transition-all duration-300"
+                className="rounded-full bg-[#F59E0B] px-6 py-3 text-[13px] font-bold text-[#16171A] shadow-[0_0_28px_rgba(245,158,11,0.38)] hover:bg-[#FBBF24] hover:shadow-[0_0_38px_rgba(251,191,36,0.55)] transition-all duration-300"
               >
                 <span className="flex items-center gap-2">
                   See my work
@@ -100,8 +100,8 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
                   isDark
-                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#E3101E]/75 hover:text-white hover:shadow-[0_0_18px_rgba(227,16,30,0.28)]'
-                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#E3101E]/75 hover:text-black shadow-xs'
+                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
+                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#D97706] hover:text-black shadow-xs'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -116,8 +116,8 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
                   isDark
-                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#E3101E]/75 hover:text-white hover:shadow-[0_0_18px_rgba(227,16,30,0.28)]'
-                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#E3101E]/75 hover:text-black shadow-xs'
+                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
+                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#D97706] hover:text-black shadow-xs'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -133,8 +133,8 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
                   isDark
-                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#E3101E]/75 hover:text-white hover:shadow-[0_0_18px_rgba(227,16,30,0.28)]'
-                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#E3101E]/75 hover:text-black shadow-xs'
+                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
+                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#D97706] hover:text-black shadow-xs'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -152,11 +152,11 @@ export default function Hero() {
               <div
                 className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 backdrop-blur-sm transition-colors ${
                   isDark
-                    ? 'border-[#E3101E]/35 bg-[#16171A]/85 text-zinc-200'
-                    : 'border-[#E3101E]/30 bg-white/85 text-zinc-900 shadow-xs'
+                    ? 'border-[#F59E0B]/35 bg-[#16171A]/85 text-[#F4F4F5] shadow-[0_0_16px_rgba(217,119,6,0.12)]'
+                    : 'border-[#D97706]/35 bg-white/85 text-zinc-900 shadow-xs'
                 }`}
               >
-                <Trophy className="h-3.5 w-3.5 text-[#E3101E] shrink-0" />
+                <Trophy className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
                 <span className="font-semibold">WHIZZHACK&apos;26</span>
                 <span className={isDark ? 'text-[#B9BDC3]' : 'text-zinc-600'}>
                   · 1st Prize (Hardware)
@@ -165,10 +165,10 @@ export default function Hero() {
 
               <div
                 className={`inline-flex items-center gap-1.5 px-2 py-1 ${
-                  isDark ? 'text-[#B9BDC3]/75' : 'text-zinc-600'
+                  isDark ? 'text-[#B9BDC3]/80' : 'text-zinc-600'
                 }`}
               >
-                <MapPin className="h-3.5 w-3.5 text-[#E3101E]" />
+                <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" />
                 <span>{PERSONAL_INFO.location}</span>
               </div>
             </motion.div>

@@ -48,17 +48,17 @@ function CopyField({
         className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-mono transition-all cursor-pointer ${
           copied
             ? isDark
-              ? 'border-[#E3101E]/40 bg-[#E3101E]/15 text-[#FF4D58]'
-              : 'border-[#E3101E]/40 bg-[#E3101E]/10 text-[#E3101E]'
+              ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]'
+              : 'border-[#D97706]/45 bg-[#F59E0B]/10 text-[#D97706]'
             : isDark
-            ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-[#E3101E]/60 hover:text-zinc-100'
-            : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:border-[#E3101E]/60 hover:text-black'
+            ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-[#F59E0B]/60 hover:text-zinc-100'
+            : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:border-[#D97706]/60 hover:text-black'
         }`}
         aria-label={`Copy ${label}`}
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-[#E3101E]" />
+            <Check className="h-3.5 w-3.5 text-[#F59E0B]" />
             <span>Copied!</span>
           </>
         ) : (
@@ -129,8 +129,8 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[#E3101E] uppercase">// 07</span>
-            <span className="h-px w-6 bg-[#E3101E]/40" />
+            <span className="font-mono text-[11px] tracking-widest text-[#F59E0B] uppercase">// 07</span>
+            <span className="h-px w-6 bg-[#F59E0B]/40" />
             <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">TRANSMISSION &amp; COLLABORATION</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
@@ -158,8 +158,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#E3101E]/70 hover:text-black font-medium shadow-xs'
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
+                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#D97706]/70 hover:text-black font-medium shadow-xs'
                 }`}
               >
                 <GithubIcon className="h-4 w-4 shrink-0" />
@@ -172,8 +172,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#E3101E]/70 hover:text-black font-medium shadow-xs'
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
+                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#D97706]/70 hover:text-black font-medium shadow-xs'
                 }`}
               >
                 {/* LinkedIn icon — inline SVG (lucide-react version has no Linkedin export) */}
@@ -191,8 +191,8 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
                   isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#E3101E]/70 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#E3101E]/70 hover:text-black font-medium shadow-xs'
+                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
+                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#D97706]/70 hover:text-black font-medium shadow-xs'
                 }`}
               >
                 <span>IoT Hub</span>
@@ -243,8 +243,8 @@ export default function Contact() {
                       placeholder="Your name"
                       className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
-                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30 focus:ring-1 focus:ring-white/15'
-                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30 focus:ring-1 focus:ring-black/15'
+                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
+                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-[#D97706]/70 focus:ring-1 focus:ring-[#D97706]/30'
                       }`}
                     />
                   </div>
@@ -267,8 +267,8 @@ export default function Contact() {
                       placeholder="you@example.com"
                       className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
-                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30 focus:ring-1 focus:ring-white/15'
-                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30 focus:ring-1 focus:ring-black/15'
+                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
+                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-[#D97706]/70 focus:ring-1 focus:ring-[#D97706]/30'
                       }`}
                     />
                   </div>
@@ -293,8 +293,8 @@ export default function Contact() {
                     placeholder="Share a project idea, internship opportunity, or hardware question..."
                     className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none resize-none transition-colors ${
                       isDark
-                        ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30 focus:ring-1 focus:ring-white/15'
-                        : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30 focus:ring-1 focus:ring-black/15'
+                        ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
+                        : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-[#D97706]/70 focus:ring-1 focus:ring-[#D97706]/30'
                     }`}
                   />
                 </div>

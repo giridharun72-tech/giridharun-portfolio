@@ -39,13 +39,17 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     id: 'sih-internal',
-    title: 'Smart India Hackathon (SIH) Internal College Round',
-    subtitle: 'Competitive Institutional Selection',
-    organization: 'M. Kumarasamy College of Engineering (Autonomous), Karur',
-    date: '2026',
+    title: 'Smart India Hackathon (SIH) Internal College Round 2026',
+    subtitle: 'Official Institutional Nomination · Team NEURONEX (S.No. 50)',
+    organization: 'Research & Innovation Cell, M. Kumarasamy College of Engineering (Autonomous), Karur',
+    date: '09–10 September 2026',
     topic: 'Autonomous Mine Deformation & Early Warning System',
-    badge: 'Top 50 Selection',
-    summary: 'Competed among 50 engineering teams presenting an offline LoRa mesh telemetry network and multi-sensor borehole monitoring array for underground mine safety.',
+    badge: 'SIH 2026 · INTERNAL NOMINATION · PS ID: SIH26025 (HARDWARE)',
+    nominationPdfUrl: '/sih-2026-nomination.pdf',
+    nominationPdfTitle: 'MKCE Internal SIH 2026 Nomination List — Team NEURONEX (S.No. 50)',
+    nominationDownloadName: 'MKCE_SIH2026_Nomination_NEURONEX.pdf',
+    summary:
+      'Officially listed on the MKCE Research & Innovation Cell nomination sheet as Team NEURONEX (Team Leader Kanishkar N, alongside Kavin B, Giridharun S, Kanishkaa JB, Kanishka S, and Gobika E — S.No. 50, Waiting List) for our offline LoRa multi-node mesh mine deformation and early warning system.',
   },
   {
     id: 'science-sparkathon-26',

@@ -37,6 +37,9 @@ export interface Achievement {
   awardPhoto?: string;
   awardPhotoCaption?: string;
   linkedInPostUrl?: string;
+  nominationPdfUrl?: string;
+  nominationPdfTitle?: string;
+  nominationDownloadName?: string;
   certificateKey?: string;
   certificateImage?: string;
   certificateUrl?: string;

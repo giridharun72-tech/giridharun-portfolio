@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
+  Download,
   ExternalLink,
   FileCheck2,
+  FileText,
   FlaskConical,
   Image as ImageIcon,
   Radio,
@@ -15,6 +17,7 @@ import { ACHIEVEMENTS } from '../data/portfolioData';
 import type { Achievement } from '../types';
 import CertificateModal from './common/CertificateModal';
 import AwardPhotoModal from './common/AwardPhotoModal';
+import PdfProofModal from './common/PdfProofModal';
 import TiltCard from './common/TiltCard';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
@@ -31,10 +34,12 @@ function AchievementCard({
   item,
   onViewCert,
   onViewAwardPhoto,
+  onViewNomination,
 }: {
   item: Achievement;
   onViewCert: (img: string, title: string) => void;
   onViewAwardPhoto: (img: string, caption: string) => void;
+  onViewNomination: (url: string, title: string, downloadName: string) => void;
 }) {
   const isWinner = item.id === 'whizzhack-26';
   const { isDark } = useTheme();
@@ -131,6 +136,40 @@ function AchievementCard({
                   <span>View Award Photo</span>
                 </button>
               )}
+              {item.nominationPdfUrl && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onViewNomination(
+                        item.nominationPdfUrl!,
+                        item.nominationPdfTitle || item.title,
+                        item.nominationDownloadName || 'MKCE_SIH2026_Nomination_NEURONEX.pdf'
+                      )
+                    }
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-200 cursor-pointer focus-amber ${
+                      isDark
+                        ? 'border-[var(--accent-amber)]/55 bg-[var(--accent-amber)]/10 text-[var(--accent-gold)] hover:border-[var(--accent-gold)] hover:bg-[var(--accent-amber)]/20 hover:shadow-[var(--amber-glow-soft)]'
+                        : 'border-[var(--accent-copper)]/60 bg-[var(--accent-amber)]/12 text-[var(--accent-copper)] hover:border-[var(--accent-copper)] hover:bg-[var(--accent-amber)]/22'
+                    }`}
+                  >
+                    <FileText className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                    <span>View Nomination Proof</span>
+                  </button>
+                  <a
+                    href={item.nominationPdfUrl}
+                    download={item.nominationDownloadName || 'MKCE_SIH2026_Nomination_NEURONEX.pdf'}
+                    className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-colors focus-amber ${
+                      isDark
+                        ? 'text-[var(--text-muted)] hover:text-[var(--accent-gold)]'
+                        : 'text-zinc-600 hover:text-[var(--accent-copper)]'
+                    }`}
+                  >
+                    <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
+                    <span>Download PDF</span>
+                  </a>
+                </>
+              )}
               {(item.certificateImage || item.certificateUrl) && (
                 <button
                   type="button"
@@ -173,6 +212,11 @@ function AchievementCard({
 export default function Achievements() {
   const [modal, setModal] = useState<{ img: string; title: string } | null>(null);
   const [awardModal, setAwardModal] = useState<{ img: string; caption: string } | null>(null);
+  const [pdfModal, setPdfModal] = useState<{
+    url: string;
+    title: string;
+    downloadName: string;
+  } | null>(null);
   const { isDark } = useTheme();
 
   return (
@@ -207,6 +251,9 @@ export default function Achievements() {
               item={a}
               onViewCert={(img, title) => setModal({ img, title })}
               onViewAwardPhoto={(img, caption) => setAwardModal({ img, caption })}
+              onViewNomination={(url, title, downloadName) =>
+                setPdfModal({ url, title, downloadName })
+              }
             />
           ))}
         </motion.div>
@@ -229,6 +276,17 @@ export default function Achievements() {
           awardModal?.caption ||
           'Official Recognition — Dept. of ECE, M. Kumarasamy College of Engineering, Karur'
         }
+      />
+
+      <PdfProofModal
+        isOpen={Boolean(pdfModal)}
+        onClose={() => setPdfModal(null)}
+        pdfUrl={pdfModal?.url || '/sih-2026-nomination.pdf'}
+        headerTitle={
+          pdfModal?.title ||
+          'MKCE Internal SIH 2026 Nomination List — Team NEURONEX (S.No. 50)'
+        }
+        downloadName={pdfModal?.downloadName || 'MKCE_SIH2026_Nomination_NEURONEX.pdf'}
       />
     </SectionTransition>
   );

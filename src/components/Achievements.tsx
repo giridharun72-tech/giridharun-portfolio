@@ -1,6 +1,16 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Users, FileText, Image as ImageIcon, ExternalLink } from 'lucide-react';
+import {
+  Activity,
+  ExternalLink,
+  FileCheck2,
+  FlaskConical,
+  Image as ImageIcon,
+  Radio,
+  Trophy,
+  Users,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { ACHIEVEMENTS } from '../data/portfolioData';
 import type { Achievement } from '../types';
 import CertificateModal from './common/CertificateModal';
@@ -8,6 +18,14 @@ import AwardPhotoModal from './common/AwardPhotoModal';
 import TiltCard from './common/TiltCard';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
+
+const ACHIEVEMENT_ICON_MAP: Record<string, { Icon: LucideIcon; tone: 'gold' | 'amber' }> = {
+  'whizzhack-26': { Icon: Trophy, tone: 'gold' },
+  'sih-internal': { Icon: Radio, tone: 'amber' },
+  'science-sparkathon-26': { Icon: FlaskConical, tone: 'amber' },
+  'project-exhibition-26': { Icon: Activity, tone: 'amber' },
+  'eminence-association': { Icon: Users, tone: 'amber' },
+};
 
 function AchievementCard({
   item,
@@ -20,6 +38,16 @@ function AchievementCard({
 }) {
   const isWinner = item.id === 'whizzhack-26';
   const { isDark } = useTheme();
+  const { Icon, tone } = ACHIEVEMENT_ICON_MAP[item.id] ?? { Icon: Trophy, tone: 'amber' as const };
+
+  const iconBoxStyle =
+    tone === 'gold'
+      ? isDark
+        ? 'bg-[#FBBF24]/12 border-[#FBBF24]/40 text-[#FBBF24]'
+        : 'bg-[#FBBF24]/20 border-[#D97706]/45 text-[var(--accent-copper)]'
+      : isDark
+        ? 'bg-[#F59E0B]/10 border-[#F59E0B]/30 text-[#F59E0B]'
+        : 'bg-[#F59E0B]/15 border-[#D97706]/35 text-[var(--accent-copper)]';
 
   return (
     <motion.div variants={staggerItemVariants} className="h-full">
@@ -32,22 +60,10 @@ function AchievementCard({
       >
         <div className="flex items-start gap-3">
           <div
-            className={`shrink-0 mt-0.5 h-9 w-9 rounded-lg border flex items-center justify-center transition-colors ${
-              isWinner
-                ? isDark
-                  ? 'bg-[#FBBF24]/12 border-[#FBBF24]/35 text-[#FBBF24]'
-                  : 'bg-[#FBBF24]/20 border-[#D97706]/40 text-[#92400E]'
-                : isDark
-                  ? 'bg-white/[0.04] border-white/[0.06] text-zinc-400'
-                  : 'bg-black/[0.04] border-black/[0.08] text-zinc-700'
-            }`}
+            className={`shrink-0 mt-0.5 w-10 h-10 rounded-lg border flex items-center justify-center transition-colors ${iconBoxStyle}`}
             style={{ transform: 'translateZ(20px)' }}
           >
-            {isWinner ? (
-              <Trophy className="h-4 w-4" />
-            ) : (
-              <Users className="h-4 w-4" />
-            )}
+            <Icon className="h-5 w-5 shrink-0" strokeWidth={1.75} />
           </div>
           <div className="flex-1 min-w-0">
             {item.highlightPill ? (
@@ -111,7 +127,7 @@ function AchievementCard({
                       : 'border-[var(--accent-copper)]/60 bg-[var(--accent-amber)]/12 text-[var(--accent-copper)] hover:border-[var(--accent-copper)] hover:bg-[var(--accent-amber)]/22'
                   }`}
                 >
-                  <ImageIcon className="h-3.5 w-3.5 shrink-0" />
+                  <ImageIcon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                   <span>View Award Photo</span>
                 </button>
               )}
@@ -128,7 +144,7 @@ function AchievementCard({
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
                   }`}
                 >
-                  <FileText className="h-3 w-3" /> View Certificate
+                  <FileCheck2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} /> View Certificate
                 </button>
               )}
               {item.linkedInPostUrl && (
@@ -143,7 +159,7 @@ function AchievementCard({
                   }`}
                 >
                   <span>Official MKCE Post</span>
-                  <ExternalLink className="h-3 w-3 shrink-0" />
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                 </a>
               )}
             </div>

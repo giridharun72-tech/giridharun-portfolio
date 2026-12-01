@@ -73,7 +73,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
       <div
         className={`relative w-full rounded-2xl md:rounded-[28px] lg:rounded-[32px] border overflow-hidden transition-all duration-400 ${
           isDark
-            ? 'border-white/[0.09] bg-[#09090B]/45 shadow-[0_0_50px_rgba(0,0,0,0.8)]'
+            ? 'border-white/[0.09] bg-[#16171A]/35 shadow-[0_0_50px_rgba(0,0,0,0.8)]'
             : 'border-black/[0.09] bg-[#F8F9FA]/75 shadow-[0_12px_45px_rgba(0,0,0,0.06)]'
         }`}
       >

@@ -107,3 +107,13 @@ html.light textarea:-webkit-autofill:focus {
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+/* Hide OS cursor only on desktop fine-pointer devices where CustomCursor is active */
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"] {
+    cursor: none !important;
+  }
+}

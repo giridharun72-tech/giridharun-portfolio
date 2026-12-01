@@ -1,180 +1,179 @@
 import { motion } from 'framer-motion';
-import { MapPin, ArrowDown, Mail, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowDown, Download, MapPin, Trophy } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
 import ProfilePortrait from './common/ProfilePortrait';
+import { GithubIcon, LinkedinIcon } from './common/Icons';
 import { STUDIO_EASE } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 const fade = (delay: number) => ({
-  initial: { opacity: 0, y: 28, scale: 0.98 } as const,
+  initial: { opacity: 0, y: 24, scale: 0.985 } as const,
   animate: { opacity: 1, y: 0, scale: 1 } as const,
-  transition: { duration: 0.7, delay, ease: STUDIO_EASE },
+  transition: { duration: 0.65, delay, ease: STUDIO_EASE },
 });
 
 export default function Hero() {
   const { isDark } = useTheme();
 
   return (
-    <section id="hero" className="relative min-h-[90vh] md:min-h-screen flex items-center">
-      <div className="mx-auto w-full max-w-6xl px-6 pt-24 pb-16 md:pt-32 md:pb-24">
-        <div className="max-w-2xl relative z-10">
-          
-          {/* ─── Cockpit Pilot Dossier & Telemetry Bar ─── */}
-          <motion.div {...fade(0.12)} className="flex items-center gap-5 sm:gap-6 mb-7">
-            {/* Studio Dossier Portrait */}
-            <ProfilePortrait size="md" />
-
-            {/* Telemetry & Identity Meta Stack */}
-            <div className="flex flex-col gap-2 min-w-0">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 backdrop-blur-md transition-colors ${
-                    isDark
-                      ? 'border-white/10 bg-white/[0.03] text-zinc-300'
-                      : 'border-black/10 bg-black/[0.03] text-zinc-700'
-                  }`}
-                >
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-[#E3101E]" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E3101E]" />
-                  </span>
-                  <span className="text-[11px] font-mono tracking-wider uppercase">
-                    {isDark ? 'HARDWARE ONLINE' : 'SOLAR HARVEST ACTIVE'}
-                  </span>
-                </div>
-
-                <div className={`flex items-center gap-1.5 text-[12px] ${isDark ? 'text-zinc-500' : 'text-zinc-500'}`}>
-                  <MapPin className="h-3.5 w-3.5" />
-                  <span>{PERSONAL_INFO.location}</span>
-                </div>
+    <section id="hero" className="relative min-h-[88vh] md:min-h-screen flex items-center">
+      <div className="mx-auto w-full max-w-6xl px-6 pt-24 pb-16 md:pt-28 md:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
+          {/* ─── Left Column: Split-Screen ECE Narrative & CTAs ─── */}
+          <div className="lg:col-span-7 relative z-10 text-left">
+            {/* Status Pill */}
+            <motion.div {...fade(0.08)} className="mb-6">
+              <div
+                className={`inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 backdrop-blur-md transition-colors ${
+                  isDark
+                    ? 'border-white/15 bg-[#16171A]/85 text-[#B9BDC3]'
+                    : 'border-black/10 bg-white/80 text-zinc-700 shadow-xs'
+                }`}
+              >
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E3101E] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#E3101E]" />
+                </span>
+                <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
+                  Open to Internships · Embedded Systems · IoT · Core ECE
+                </span>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
 
-          {/* ─── Hero Headline (100% Flush Left Alignment with Rest of Page) ─── */}
-          <motion.div {...fade(0.2)} className="mb-4">
-            <span className={`block text-[11px] font-mono tracking-[0.25em] uppercase mb-2 ${isDark ? 'text-zinc-500' : 'text-zinc-500'}`}>
-              HARDWARE · IOT · CLOUD
-            </span>
-            <h1
-              className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none transition-colors duration-300 ${
-                isDark ? 'text-white' : 'text-zinc-950'
-              }`}
+            {/* Greeting */}
+            <motion.p
+              {...fade(0.14)}
+              className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#E3101E] font-semibold mb-2"
+            >
+              Hello, I&apos;m
+            </motion.p>
+
+            {/* Hero Display Name */}
+            <motion.h1
+              {...fade(0.2)}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.03] text-[#E3101E] mb-5 drop-shadow-[0_0_28px_rgba(227,16,30,0.42)]"
             >
               {PERSONAL_INFO.name}
-            </h1>
-          </motion.div>
+            </motion.h1>
 
-          {/* Subtitle */}
-          <motion.p
-            {...fade(0.26)}
-            className={`text-[15px] md:text-lg font-medium mb-5 leading-relaxed transition-colors duration-300 ${
-              isDark ? 'text-zinc-300' : 'text-zinc-800'
-            }`}
-          >
-            B.E. Electronics &amp; Communication Engineering · Embedded Systems, IoT &amp; Full-Stack Developer
-          </motion.p>
+            {/* Concise Core ECE & IoT Bio */}
+            <motion.p
+              {...fade(0.28)}
+              className={`text-[15px] md:text-[16px] leading-relaxed mb-8 max-w-xl transition-colors ${
+                isDark ? 'text-[#B9BDC3]' : 'text-zinc-700'
+              }`}
+            >
+              B.E. Electronics &amp; Communication Engineering student at MKCE, Karur (8.18 CGPA).
+              Engineering end-to-end embedded and IoT systems—from 100% analog closed-loop PWM
+              circuits and offline LoRa mine-safety networks to intelligent sensor-driven hardware
+              platforms.
+            </motion.p>
 
-          {/* Bio */}
-          <motion.p
-            {...fade(0.34)}
-            className={`text-[14px] md:text-[15px] leading-relaxed mb-7 max-w-xl transition-colors duration-300 ${
-              isDark ? 'text-zinc-400/90' : 'text-zinc-600'
-            }`}
-          >
-            {PERSONAL_INFO.pitch}
-          </motion.p>
+            {/* Pill CTA Buttons */}
+            <motion.div
+              {...fade(0.36)}
+              className="flex flex-wrap items-center gap-3 mb-7"
+            >
+              <MagneticButton
+                href="#projects"
+                className="rounded-full bg-[#E3101E] px-6 py-3 text-[13px] font-bold text-white shadow-[0_0_28px_rgba(227,16,30,0.45)] hover:bg-[#c80d19] hover:shadow-[0_0_36px_rgba(227,16,30,0.65)] transition-all duration-300"
+              >
+                <span className="flex items-center gap-2">
+                  See my work
+                  <ArrowDown className="h-4 w-4" />
+                </span>
+              </MagneticButton>
 
-          {/* Interactive Metric Highlights */}
+              <MagneticButton
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
+                  isDark
+                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#E3101E]/75 hover:text-white hover:shadow-[0_0_18px_rgba(227,16,30,0.28)]'
+                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#E3101E]/75 hover:text-black shadow-xs'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <LinkedinIcon className="h-4 w-4" />
+                  LinkedIn
+                </span>
+              </MagneticButton>
+
+              <MagneticButton
+                href={PERSONAL_INFO.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
+                  isDark
+                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#E3101E]/75 hover:text-white hover:shadow-[0_0_18px_rgba(227,16,30,0.28)]'
+                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#E3101E]/75 hover:text-black shadow-xs'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <GithubIcon className="h-4 w-4" />
+                  GitHub
+                </span>
+              </MagneticButton>
+
+              <MagneticButton
+                href="/assets/giridharun_resume.pdf"
+                download="Giridharun_S_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
+                  isDark
+                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#E3101E]/75 hover:text-white hover:shadow-[0_0_18px_rgba(227,16,30,0.28)]'
+                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#E3101E]/75 hover:text-black shadow-xs'
+                }`}
+              >
+                <span className="flex items-center gap-2">
+                  <Download className="h-4 w-4" />
+                  Resume
+                </span>
+              </MagneticButton>
+            </motion.div>
+
+            {/* Highlight & Location Badges */}
+            <motion.div
+              {...fade(0.44)}
+              className="flex flex-wrap items-center gap-3 text-[12px]"
+            >
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 backdrop-blur-sm transition-colors ${
+                  isDark
+                    ? 'border-[#E3101E]/35 bg-[#16171A]/85 text-zinc-200'
+                    : 'border-[#E3101E]/30 bg-white/85 text-zinc-900 shadow-xs'
+                }`}
+              >
+                <Trophy className="h-3.5 w-3.5 text-[#E3101E] shrink-0" />
+                <span className="font-semibold">WHIZZHACK&apos;26</span>
+                <span className={isDark ? 'text-[#B9BDC3]' : 'text-zinc-600'}>
+                  · 1st Prize (Hardware)
+                </span>
+              </div>
+
+              <div
+                className={`inline-flex items-center gap-1.5 px-2 py-1 ${
+                  isDark ? 'text-[#B9BDC3]/75' : 'text-zinc-600'
+                }`}
+              >
+                <MapPin className="h-3.5 w-3.5 text-[#E3101E]" />
+                <span>{PERSONAL_INFO.location}</span>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* ─── Right Column: Large Featured ECE Portrait Card ─── */}
           <motion.div
-            {...fade(0.42)}
-            className="flex flex-wrap items-center gap-3 mb-9 text-[12px] md:text-[13px]"
+            initial={{ opacity: 0, scale: 0.94, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.22, ease: STUDIO_EASE }}
+            className="lg:col-span-5 flex justify-center lg:justify-end relative z-10"
           >
-            <div
-              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-1.5 backdrop-blur-sm transition-colors ${
-                isDark
-                  ? 'border-white/[0.08] bg-white/[0.03]'
-                  : 'border-black/[0.08] bg-black/[0.03]'
-              }`}
-            >
-              <span className={`font-semibold ${isDark ? 'text-white' : 'text-zinc-950'}`}>WHIZZHACK&apos;26</span>
-              <span className="text-zinc-500">1st Prize (Hardware Track)</span>
-            </div>
-            <div
-              className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-1.5 backdrop-blur-sm transition-colors ${
-                isDark
-                  ? 'border-white/[0.08] bg-white/[0.03]'
-                  : 'border-black/[0.08] bg-black/[0.03]'
-              }`}
-            >
-              <span className={`font-mono font-semibold ${isDark ? 'text-white' : 'text-zinc-950'}`}>8.18 CGPA</span>
-              <span className="text-zinc-500">(Sem 1 &amp; 2)</span>
-            </div>
+            <ProfilePortrait />
           </motion.div>
-
-          {/* Magnetic CTA Buttons */}
-          <motion.div {...fade(0.5)} className="flex flex-wrap items-center gap-3.5">
-            <MagneticButton
-              href="#projects"
-              className={`rounded-xl px-5 py-3 text-[13px] font-bold transition-all duration-300 ${
-                isDark
-                  ? 'bg-white text-zinc-950 shadow-[0_0_25px_rgba(255,255,255,0.2)] hover:bg-zinc-200'
-                  : 'bg-zinc-950 text-white shadow-[0_6px_25px_rgba(0,0,0,0.18)] hover:bg-zinc-800'
-              }`}
-            >
-              <span className="flex items-center gap-2">
-                View Projects
-                <ArrowDown className="h-4 w-4" />
-              </span>
-            </MagneticButton>
-
-            <MagneticButton
-              href="#certifications"
-              className={`rounded-xl border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
-                isDark
-                  ? 'border-white/15 bg-white/[0.03] text-zinc-200 hover:border-white/30 hover:text-white'
-                  : 'border-black/15 bg-white/80 text-zinc-800 hover:border-black/30 hover:text-black shadow-sm'
-              }`}
-            >
-              <span className="flex items-center gap-1.5">
-                Certifications
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-              </span>
-            </MagneticButton>
-
-            <MagneticButton
-              href="/assets/giridharun_resume.pdf"
-              download="Giridharun_S_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`rounded-xl border px-4 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
-                isDark
-                  ? 'border-white/15 bg-white/[0.03] text-zinc-200 hover:border-white/30 hover:text-white'
-                  : 'border-black/15 bg-white/80 text-zinc-800 hover:border-black/30 hover:text-black shadow-sm'
-              }`}
-            >
-              <span className="flex items-center gap-1.5">
-                <Download className="h-3.5 w-3.5 opacity-70" />
-                Download Resume
-              </span>
-            </MagneticButton>
-
-            <MagneticButton
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className={`rounded-xl border px-4 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
-                isDark
-                  ? 'border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/20 hover:text-zinc-200'
-                  : 'border-black/10 bg-white/60 text-zinc-600 hover:border-black/20 hover:text-black shadow-sm'
-              }`}
-            >
-              <span className="flex items-center gap-2">
-                <Mail className="h-4 w-4" />
-                {PERSONAL_INFO.email}
-              </span>
-            </MagneticButton>
-          </motion.div>
-
         </div>
       </div>
     </section>

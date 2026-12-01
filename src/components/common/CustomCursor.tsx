@@ -1,89 +1,161 @@
-import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { useTheme } from '../../context/ThemeContext';
+
+const INTERACTIVE_SELECTOR =
+  'a, button, [role="button"], input, textarea, select, .group, .interactive-hover';
 
 export default function CustomCursor() {
   const { isDark } = useTheme();
-  const [visible, setVisible] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+  const [enabled, setEnabled] = useState(false);
 
-  const mouseX = useMotionValue(-100);
-  const mouseY = useMotionValue(-100);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
 
-  // Smooth springs for trailing follower
-  const springX = useSpring(mouseX, { stiffness: 450, damping: 28 });
-  const springY = useSpring(mouseY, { stiffness: 450, damping: 28 });
+  const isDarkRef = useRef(isDark);
+  useEffect(() => {
+    isDarkRef.current = isDark;
+  }, [isDark]);
 
   useEffect(() => {
-    // Only enable on desktop with fine pointer
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (typeof window === 'undefined') return;
+    const finePointer = window.matchMedia('(pointer: fine)');
+    const coarsePointer = window.matchMedia('(pointer: coarse)');
+
+    const checkPointer = () => {
+      setEnabled(finePointer.matches && !coarsePointer.matches);
+    };
+
+    checkPointer();
+    finePointer.addEventListener('change', checkPointer);
+    coarsePointer.addEventListener('change', checkPointer);
+    return () => {
+      finePointer.removeEventListener('change', checkPointer);
+      coarsePointer.removeEventListener('change', checkPointer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) return;
+
+    let animId = 0;
+    let visible = false;
+    let isHovered = false;
+    let isClicked = false;
+
+    const target = { x: -100, y: -100 };
+    const ring = { x: -100, y: -100, size: 30 };
+
+    const updateVisibility = (show: boolean) => {
+      visible = show;
+      if (dotRef.current) dotRef.current.style.opacity = show ? '1' : '0';
+      if (ringRef.current) ringRef.current.style.opacity = show ? '1' : '0';
+    };
 
     const onMouseMove = (e: MouseEvent) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
-      if (!visible) setVisible(true);
+      target.x = e.clientX;
+      target.y = e.clientY;
+
+      // Instant zero-lag 6px Racing Red center dot via translate3d
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${e.clientX - 3}px, ${e.clientY - 3}px, 0)`;
+      }
+
+      if (!visible) {
+        ring.x = e.clientX;
+        ring.y = e.clientY;
+        updateVisibility(true);
+      }
+
+      const el = e.target as HTMLElement | null;
+      isHovered = Boolean(el?.closest(INTERACTIVE_SELECTOR));
     };
 
-    const onMouseLeave = () => setVisible(false);
-
-    // Track hovered interactive elements
-    const onMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const interactive = target.closest('a, button, [role="button"], input, textarea, .group, .interactive-hover');
-      setIsHovered(!!interactive);
+    const onMouseDown = () => {
+      isClicked = true;
     };
 
-    window.addEventListener('mousemove', onMouseMove);
+    const onMouseUp = () => {
+      isClicked = false;
+    };
+
+    const onMouseLeave = () => {
+      updateVisibility(false);
+    };
+
+    const onTouchStart = () => {
+      updateVisibility(false);
+      setEnabled(false);
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    window.addEventListener('mousedown', onMouseDown, { passive: true });
+    window.addEventListener('mouseup', onMouseUp, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
-    window.addEventListener('mouseover', onMouseOver);
+    window.addEventListener('touchstart', onTouchStart, { passive: true, once: true });
+
+    const tick = () => {
+      // Smooth lerp trailing interpolation for 30px Titanium Silver ring
+      ring.x += (target.x - ring.x) * 0.18;
+      ring.y += (target.y - ring.y) * 0.18;
+
+      const targetSize = isClicked ? 22 : isHovered ? 44 : 30;
+      ring.size += (targetSize - ring.size) * 0.22;
+
+      const rEl = ringRef.current;
+      if (rEl) {
+        const half = ring.size * 0.5;
+        rEl.style.width = `${ring.size}px`;
+        rEl.style.height = `${ring.size}px`;
+        rEl.style.transform = `translate3d(${ring.x - half}px, ${ring.y - half}px, 0)`;
+
+        if (isHovered || isClicked) {
+          rEl.style.borderColor = '#E3101E';
+          rEl.style.backgroundColor = 'rgba(227, 16, 30, 0.1)';
+        } else {
+          rEl.style.borderColor = isDarkRef.current
+            ? 'rgba(185, 189, 195, 0.72)'
+            : 'rgba(22, 23, 26, 0.45)';
+          rEl.style.backgroundColor = 'transparent';
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
+    };
+
+    animId = requestAnimationFrame(tick);
 
     return () => {
+      cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('mouseup', onMouseUp);
       document.removeEventListener('mouseleave', onMouseLeave);
-      window.removeEventListener('mouseover', onMouseOver);
+      window.removeEventListener('touchstart', onTouchStart);
     };
-  }, [mouseX, mouseY, visible]);
+  }, [enabled]);
 
-  if (!visible) return null;
+  if (!enabled) return null;
 
   return (
-    <div className="hidden lg:block pointer-events-none fixed inset-0 z-[999] overflow-hidden">
-      {/* Center crisp dot */}
-      <motion.div
-        className={`fixed top-0 left-0 h-1.5 w-1.5 rounded-full -translate-x-1/2 -translate-y-1/2 pointer-events-none transition-colors duration-300 ${
-          isDark ? 'bg-white' : 'bg-zinc-950'
-        }`}
-        style={{
-          x: mouseX,
-          y: mouseY,
-        }}
+    <div className="pointer-events-none fixed inset-0 z-[10001] overflow-hidden" aria-hidden="true">
+      {/* Instant 6px Racing Red center dot */}
+      <div
+        ref={dotRef}
+        style={{ opacity: 0, willChange: 'transform' }}
+        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#E3101E] shadow-[0_0_8px_rgba(227,16,30,0.8)] transition-opacity duration-150"
       />
 
-      {/* Smooth outer follower ring */}
-      <motion.div
-        className="fixed top-0 left-0 rounded-full border -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+      {/* Smoothly trailing 30px Titanium Silver precision ring */}
+      <div
+        ref={ringRef}
         style={{
-          x: springX,
-          y: springY,
+          width: 30,
+          height: 30,
+          opacity: 0,
+          borderColor: isDark ? 'rgba(185, 189, 195, 0.72)' : 'rgba(22, 23, 26, 0.45)',
+          willChange: 'transform, width, height',
         }}
-        animate={{
-          width: isHovered ? 42 : 24,
-          height: isHovered ? 42 : 24,
-          borderColor: isHovered
-            ? isDark
-              ? 'rgba(255, 255, 255, 0.45)'
-              : 'rgba(0, 0, 0, 0.55)'
-            : isDark
-            ? 'rgba(255, 255, 255, 0.18)'
-            : 'rgba(0, 0, 0, 0.22)',
-          backgroundColor: isHovered
-            ? isDark
-              ? 'rgba(255, 255, 255, 0.04)'
-              : 'rgba(0, 0, 0, 0.04)'
-            : 'transparent',
-        }}
-        transition={{ duration: 0.18, ease: 'easeOut' }}
+        className="fixed top-0 left-0 rounded-full border-[1.5px] transition-[border-color,background-color,opacity] duration-150"
       />
     </div>
   );

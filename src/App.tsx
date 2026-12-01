@@ -1,8 +1,7 @@
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
 import StudioCockpitFrame from './components/layout/StudioCockpitFrame';
-import Esp32ParallaxBackground from './components/Esp32ParallaxBackground';
-import AmbientParticles from './components/common/AmbientParticles';
+import PcbCircuitBackground from './components/PcbCircuitBackground';
 import CustomCursor from './components/common/CustomCursor';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -17,13 +16,10 @@ import Footer from './components/Footer';
 export default function App() {
   return (
     <ThemeProvider>
-      {/* High-resolution ESP32 studio parallax background with dynamic day/night aura */}
-      <Esp32ParallaxBackground />
+      {/* 60 FPS interactive PCB circuit background on Carbon Black */}
+      <PcbCircuitBackground />
 
-      {/* 60fps ambient particle constellation */}
-      <AmbientParticles />
-
-      {/* Desktop subtle custom cursor */}
+      {/* Desktop fine-pointer hardware cursor */}
       <CustomCursor />
 
       {/* Studio Cockpit HUD Frame with integrated navigation & day/night toggle */}

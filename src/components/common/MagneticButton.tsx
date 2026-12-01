@@ -4,21 +4,25 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 interface MagneticButtonProps {
   children: React.ReactNode;
   className?: string;
+  wrapperClassName?: string;
   href?: string;
   onClick?: () => void;
   target?: string;
   rel?: string;
   download?: string;
+  ariaLabel?: string;
 }
 
 export default function MagneticButton({
   children,
   className = '',
+  wrapperClassName = '',
   href,
   onClick,
   target,
   rel,
   download,
+  ariaLabel,
 }: MagneticButtonProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -62,14 +66,27 @@ export default function MagneticButton({
 
   if (href) {
     return (
-      <a href={href} onClick={onClick} target={target} rel={rel} download={download} className="inline-block">
+      <a
+        href={href}
+        onClick={onClick}
+        target={target}
+        rel={rel}
+        download={download}
+        aria-label={ariaLabel}
+        className={`inline-flex rounded-full focus-amber ${wrapperClassName}`}
+      >
         {content}
       </a>
     );
   }
 
   return (
-    <button onClick={onClick} className="inline-block bg-transparent p-0 border-0">
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={ariaLabel}
+      className={`inline-flex rounded-full bg-transparent p-0 border-0 focus-amber ${wrapperClassName}`}
+    >
       {content}
     </button>
   );

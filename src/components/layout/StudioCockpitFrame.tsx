@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
-import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import { useTheme } from '../../context/ThemeContext';
 import ThemeToggle from '../common/ThemeToggle';
 
@@ -158,51 +158,36 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               })}
             </nav>
 
-            {/* Right: Theme Toggle, Clock, GitHub & LinkedIn Buttons */}
+            {/* Right: Theme Toggle, Clock, and Compact Resume Pill */}
             <div className="flex items-center gap-2 shrink-0">
               {/* Day / Night Mode Creative Toggle */}
               <ThemeToggle />
 
               {time && (
-                <div className={`hidden lg:flex items-center gap-1.5 whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-zinc-500'}`}>
+                <div className="hidden lg:flex items-center gap-1.5 whitespace-nowrap text-[11px] font-mono text-zinc-500">
                   <span className={`inline-block w-1 h-1 rounded-full ${isDark ? 'bg-zinc-600' : 'bg-zinc-400'}`} />
                   {time}
                 </div>
               )}
 
-              <div className="hidden sm:flex items-center gap-2">
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[12px] font-medium transition-all duration-200 ${
-                    isDark
-                      ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                      : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#D97706]/70 hover:text-black'
-                  }`}
-                >
-                  <GithubIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>GitHub</span>
-                </a>
-                <a
-                  href={PERSONAL_INFO.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 text-[12px] font-medium transition-all duration-200 ${
-                    isDark
-                      ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                      : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#D97706]/70 hover:text-black'
-                  }`}
-                >
-                  <LinkedinIcon className="h-3.5 w-3.5 shrink-0" />
-                  <span>LinkedIn</span>
-                </a>
-              </div>
+              <a
+                href="/assets/giridharun_resume.pdf"
+                download="Giridharun_S_Resume.pdf"
+                aria-label="Download Resume PDF"
+                className={`hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-200 focus-amber cta-lift ${
+                  isDark
+                    ? 'border-[var(--accent-amber)]/50 bg-[var(--accent-amber)]/10 text-[var(--accent-amber)] hover:bg-[var(--accent-amber)] hover:text-[#16171A] hover:shadow-[var(--amber-glow-soft)]'
+                    : 'border-[var(--accent-copper)]/60 bg-[var(--accent-amber)]/10 text-[var(--accent-copper)] hover:bg-[var(--accent-copper)] hover:text-white'
+                }`}
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" />
+                <span>Resume</span>
+              </a>
 
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className={`md:hidden p-1 ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
+                className={`md:hidden p-2 rounded-lg focus-amber ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
                 aria-label="Toggle Navigation"
               >
                 <div className="w-5 h-4 flex flex-col justify-between">
@@ -231,37 +216,24 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`py-2 text-[14px] font-medium ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
+                    className={`py-2 text-[14px] font-medium focus-amber rounded-md ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
                   >
                     {link.label}
                   </a>
                 ))}
                 <div className={`mt-2 flex items-center gap-3 border-t pt-3 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
                   <a
-                    href={PERSONAL_INFO.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                    href="/assets/giridharun_resume.pdf"
+                    download="Giridharun_S_Resume.pdf"
+                    onClick={() => setMobileOpen(false)}
+                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-200 focus-amber ${
                       isDark
-                        ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                        : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#D97706]/70 hover:text-black'
+                        ? 'border-[var(--accent-amber)]/60 bg-[var(--accent-amber)]/10 text-[var(--accent-amber)] hover:bg-[var(--accent-amber)] hover:text-[#16171A]'
+                        : 'border-[var(--accent-copper)] bg-[var(--accent-amber)]/10 text-[var(--accent-copper)] hover:bg-[var(--accent-copper)] hover:text-white'
                     }`}
                   >
-                    <GithubIcon className="h-4 w-4 shrink-0" />
-                    <span>GitHub</span>
-                  </a>
-                  <a
-                    href={PERSONAL_INFO.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-all duration-200 ${
-                      isDark
-                        ? 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                        : 'border-black/10 bg-black/[0.03] text-zinc-700 hover:border-[#D97706]/70 hover:text-black'
-                    }`}
-                  >
-                    <LinkedinIcon className="h-4 w-4 shrink-0" />
-                    <span>LinkedIn</span>
+                    <Download className="h-4 w-4 shrink-0" />
+                    <span>Resume</span>
                   </a>
                 </div>
               </div>

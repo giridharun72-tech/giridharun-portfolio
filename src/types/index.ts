@@ -33,6 +33,10 @@ export interface Achievement {
   date: string;
   topic?: string;
   badge: string;
+  highlightPill?: string;
+  awardPhoto?: string;
+  awardPhotoCaption?: string;
+  linkedInPostUrl?: string;
   certificateKey?: string;
   certificateImage?: string;
   certificateUrl?: string;

@@ -29,8 +29,13 @@ export const ACHIEVEMENTS: Achievement[] = [
     date: '22–23 September 2026',
     topic: 'MilkScan AI (ECOMilk System)',
     badge: '1st Prize Winner',
+    highlightPill: '1ST PRIZE · HARDWARE TRACK · ₹10,000 CASH PRIZE',
+    awardPhoto: '/whizzhack-award.jpg',
+    awardPhotoCaption: 'Official Recognition — Dept. of ECE, M. Kumarasamy College of Engineering, Karur',
+    linkedInPostUrl: 'https://lnkd.in/p/d3SjDBAB',
     certificateImage: '/assets/whizzhack.jpg',
-    summary: 'Awarded First Prize in the Hardware Track for developing MilkScan AI (ECOMilk System), an integrated multi-parameter milk quality and adulteration screening unit with real-time edge processing.',
+    summary:
+      "WHIZZHACK'26 National Level Mega Tech Hackathon (Erode Sengunthar Engineering College, Erode) — Built MilkScan AI alongside teammates N. Kanishkar & B. Kavin. Officially featured by MKCE Karur.",
   },
   {
     id: 'sih-internal',

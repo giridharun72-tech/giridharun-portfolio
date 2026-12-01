@@ -4,6 +4,31 @@
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+    --surface-carbon: #16171a;
+    --surface-base: #09090b;
+    --accent-amber: #f59e0b;
+    --accent-copper: #d97706;
+    --accent-gold: #fbbf24;
+    --text-silver: #b9bdc3;
+    --text-primary: #f4f4f5;
+    --text-muted: #a1a1aa;
+    --divider-subtle: rgba(245, 158, 11, 0.22);
+    --amber-glow-soft: 0 0 24px rgba(245, 158, 11, 0.28);
+    --amber-glow-strong: 0 0 36px rgba(251, 191, 36, 0.52);
+  }
+
+  html.light {
+    --surface-carbon: #ffffff;
+    --surface-base: #f8f9fa;
+    --accent-amber: #d97706;
+    --accent-copper: #b45309;
+    --accent-gold: #f59e0b;
+    --text-silver: #3f3f46;
+    --text-primary: #09090b;
+    --text-muted: #52525b;
+    --divider-subtle: rgba(217, 119, 6, 0.25);
+    --amber-glow-soft: 0 4px 18px rgba(217, 119, 6, 0.2);
+    --amber-glow-strong: 0 8px 26px rgba(217, 119, 6, 0.34);
   }
 
   html {
@@ -209,5 +234,24 @@ html.light textarea:-webkit-autofill:focus {
   .animate-signal-trace,
   .animate-signal-trace-reverse {
     animation: none !important;
+  }
+}
+
+.focus-amber:focus-visible {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+}
+
+.cta-lift {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.cta-lift:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-lift:hover {
+    transform: none;
   }
 }

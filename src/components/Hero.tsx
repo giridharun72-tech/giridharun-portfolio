@@ -1,12 +1,56 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Download, MapPin, Trophy } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
 import ProfilePortrait from './common/ProfilePortrait';
 import { GithubIcon, LinkedinIcon } from './common/Icons';
 import { STUDIO_EASE } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
+
+interface ProofStat {
+  id: string;
+  label: string;
+  hint: string;
+  targetId: string;
+  targetValue: number;
+  format: (value: number) => string;
+}
+
+const PROOF_STATS: ProofStat[] = [
+  {
+    id: 'projects',
+    label: 'PROJECTS',
+    hint: `${PROJECTS.length}+ Hardware & Software Engineering Projects`,
+    targetId: 'projects',
+    targetValue: PROJECTS.length,
+    format: (v) => `${Math.round(v)}+`,
+  },
+  {
+    id: 'hackathon',
+    label: 'HACKATHON WIN',
+    hint: "1st Prize — WHIZZHACK'26 National Level Hackathon",
+    targetId: 'achievements',
+    targetValue: 1,
+    format: (v) => (Math.round(v) >= 1 ? '1st' : '0'),
+  },
+  {
+    id: 'cgpa',
+    label: 'CGPA',
+    hint: '8.18 Cumulative CGPA in B.E. ECE',
+    targetId: 'academics',
+    targetValue: 8.18,
+    format: (v) => v.toFixed(2),
+  },
+  {
+    id: 'certifications',
+    label: 'CERTIFICATIONS',
+    hint: '4+ Verified Credentials (NPTEL Elite, MATLAB, IoT Intern, ML)',
+    targetId: 'certifications',
+    targetValue: 4,
+    format: (v) => `${Math.round(v)}+`,
+  },
+];
 
 const fade = (delay: number) => ({
   initial: { opacity: 0, y: 24, scale: 0.985 } as const,
@@ -18,12 +62,56 @@ export default function Hero() {
   const { isDark } = useTheme();
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [statProgress, setStatProgress] = useState<number>(() => (prefersReducedMotion ? 1 : 0));
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
   const portraitLift = useTransform(scrollYProgress, [0, 1], [0, -48]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setStatProgress(1);
+      return;
+    }
+
+    let alreadyBooted = false;
+    try {
+      alreadyBooted = window.sessionStorage.getItem('hasBooted') === '1';
+    } catch {
+      alreadyBooted = true;
+    }
+
+    const delayMs = alreadyBooted ? 180 : 1420;
+    const durationMs = 1200;
+    let rafId = 0;
+
+    const timerId = window.setTimeout(() => {
+      const startTime = performance.now();
+      const tick = (now: number) => {
+        const rawT = Math.min(1, (now - startTime) / durationMs);
+        const eased = 1 - Math.pow(1 - rawT, 3);
+        setStatProgress(eased);
+        if (rawT < 1) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+      rafId = requestAnimationFrame(tick);
+    }, delayMs);
+
+    return () => {
+      window.clearTimeout(timerId);
+      cancelAnimationFrame(rafId);
+    };
+  }, [prefersReducedMotion]);
+
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+  };
 
   return (
     <section ref={heroRef} id="hero" className="relative min-h-[88vh] md:min-h-screen flex items-center">
@@ -82,15 +170,32 @@ export default function Hero() {
             {/* Pill CTA Buttons */}
             <motion.div
               {...fade(0.36)}
-              className="flex flex-wrap items-center gap-3 mb-7"
+              className="flex flex-wrap items-center gap-3 mb-8"
             >
               <MagneticButton
+                href="/assets/giridharun_resume.pdf"
+                download="Giridharun_S_Resume.pdf"
+                wrapperClassName="cta-lift"
+                className="min-h-[44px] rounded-full bg-[var(--accent-amber)] px-6 py-3 text-[13px] font-bold text-[#16171A] shadow-[var(--amber-glow-soft)] hover:bg-[var(--accent-gold)] hover:shadow-[var(--amber-glow-strong)] transition-all duration-300"
+              >
+                <span className="flex items-center gap-2">
+                  <Download className="h-4 w-4 shrink-0" />
+                  Download Resume
+                </span>
+              </MagneticButton>
+
+              <MagneticButton
                 href="#projects"
-                className="rounded-full bg-[#F59E0B] px-6 py-3 text-[13px] font-bold text-[#16171A] shadow-[0_0_28px_rgba(245,158,11,0.38)] hover:bg-[#FBBF24] hover:shadow-[0_0_38px_rgba(251,191,36,0.55)] transition-all duration-300"
+                wrapperClassName="cta-lift"
+                className={`min-h-[44px] rounded-full border-2 px-6 py-3 text-[13px] font-semibold backdrop-blur-md transition-all duration-300 ${
+                  isDark
+                    ? 'border-[var(--accent-amber)]/75 bg-transparent text-[var(--accent-amber)] hover:border-[var(--accent-gold)] hover:bg-[var(--accent-amber)]/10 hover:text-[var(--accent-gold)] hover:shadow-[var(--amber-glow-soft)]'
+                    : 'border-[var(--accent-copper)] bg-transparent text-[var(--accent-copper)] hover:bg-[var(--accent-copper)]/10'
+                }`}
               >
                 <span className="flex items-center gap-2">
                   See my work
-                  <ArrowDown className="h-4 w-4" />
+                  <ArrowDown className="h-4 w-4 shrink-0" />
                 </span>
               </MagneticButton>
 
@@ -98,14 +203,14 @@ export default function Hero() {
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
+                className={`min-h-[44px] rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
                   isDark
                     ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
                     : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#D97706] hover:text-black shadow-xs'
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  <LinkedinIcon className="h-4 w-4" />
+                  <LinkedinIcon className="h-4 w-4 shrink-0" />
                   LinkedIn
                 </span>
               </MagneticButton>
@@ -114,34 +219,49 @@ export default function Hero() {
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
+                className={`min-h-[44px] rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
                   isDark
                     ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
                     : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#D97706] hover:text-black shadow-xs'
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  <GithubIcon className="h-4 w-4" />
+                  <GithubIcon className="h-4 w-4 shrink-0" />
                   GitHub
                 </span>
               </MagneticButton>
+            </motion.div>
 
-              <MagneticButton
-                href="/assets/giridharun_resume.pdf"
-                download="Giridharun_S_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
-                  isDark
-                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#D97706] hover:text-black shadow-xs'
-                }`}
-              >
-                <span className="flex items-center gap-2">
-                  <Download className="h-4 w-4" />
-                  Resume
-                </span>
-              </MagneticButton>
+            {/* Proof of Work Stats Row */}
+            <motion.div
+              {...fade(0.41)}
+              className="grid grid-cols-2 gap-y-4 gap-x-6 sm:flex sm:flex-wrap sm:items-center sm:gap-0 mb-7"
+            >
+              {PROOF_STATS.map((stat, idx) => (
+                <button
+                  key={stat.id}
+                  type="button"
+                  title={stat.hint}
+                  aria-label={`${stat.format(stat.targetValue)} ${stat.label} — Jump to section`}
+                  onClick={() => scrollToSection(stat.targetId)}
+                  className={`group min-h-[44px] flex flex-col items-start justify-center text-left rounded-md py-1 cursor-pointer focus-amber transition-colors ${
+                    idx > 0 ? 'sm:border-l sm:border-[var(--divider-subtle)] sm:pl-6' : ''
+                  } ${idx < PROOF_STATS.length - 1 ? 'sm:pr-6' : ''}`}
+                >
+                  <span
+                    className={`text-[28px] sm:text-[30px] font-extrabold tracking-tight leading-none mb-1.5 tabular-nums transition-colors ${
+                      isDark
+                        ? 'text-[var(--accent-amber)] group-hover:text-[var(--accent-gold)]'
+                        : 'text-[var(--accent-copper)] group-hover:text-[var(--accent-amber)]'
+                    }`}
+                  >
+                    {stat.format(stat.targetValue * statProgress)}
+                  </span>
+                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors">
+                    {stat.label}
+                  </span>
+                </button>
+              ))}
             </motion.div>
 
             {/* Highlight & Location Badges */}

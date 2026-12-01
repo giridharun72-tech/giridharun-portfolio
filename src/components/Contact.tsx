@@ -85,12 +85,8 @@ export default function Contact() {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
-    if (!accessKey) {
-      setStatus('error');
-      setErrorMessage('Contact form key is not configured. Please email directly below.');
-      return;
-    }
+    const accessKey =
+      import.meta.env.VITE_WEB3FORMS_KEY || '2d402a99-cf83-4cdf-89ad-0cdf082b2c61';
 
     setStatus('submitting');
     setErrorMessage('');

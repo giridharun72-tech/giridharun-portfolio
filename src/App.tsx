@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
+import BootLoader from './components/common/BootLoader';
 import StudioCockpitFrame from './components/layout/StudioCockpitFrame';
 import PcbCircuitBackground from './components/PcbCircuitBackground';
 import CustomCursor from './components/common/CustomCursor';
@@ -18,6 +19,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
+        {/* Fast hardware PCB boot sequence (once per session) */}
+        <BootLoader />
+
         {/* 60 FPS interactive PCB circuit background on Carbon Black */}
         <PcbCircuitBackground />
 

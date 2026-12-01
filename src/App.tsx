@@ -13,6 +13,7 @@ import Academics from './components/Academics';
 import Certifications from './components/Certifications';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
+import HireMeCta from './components/HireMeCta';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -39,6 +40,7 @@ export default function App() {
             <Certifications />
             <Skills />
             <Contact />
+            <HireMeCta />
           </main>
           <Footer />
         </StudioCockpitFrame>

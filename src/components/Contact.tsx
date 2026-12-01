@@ -6,8 +6,6 @@ import SectionTransition from './common/SectionTransition';
 import TiltCard from './common/TiltCard';
 import { useTheme } from '../context/ThemeContext';
 
-const WEB3FORMS_ACCESS_KEY = '2d402a99-cf83-4cdf-89ad-0cdf082b2c61';
-
 function CopyField({
   label,
   value,
@@ -79,48 +77,54 @@ export default function Contact() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [botcheck, setBotcheck] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
-    setStatus('sending');
+    const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setStatus('error');
+      setErrorMessage('Contact form key is not configured. Please email directly below.');
+      return;
+    }
+
+    setStatus('submitting');
     setErrorMessage('');
 
     try {
+      const formData = new FormData(e.currentTarget);
+      formData.append('access_key', accessKey);
+      formData.append('subject', `Portfolio Contact from ${name.trim()} (${email.trim()})`);
+      formData.append('from_name', name.trim());
+
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `Portfolio Contact from ${name} (${email})`,
-          from_name: name,
-          email,
-          message,
-        }),
+        body: formData,
       });
 
       const data = await response.json();
-      if (data.success) {
-        setStatus('sent');
+      if (response.ok && data.success) {
+        setStatus('success');
         setName('');
         setEmail('');
         setMessage('');
-        setTimeout(() => setStatus('idle'), 5000);
+        setBotcheck(false);
       } else {
         setStatus('error');
         setErrorMessage(
-          data.message || 'Unable to send right now. Please email giridharun72@gmail.com directly.'
+          data.message || 'Unable to deliver your message right now (service limit or server error).'
         );
       }
     } catch {
       setStatus('error');
-      setErrorMessage('Network error. Please copy the email address above to reach out directly.');
+      setErrorMessage('Network error while sending. Your message has been preserved.');
     }
   };
 
@@ -205,6 +209,18 @@ export default function Contact() {
           <div className="lg:col-span-7 h-full">
             <TiltCard className="p-6 h-full">
               <form onSubmit={handleSubmit} className="space-y-4" style={{ transform: 'translateZ(18px)' }}>
+                {/* Hidden spam-bot honeypot checkbox */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+
                 <div className="flex items-center justify-between mb-1">
                   <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
                     // DIRECT MESSAGE
@@ -223,6 +239,7 @@ export default function Contact() {
                     </label>
                     <input
                       id="contact-name"
+                      name="name"
                       type="text"
                       required
                       value={name}
@@ -230,8 +247,8 @@ export default function Contact() {
                       placeholder="Your name"
                       className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
-                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30'
-                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30'
+                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30 focus:ring-1 focus:ring-white/15'
+                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30 focus:ring-1 focus:ring-black/15'
                       }`}
                     />
                   </div>
@@ -246,6 +263,7 @@ export default function Contact() {
                     </label>
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       required
                       value={email}
@@ -253,8 +271,8 @@ export default function Contact() {
                       placeholder="you@example.com"
                       className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
-                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30'
-                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30'
+                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30 focus:ring-1 focus:ring-white/15'
+                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30 focus:ring-1 focus:ring-black/15'
                       }`}
                     />
                   </div>
@@ -271,6 +289,7 @@ export default function Contact() {
                   </label>
                   <textarea
                     id="contact-message"
+                    name="message"
                     rows={3}
                     required
                     value={message}
@@ -278,23 +297,23 @@ export default function Contact() {
                     placeholder="Share a project idea, internship opportunity, or hardware question..."
                     className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none resize-none transition-colors ${
                       isDark
-                        ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30'
-                        : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30'
+                        ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-white/30 focus:ring-1 focus:ring-white/15'
+                        : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-black/30 focus:ring-1 focus:ring-black/15'
                     }`}
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div className="pt-1 space-y-3">
                   <button
                     type="submit"
-                    disabled={status === 'sending'}
-                    className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all duration-200 cursor-pointer disabled:opacity-60 ${
+                    disabled={status === 'submitting'}
+                    className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                       isDark
                         ? 'bg-white text-zinc-950 hover:bg-zinc-200 shadow-sm'
                         : 'bg-zinc-950 text-white hover:bg-zinc-800 shadow-sm'
                     }`}
                   >
-                    {status === 'sending' ? (
+                    {status === 'submitting' ? (
                       <>
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         <span>Sending...</span>
@@ -307,18 +326,46 @@ export default function Contact() {
                     )}
                   </button>
 
-                  {status === 'sent' && (
-                    <span className={`inline-flex items-center gap-1.5 text-[12px] font-medium ${isDark ? 'text-[#FF4D58]' : 'text-[#E3101E]'}`}>
-                      <CheckCircle2 className="h-4 w-4 text-[#E3101E]" />
-                      Message Sent
-                    </span>
+                  {status === 'success' && (
+                    <div
+                      role="status"
+                      className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[12px] backdrop-blur-md ${
+                        isDark
+                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                          : 'border-emerald-600/30 bg-emerald-50 text-emerald-800'
+                      }`}
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
+                      <span>Message sent successfully! Thank you for reaching out.</span>
+                    </div>
                   )}
 
                   {status === 'error' && (
-                    <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-rose-400">
-                      <AlertCircle className="h-4 w-4 shrink-0" />
-                      <span className="truncate max-w-xs">{errorMessage || 'Error sending message'}</span>
-                    </span>
+                    <div
+                      role="alert"
+                      className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-[12px] backdrop-blur-md ${
+                        isDark
+                          ? 'border-red-500/35 bg-red-500/10 text-red-300'
+                          : 'border-red-600/35 bg-red-50 text-red-800'
+                      }`}
+                    >
+                      <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-red-400" />
+                      <div className="space-y-1 leading-relaxed">
+                        <p>{errorMessage || 'Error sending message.'}</p>
+                        <p>
+                          You can email me directly at{' '}
+                          <a
+                            href={`mailto:${PERSONAL_INFO.email}`}
+                            className={`underline font-medium transition-colors ${
+                              isDark ? 'hover:text-white' : 'hover:text-red-950'
+                            }`}
+                          >
+                            {PERSONAL_INFO.email}
+                          </a>
+                          .
+                        </p>
+                      </div>
+                    </div>
                   )}
                 </div>
               </form>

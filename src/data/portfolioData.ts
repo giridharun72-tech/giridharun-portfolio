@@ -356,6 +356,14 @@ export const CERTIFICATIONS: Certification[] = [
       { label: 'Accreditation', value: 'ISO 9001:2015 / MSME' },
     ],
   },
+  {
+    id: 'mathworks-matlab-onramp',
+    title: 'MATLAB Onramp',
+    issuer: 'MathWorks Training Services',
+    periodOrDate: 'December 2026',
+    certificateUrl: 'https://matlabacademy.mathworks.com/progress/share/certificate.html?id=75eb3fd6-083e-4623-b4bd-6a5dfbdd5468',
+    compact: true,
+  },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
@@ -414,6 +422,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: 'Thymeleaf' },
       { name: 'Flask' },
       { name: 'Streamlit' },
+      { name: 'MATLAB' },
       { name: 'GitHub & Git CLI' },
       { name: 'PythonAnywhere' },
       { name: 'Render Cloud' },

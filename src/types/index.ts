@@ -77,10 +77,12 @@ export interface Certification {
   title: string;
   issuer: string;
   periodOrDate: string;
-  scoreOrDetails: string;
-  credentialId: string;
-  credentialLabel: string;
-  certificateImage: string;
+  scoreOrDetails?: string;
+  credentialId?: string;
+  credentialLabel?: string;
+  certificateImage?: string;
+  certificateUrl?: string;
+  compact?: boolean;
   breakdown?: {
     label: string;
     value: string;

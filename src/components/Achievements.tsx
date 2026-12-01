@@ -284,7 +284,7 @@ export default function Achievements() {
         pdfUrl={pdfModal?.url || '/sih-2026-nomination.pdf'}
         headerTitle={
           pdfModal?.title ||
-          'MKCE Internal SIH 2026 Nomination List — Team NEURONEX (S.No. 50)'
+          'MKCE Internal SIH 2026 Nomination Proof — Team NEURONEX (SIH26025)'
         }
         downloadName={pdfModal?.downloadName || 'MKCE_SIH2026_Nomination_NEURONEX.pdf'}
       />

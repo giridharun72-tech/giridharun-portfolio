@@ -71,8 +71,10 @@ export default function ProfilePortrait({ className = '', size = 'md' }: Profile
         <img
           src={imgSrc}
           alt="Giridharun S — B.E. Electronics & Communication Engineering"
+          width={649}
+          height={714}
           onError={() => setImgSrc('/assets/profile.jpg')}
-          className="relative z-10 w-full h-[96%] object-contain object-bottom filter contrast-[1.03] transition-transform duration-500 group-hover:scale-[1.04]"
+          className="relative z-10 w-full h-[96%] aspect-square object-contain object-bottom filter contrast-[1.03] transition-transform duration-500 group-hover:scale-[1.04]"
           loading="eager"
         />
 

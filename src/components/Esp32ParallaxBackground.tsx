@@ -108,6 +108,8 @@ export default function Esp32ParallaxBackground() {
           <img
             src="/assets/esp32-bg.png"
             alt="ESP32 DevKit Hardware Studio"
+            width={1024}
+            height={572}
             loading="eager"
             decoding="sync"
             style={{ imageRendering: 'high-quality' as React.CSSProperties['imageRendering'] }}

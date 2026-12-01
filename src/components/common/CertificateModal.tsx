@@ -145,6 +145,8 @@ export default function CertificateModal({
                 <img
                   src={imageSrc}
                   alt={title}
+                  width={1024}
+                  height={738}
                   decoding="async"
                   onClick={() => setZoomed((z) => !z)}
                   className={

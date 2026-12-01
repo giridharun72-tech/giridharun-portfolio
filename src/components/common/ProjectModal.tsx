@@ -232,13 +232,15 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                             <img
                               src={activeMedia.src}
                               alt={`${project.title} — ${activeMedia.label}`}
+                              width={activeMedia.width ?? 800}
+                              height={activeMedia.height ?? 450}
                               loading="lazy"
                               decoding="async"
                               onClick={() => setIsFullSize(true)}
                               onError={() =>
                                 setFailedIndices((prev) => ({ ...prev, [activeMediaIdx]: true }))
                               }
-                              className={`max-w-full max-h-full w-full h-full object-contain rounded-lg cursor-zoom-in transition-all duration-300${
+                              className={`aspect-video max-w-full max-h-full w-full h-full object-contain rounded-lg cursor-zoom-in transition-all duration-300${
                                 activeMedia.blueprintInvert ? ' invert contrast-125 mix-blend-screen' : ''
                               }`}
                             />
@@ -410,6 +412,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   transition={{ type: 'spring', damping: 25, stiffness: 280 }}
                   src={activeMedia.src}
                   alt={`${project.title} — ${activeMedia.label}`}
+                  width={activeMedia.width ?? 800}
+                  height={activeMedia.height ?? 450}
                   className={`max-w-full max-h-[85vh] object-contain rounded-xl border border-white/10 shadow-2xl${
                     activeMedia.blueprintInvert ? ' invert contrast-125' : ''
                   }`}

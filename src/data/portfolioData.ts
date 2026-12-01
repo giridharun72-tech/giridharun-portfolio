@@ -336,6 +336,7 @@ export const CERTIFICATIONS: Certification[] = [
     credentialId: 'NPTEL26EE187S257700372',
     credentialLabel: 'Roll Number',
     certificateImage: '/assets/nptel.jpg',
+    pdfUrl: '/certificates/NOC26EE187S257700372.pdf',
     breakdown: [
       { label: 'Online Assignments', value: '25.00 / 25' },
       { label: 'Proctored Exam', value: '39.00 / 75' },
@@ -364,6 +365,7 @@ export const CERTIFICATIONS: Certification[] = [
     scoreOrDetails: 'Completion: 100% — Hands-on Engineering & Data Analysis',
     credentialId: '75eb3fd6-083e-4623-b4bd-6a5dfbdd5468',
     credentialLabel: 'Credential ID',
+    pdfUrl: '/certificates/Matlab.cert.pdf',
     certificateUrl: 'https://matlabacademy.mathworks.com/progress/share/certificate.html?id=75eb3fd6-083e-4623-b4bd-6a5dfbdd5468',
     breakdown: [
       { label: 'Format', value: 'Self-Paced (2 Hours)' },

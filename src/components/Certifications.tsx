@@ -8,12 +8,19 @@ import TiltCard from './common/TiltCard';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
+interface CertModalData {
+  imageSrc?: string;
+  pdfUrl?: string;
+  verifyUrl?: string;
+  title: string;
+}
+
 function CertCard({
   cert,
   onView,
 }: {
   cert: Certification;
-  onView: (img: string, title: string) => void;
+  onView: (data: CertModalData) => void;
 }) {
   const { isDark } = useTheme();
 
@@ -93,10 +100,17 @@ function CertCard({
               ) : (
                 <span />
               )}
-              {cert.certificateImage ? (
+              {cert.certificateImage || cert.pdfUrl ? (
                 <button
-                  onClick={() => onView(cert.certificateImage!, cert.title)}
-                  className={`inline-flex items-center gap-1 text-[12px] font-medium transition-colors cursor-pointer ${
+                  onClick={() =>
+                    onView({
+                      imageSrc: cert.certificateImage,
+                      pdfUrl: cert.pdfUrl,
+                      verifyUrl: cert.certificateUrl,
+                      title: cert.title,
+                    })
+                  }
+                  className={`inline-flex items-center gap-1 text-[12px] font-medium transition-colors cursor-pointer shrink-0 ${
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
                   }`}
                 >
@@ -123,7 +137,7 @@ function CertCard({
 }
 
 export default function Certifications() {
-  const [modal, setModal] = useState<{ img: string; title: string } | null>(null);
+  const [modal, setModal] = useState<CertModalData | null>(null);
   const { isDark } = useTheme();
 
   return (
@@ -156,7 +170,7 @@ export default function Certifications() {
             <CertCard
               key={c.id}
               cert={c}
-              onView={(img, title) => setModal({ img, title })}
+              onView={(data) => setModal(data)}
             />
           ))}
         </motion.div>
@@ -166,7 +180,9 @@ export default function Certifications() {
         <CertificateModal
           isOpen
           onClose={() => setModal(null)}
-          imageSrc={modal.img}
+          imageSrc={modal.imageSrc}
+          pdfUrl={modal.pdfUrl}
+          verifyUrl={modal.verifyUrl}
           title={modal.title}
         />
       )}

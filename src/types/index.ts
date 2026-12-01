@@ -82,7 +82,6 @@ export interface Certification {
   credentialLabel?: string;
   certificateImage?: string;
   certificateUrl?: string;
-  compact?: boolean;
   breakdown?: {
     label: string;
     value: string;

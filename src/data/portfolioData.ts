@@ -360,9 +360,16 @@ export const CERTIFICATIONS: Certification[] = [
     id: 'mathworks-matlab-onramp',
     title: 'MATLAB Onramp',
     issuer: 'MathWorks Training Services',
-    periodOrDate: 'December 2026',
+    periodOrDate: '1 December 2026 (Self-Paced Online Training)',
+    scoreOrDetails: 'Completion: 100% — Hands-on Engineering & Data Analysis',
+    credentialId: '75eb3fd6-083e-4623-b4bd-6a5dfbdd5468',
+    credentialLabel: 'Credential ID',
     certificateUrl: 'https://matlabacademy.mathworks.com/progress/share/certificate.html?id=75eb3fd6-083e-4623-b4bd-6a5dfbdd5468',
-    compact: true,
+    breakdown: [
+      { label: 'Format', value: 'Self-Paced (2 Hours)' },
+      { label: 'Core Modules', value: 'Vectors & Matrices, Array Calculations, Plots, Data Import' },
+      { label: 'Environment', value: 'MATLAB Desktop, Editor & Function Calls' },
+    ],
   },
 ];
 

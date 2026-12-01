@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, FileText, ExternalLink } from 'lucide-react';
+import { Award, FileText } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
 import type { Certification } from '../types';
 import CertificateModal from './common/CertificateModal';
@@ -16,59 +16,6 @@ function CertCard({
   onView: (img: string, title: string) => void;
 }) {
   const { isDark } = useTheme();
-
-  if (cert.compact) {
-    return (
-      <motion.div variants={staggerItemVariants} className="md:col-span-2">
-        <TiltCard className="px-5 py-3.5 hover:border-[#E3101E]/60">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div
-                className={`shrink-0 h-8 w-8 rounded-lg border flex items-center justify-center transition-colors ${
-                  isDark
-                    ? 'bg-white/[0.04] border-white/[0.06] text-zinc-400'
-                    : 'bg-black/[0.04] border-black/[0.08] text-zinc-700'
-                }`}
-              >
-                <Award className="h-4 w-4" />
-              </div>
-              <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2.5 min-w-0">
-                <h3
-                  className={`text-[14px] font-semibold leading-snug transition-colors ${
-                    isDark ? 'text-zinc-100' : 'text-zinc-950'
-                  }`}
-                >
-                  {cert.title}
-                </h3>
-                <span className={`hidden sm:inline text-zinc-600`}>·</span>
-                <span className={`text-[13px] transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-700'}`}>
-                  {cert.issuer}
-                </span>
-                <span className={`hidden sm:inline text-zinc-600`}>·</span>
-                <span className="text-[12px] text-zinc-500 font-mono">
-                  {cert.periodOrDate}
-                </span>
-              </div>
-            </div>
-
-            {cert.certificateUrl && (
-              <a
-                href={cert.certificateUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`shrink-0 inline-flex items-center gap-1.5 text-[12px] font-medium transition-colors ${
-                  isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
-                }`}
-              >
-                <ExternalLink className="h-3 w-3" />
-                View Certificate
-              </a>
-            )}
-          </div>
-        </TiltCard>
-      </motion.div>
-    );
-  }
 
   return (
     <motion.div variants={staggerItemVariants} className="h-full">
@@ -136,7 +83,7 @@ function CertCard({
 
             {/* Credential + View */}
             <div
-              className="flex items-center justify-between pt-2"
+              className="flex flex-wrap items-center justify-between gap-2 pt-2"
               style={{ transform: 'translateZ(20px)' }}
             >
               {cert.credentialId ? (
@@ -160,11 +107,11 @@ function CertCard({
                   href={cert.certificateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1 text-[12px] font-medium transition-colors ${
+                  className={`inline-flex items-center gap-1 text-[12px] font-medium transition-colors shrink-0 ${
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
                   }`}
                 >
-                  <ExternalLink className="h-3 w-3" /> View Certificate
+                  <FileText className="h-3 w-3" /> View Certificate
                 </a>
               ) : null}
             </div>
@@ -194,7 +141,7 @@ export default function Certifications() {
             Certifications
           </h2>
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-            Verified credentials in electronic systems design, PCB CAD, and machine learning.
+            Verified credentials in electronic systems design, PCB CAD, machine learning, and MATLAB.
           </p>
         </div>
 

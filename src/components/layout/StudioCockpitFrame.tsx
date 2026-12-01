@@ -77,14 +77,10 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
             : 'border-black/[0.09] bg-[#F8F9FA]/75 shadow-[0_12px_45px_rgba(0,0,0,0.06)]'
         }`}
       >
-        {/* Dynamic Scroll Progress Bar along top edge */}
+        {/* Top Signal-Trace Scroll Progress Bar */}
         <motion.div
           style={{ scaleX }}
-          className={`fixed top-0 left-0 right-0 h-[1.5px] origin-left z-50 pointer-events-none ${
-            isDark
-              ? 'bg-gradient-to-r from-[#E3101E] via-white to-[#E3101E]'
-              : 'bg-gradient-to-r from-[#E3101E] via-zinc-950 to-[#E3101E]'
-          }`}
+          className="fixed top-0 left-0 right-0 h-[2.5px] origin-left z-50 pointer-events-none bg-gradient-to-r from-[#E3101E]/85 via-[#E3101E] to-[#FF4D58] shadow-[0_0_12px_rgba(227,16,30,0.85),0_1px_6px_rgba(227,16,30,0.5)]"
         />
 
         {/* ─── Cockpit Corner HUD Bracket Accents ─── */}

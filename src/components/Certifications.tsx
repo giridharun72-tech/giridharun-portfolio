@@ -163,7 +163,7 @@ export default function Certifications() {
           variants={staggerContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.15 }}
           className="grid gap-5 md:grid-cols-2"
         >
           {CERTIFICATIONS.map((c) => (

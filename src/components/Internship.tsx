@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Briefcase, CheckCircle, FileText, Play } from 'lucide-react';
 import { INTERNSHIP } from '../data/portfolioData';
 import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
 import { GithubIcon } from './common/Icons';
-import SectionTransition from './common/SectionTransition';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 export default function Internship() {
@@ -134,10 +135,17 @@ export default function Internship() {
                   <span className="block font-mono text-[11px] tracking-widest text-zinc-500 uppercase mb-3">
                     // INTERNSHIP CODE &amp; DELIVERABLES
                   </span>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  <motion.div
+                    variants={staggerContainerVariants}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, amount: 0.15 }}
+                    className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
+                  >
                     {INTERNSHIP.repos.map((repo) => (
-                      <div
+                      <motion.div
                         key={repo.label}
+                        variants={staggerItemVariants}
                         className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
                           isDark
                             ? 'bg-[#09090B]/60 border-white/10 hover:border-[#E3101E]/70'
@@ -205,9 +213,9 @@ export default function Internship() {
                             </a>
                           )}
                         </div>
-                      </div>
+                      </motion.div>
                     ))}
-                  </div>
+                  </motion.div>
                 </div>
               )}
             </div>

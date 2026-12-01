@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
 import StudioCockpitFrame from './components/layout/StudioCockpitFrame';
@@ -15,28 +16,30 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <ThemeProvider>
-      {/* 60 FPS interactive PCB circuit background on Carbon Black */}
-      <PcbCircuitBackground />
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        {/* 60 FPS interactive PCB circuit background on Carbon Black */}
+        <PcbCircuitBackground />
 
-      {/* Desktop fine-pointer hardware cursor */}
-      <CustomCursor />
+        {/* Desktop fine-pointer hardware cursor */}
+        <CustomCursor />
 
-      {/* Studio Cockpit HUD Frame with integrated navigation & day/night toggle */}
-      <StudioCockpitFrame>
-        <main>
-          <Hero />
-          <Projects />
-          <Internship />
-          <Achievements />
-          <Academics />
-          <Certifications />
-          <Skills />
-          <Contact />
-        </main>
-        <Footer />
-      </StudioCockpitFrame>
-      <Analytics />
-    </ThemeProvider>
+        {/* Studio Cockpit HUD Frame with integrated navigation & day/night toggle */}
+        <StudioCockpitFrame>
+          <main>
+            <Hero />
+            <Projects />
+            <Internship />
+            <Achievements />
+            <Academics />
+            <Certifications />
+            <Skills />
+            <Contact />
+          </main>
+          <Footer />
+        </StudioCockpitFrame>
+        <Analytics />
+      </ThemeProvider>
+    </MotionConfig>
   );
 }

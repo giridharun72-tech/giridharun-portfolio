@@ -9,20 +9,19 @@ export const staggerContainerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.08,
-      delayChildren: 0.05,
+      delayChildren: 0.04,
     },
   },
 };
 
 export const staggerItemVariants = {
-  hidden: { opacity: 0, y: 26, scale: 0.98 },
+  hidden: { opacity: 0, y: 24 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
     transition: {
-      duration: 0.55,
-      ease: STUDIO_EASE,
+      duration: 0.5,
+      ease: 'easeOut' as const,
     },
   },
 };
@@ -37,10 +36,10 @@ export default function SectionTransition({ children, className = '', id }: Sect
   return (
     <motion.section
       id={id}
-      initial={{ opacity: 0, y: 36, scale: 0.98 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, ease: STUDIO_EASE }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
       className={className}
     >
       {children}

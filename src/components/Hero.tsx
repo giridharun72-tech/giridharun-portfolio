@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Download, MapPin, Trophy } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
@@ -15,9 +16,17 @@ const fade = (delay: number) => ({
 
 export default function Hero() {
   const { isDark } = useTheme();
+  const heroRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const portraitLift = useTransform(scrollYProgress, [0, 1], [0, -48]);
 
   return (
-    <section id="hero" className="relative min-h-[88vh] md:min-h-screen flex items-center">
+    <section ref={heroRef} id="hero" className="relative min-h-[88vh] md:min-h-screen flex items-center">
       <div className="mx-auto w-full max-w-6xl px-6 pt-24 pb-16 md:pt-28 md:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
           {/* ─── Left Column: Split-Screen ECE Narrative & CTAs ─── */}
@@ -167,10 +176,11 @@ export default function Hero() {
 
           {/* ─── Right Column: Large Featured ECE Portrait Card ─── */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.22, ease: STUDIO_EASE }}
-            className="lg:col-span-5 flex justify-center lg:justify-end relative z-10"
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.18, ease: 'easeOut' }}
+            style={prefersReducedMotion ? undefined : { y: portraitLift }}
+            className="lg:col-span-5 flex justify-center lg:justify-end relative z-10 will-change-transform"
           >
             <ProfilePortrait />
           </motion.div>

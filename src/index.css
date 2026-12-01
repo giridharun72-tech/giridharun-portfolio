@@ -118,16 +118,7 @@ html.light textarea:-webkit-autofill:focus {
   }
 }
 
-/* ─── Energized PCB Conic Border & ENIG Metallic Shimmer ─── */
-@keyframes pcbBorderSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
+/* ─── Open Hardware CTA Shimmer, Breathing Glow & Horizontal Signal Pulses ─── */
 @keyframes enigShimmerSweep {
   0% {
     background-position: 200% center;
@@ -137,44 +128,86 @@ html.light textarea:-webkit-autofill:focus {
   }
 }
 
-@keyframes ctaGlossSweep {
+@keyframes auraBreath {
   0%,
-  55% {
-    transform: translateX(-140%) skewX(-18deg);
-  }
   100% {
-    transform: translateX(260%) skewX(-18deg);
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
   }
 }
 
-.animate-pcb-border {
-  animation: pcbBorderSpin 7s linear infinite;
+@keyframes signalTraceSlide {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes signalTraceSlideReverse {
+  0% {
+    transform: translate3d(100%, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+    opacity: 0;
+  }
 }
 
 .animate-enig-shimmer {
   background: linear-gradient(
     110deg,
-    #d97706 10%,
-    #f59e0b 32%,
+    #d97706 8%,
+    #f59e0b 30%,
     #fef3c7 50%,
     #fbbf24 68%,
-    #d97706 90%
+    #f59e0b 84%,
+    #d97706 96%
   );
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: enigShimmerSweep 5.5s linear infinite;
+  animation: enigShimmerSweep 5s linear infinite;
 }
 
-.animate-cta-gloss {
-  animation: ctaGlossSweep 3.4s ease-in-out infinite;
+.animate-aura-breath {
+  animation: auraBreath 4.2s ease-in-out infinite;
+}
+
+.animate-signal-trace {
+  animation: signalTraceSlide 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-signal-trace-reverse {
+  animation: signalTraceSlideReverse 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-pcb-border,
   .animate-enig-shimmer,
-  .animate-cta-gloss {
+  .animate-aura-breath,
+  .animate-signal-trace,
+  .animate-signal-trace-reverse {
     animation: none !important;
   }
 }

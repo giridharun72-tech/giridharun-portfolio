@@ -115,11 +115,11 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               : 'border-[#16171A]/10 bg-[#F4F4F5]/90'
           }`}
         >
-          <div className="mx-auto flex h-14 md:h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+          <div className="mx-auto flex h-14 md:h-16 w-full max-w-6xl items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-3 px-6">
             
             {/* Left: Brand Identity & Live Pulse */}
-            <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
-              <a href="#" className="flex items-center gap-2 group">
+            <div className="flex items-center gap-3 shrink-0 whitespace-nowrap xl:justify-self-start">
+              <a href="#" className="inline-flex h-9 items-center gap-2 group rounded-md focus-amber">
                 <span className="relative flex h-2 w-2">
                   <span
                     className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
@@ -142,7 +142,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
             </div>
 
             {/* Center: Floating HUD Navigation */}
-            <nav className={`hidden md:flex items-center gap-1 rounded-full border p-1 backdrop-blur-md transition-colors ${
+            <nav className={`hidden md:flex h-9 items-center gap-1 rounded-full border px-1 backdrop-blur-md transition-colors xl:justify-self-center ${
               isDark
                 ? 'border-white/[0.08] bg-white/[0.02]'
                 : 'border-[#16171A]/12 bg-white/80'
@@ -153,7 +153,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   <a
                     key={link.href}
                     href={link.href}
-                    className={`relative whitespace-nowrap rounded-full px-2 lg:px-3 py-1 text-[12px] font-medium transition-colors duration-200 focus-amber ${
+                    className={`relative whitespace-nowrap rounded-full px-2.5 lg:px-3 py-1 text-[12px] font-medium transition-colors duration-200 focus-amber ${
                       isActive
                         ? (isDark ? 'text-zinc-100' : 'text-[#C2410C] font-semibold')
                         : (isDark ? 'text-zinc-400 hover:text-zinc-200' : 'text-[#3F3F46] hover:text-[#C2410C]')
@@ -176,13 +176,10 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               })}
             </nav>
 
-            {/* Right: Theme Toggle, Clock, and Compact Resume Pill */}
-            <div className="flex items-center gap-2 shrink-0">
-              {/* Day / Night Mode Creative Toggle */}
-              <ThemeToggle />
-
+            {/* Right: IST Live Clock -> Download Resume Pill -> Icon-Only Theme Button */}
+            <div className="flex items-center gap-3 shrink-0 xl:justify-self-end">
               {time && (
-                <div className={`hidden lg:flex items-center gap-1.5 whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-[#3F3F46]'}`}>
+                <div className={`hidden xl:inline-flex h-9 items-center gap-1.5 whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-[#3F3F46]'}`}>
                   <span className={`inline-block w-1 h-1 rounded-full ${isDark ? 'bg-zinc-600' : 'bg-[#3F3F46]'}`} />
                   {time}
                 </div>
@@ -192,7 +189,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                 href="/assets/giridharun_resume.pdf"
                 download="Giridharun_S_Resume.pdf"
                 aria-label="Download Resume PDF"
-                className={`hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-200 focus-amber cta-lift ${
+                className={`hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-all duration-200 focus-amber cta-lift ${
                   isDark
                     ? 'border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#16171A] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
                     : 'border-[#C2410C]/65 bg-[#C2410C]/8 text-[#C2410C] hover:bg-[#C2410C] hover:text-white hover:shadow-[0_4px_16px_rgba(194,65,12,0.25)]'
@@ -202,10 +199,13 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                 <span>Resume</span>
               </a>
 
+              {/* Minimal Icon-Only Theme Toggle at Far Right */}
+              <ThemeToggle />
+
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className={`md:hidden p-2 rounded-lg focus-amber ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
+                className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full focus-amber ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
                 aria-label="Toggle Navigation"
               >
                 <div className="w-5 h-4 flex flex-col justify-between">

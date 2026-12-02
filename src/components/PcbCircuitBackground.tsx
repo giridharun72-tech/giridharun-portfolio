@@ -1,39 +1,42 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
-interface BezierCurveArc {
-  x0: number;
-  y0: number;
-  cx1: number;
-  cy1: number;
-  cx2: number;
-  cy2: number;
+interface TraceSegment {
   x1: number;
   y1: number;
-  tone: 'amber' | 'gold' | 'silver';
+  x2: number;
+  y2: number;
 }
 
-interface TelemetryPulse {
-  arcIdx: number;
-  t: number;
+interface TracePath {
+  segments: TraceSegment[];
+  totalLen: number;
+  cx: number;
+  cy: number;
+}
+
+interface DataPacket {
+  pathIdx: number;
+  progress: number;
   speed: number;
+  length: number;
   dir: 1 | -1;
-  tailSpan: number;
 }
 
-interface FloatingNode {
-  anchorX: number;
-  anchorY: number;
+interface ViaNode {
   x: number;
   y: number;
-  orbitR: number;
+  baseX: number;
+  baseY: number;
+  vx: number;
+  vy: number;
+  radius: number;
   phase: number;
   speed: number;
-  radius: number;
-  tone: 'amber' | 'gold' | 'silver';
+  isEnigPad: boolean;
 }
 
-interface RfWavefront {
+interface RfRipple {
   x: number;
   y: number;
   radius: number;
@@ -41,32 +44,35 @@ interface RfWavefront {
   alpha: number;
 }
 
-function cubicPoint(arc: BezierCurveArc, t: number): { x: number; y: number } {
-  const u = 1 - t;
-  const tt = t * t;
-  const uu = u * u;
-  const uuu = uu * u;
-  const ttt = tt * t;
-  return {
-    x: uuu * arc.x0 + 3 * uu * t * arc.cx1 + 3 * u * tt * arc.cx2 + ttt * arc.x1,
-    y: uuu * arc.y0 + 3 * uu * t * arc.cy1 + 3 * u * tt * arc.cy2 + ttt * arc.y1,
-  };
+function pointAtDistance(path: TracePath, dist: number): { x: number; y: number } {
+  let remaining = Math.max(0, Math.min(path.totalLen, dist));
+  for (const seg of path.segments) {
+    const segLen = Math.hypot(seg.x2 - seg.x1, seg.y2 - seg.y1);
+    if (remaining <= segLen || seg === path.segments[path.segments.length - 1]) {
+      const t = segLen > 0 ? remaining / segLen : 0;
+      return {
+        x: seg.x1 + (seg.x2 - seg.x1) * t,
+        y: seg.y1 + (seg.y2 - seg.y1) * t,
+      };
+    }
+    remaining -= segLen;
+  }
+  const last = path.segments[path.segments.length - 1];
+  return { x: last.x2, y: last.y2 };
 }
 
-/**
- * Night Theme Background — Box-free curved RF telemetry arcs, warm copper/gold flux blooms (4–8%),
- * and sparse drifting micro-nodes in #F59E0B, #FBBF24, and #B9BDC3 on Carbon Black (#16171A).
- * Renders nothing in Day mode.
- */
 export default function PcbCircuitBackground() {
-  const { isDark } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const parallaxRef = useRef<HTMLDivElement>(null);
+  const { isDark } = useTheme();
+  const isDarkRef = useRef(isDark);
+
+  useEffect(() => {
+    isDarkRef.current = isDark;
+  }, [isDark]);
 
   useEffect(() => {
     if (!isDark) return;
     const canvas = canvasRef.current;
-    const parallaxEl = parallaxRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -81,247 +87,385 @@ export default function PcbCircuitBackground() {
     let time = 0;
 
     const mouse = { x: -9999, y: -9999, smoothX: -9999, smoothY: -9999, active: false };
-    const scroll = { targetY: 0, smoothY: 0 };
+    const scrollState = {
+      y: window.scrollY || 0,
+      smoothY: window.scrollY || 0,
+      lastY: window.scrollY || 0,
+      velocity: 0,
+    };
 
-    let arcs: BezierCurveArc[] = [];
-    let pulses: TelemetryPulse[] = [];
-    let nodes: FloatingNode[] = [];
-    let ripples: RfWavefront[] = [];
+    let paths: TracePath[] = [];
+    let packets: DataPacket[] = [];
+    let vias: ViaNode[] = [];
+    let ripples: RfRipple[] = [];
 
-    const buildScene = () => {
+    const buildCircuit = () => {
       const isMobile = width < 768;
-      arcs = [];
-      pulses = [];
-      nodes = [];
+      const unit = isMobile ? 48 : 38;
+      const traceCount = isMobile ? 14 : 32;
+      const packetCount = isMobile ? 12 : 28;
+      const genHeight = height + 220;
 
-      // Sweeping organic RF telemetry Bezier arcs (zero right angles or grid lines)
-      const arcSpecs: Array<{
-        yStart: number;
-        yEnd: number;
-        bend1: number;
-        bend2: number;
-        tone: 'amber' | 'gold' | 'silver';
-      }> = [
-        { yStart: 0.16, yEnd: 0.34, bend1: -0.14, bend2: 0.12, tone: 'silver' },
-        { yStart: 0.28, yEnd: 0.14, bend1: 0.16, bend2: -0.12, tone: 'amber' },
-        { yStart: 0.44, yEnd: 0.58, bend1: -0.16, bend2: 0.14, tone: 'gold' },
-        { yStart: 0.62, yEnd: 0.42, bend1: 0.18, bend2: -0.14, tone: 'silver' },
-        { yStart: 0.72, yEnd: 0.88, bend1: -0.12, bend2: 0.15, tone: 'amber' },
-        { yStart: 0.86, yEnd: 0.66, bend1: 0.15, bend2: -0.16, tone: 'gold' },
-      ];
+      paths = [];
+      packets = [];
+      vias = [];
 
-      const usableArcs = isMobile ? arcSpecs.slice(0, 4) : arcSpecs;
-      usableArcs.forEach((spec, idx) => {
-        const arc: BezierCurveArc = {
-          x0: -40,
-          y0: height * spec.yStart,
-          cx1: width * 0.34,
-          cy1: height * (spec.yStart + spec.bend1),
-          cx2: width * 0.68,
-          cy2: height * (spec.yEnd + spec.bend2),
-          x1: width + 40,
-          y1: height * spec.yEnd,
-          tone: spec.tone,
-        };
-        arcs.push(arc);
-
-        pulses.push({
-          arcIdx: idx,
-          t: (idx * 0.27) % 1,
-          speed: 0.0011 + (idx % 3) * 0.00045,
-          dir: idx % 2 === 0 ? 1 : -1,
-          tailSpan: 0.085,
+      const viaSet = new Map<string, ViaNode>();
+      const registerVia = (x: number, y: number, isEndpoint: boolean) => {
+        const key = `${Math.round(x)}:${Math.round(y)}`;
+        if (viaSet.has(key)) return;
+        viaSet.set(key, {
+          x,
+          y,
+          baseX: x,
+          baseY: y,
+          vx: 0,
+          vy: 0,
+          radius: isEndpoint ? 3.2 : 2.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.025 + Math.random() * 0.028,
+          isEnigPad: Math.random() > 0.35,
         });
-      });
+      };
 
-      // Sparse, slowly drifting micro-nodes
-      const nodeCount = isMobile ? 16 : 28;
-      const tones: Array<'amber' | 'gold' | 'silver'> = ['amber', 'gold', 'silver'];
-      for (let i = 0; i < nodeCount; i++) {
-        // Golden-ratio quasi-random scatter so nodes feel balanced without any grid alignment
-        const gx = ((i * 0.61803398875) % 1) * width;
-        const gy = (((i * 0.38196601125 + 0.17) % 1) * height);
-        nodes.push({
-          anchorX: gx,
-          anchorY: gy,
-          x: gx,
-          y: gy,
-          orbitR: 8 + (i % 5) * 4.5,
-          phase: i * 1.15,
-          speed: 0.006 + (i % 4) * 0.0025,
-          radius: 1.2 + (i % 3) * 0.45,
-          tone: tones[i % tones.length],
-        });
+      // Build authentic 45-degree chamfered PCB bus traces
+      for (let i = 0; i < traceCount; i++) {
+        const segments: TraceSegment[] = [];
+        let cx = Math.round((Math.random() * width) / unit) * unit;
+        let cy = Math.round((Math.random() * genHeight) / unit) * unit;
+        registerVia(cx, cy, true);
+
+        const legs = 3 + Math.floor(Math.random() * 3);
+        let horizontal = Math.random() > 0.5;
+
+        for (let l = 0; l < legs; l++) {
+          const runLen = (2 + Math.floor(Math.random() * 4)) * unit * (Math.random() > 0.5 ? 1 : -1);
+          const nx = horizontal ? Math.max(20, Math.min(width - 20, cx + runLen)) : cx;
+          const ny = horizontal ? cy : Math.max(20, Math.min(genHeight - 20, cy + runLen));
+          if (Math.hypot(nx - cx, ny - cy) > 12) {
+            segments.push({ x1: cx, y1: cy, x2: nx, y2: ny });
+            cx = nx;
+            cy = ny;
+          }
+
+          // 45-degree miter bend
+          if (l < legs - 1) {
+            const diag = (1 + Math.floor(Math.random() * 2)) * (unit * 0.75);
+            const sx = Math.random() > 0.5 ? 1 : -1;
+            const sy = Math.random() > 0.5 ? 1 : -1;
+            const dx = Math.max(20, Math.min(width - 20, cx + sx * diag));
+            const dy = Math.max(20, Math.min(genHeight - 20, cy + sy * diag));
+            const actualDiag = Math.min(Math.abs(dx - cx), Math.abs(dy - cy));
+            if (actualDiag >= 14) {
+              const mx = cx + sx * actualDiag;
+              const my = cy + sy * actualDiag;
+              segments.push({ x1: cx, y1: cy, x2: mx, y2: my });
+              cx = mx;
+              cy = my;
+              if (Math.random() > 0.55) registerVia(cx, cy, false);
+            }
+          }
+
+          horizontal = !horizontal;
+        }
+
+        if (segments.length > 0) {
+          registerVia(cx, cy, true);
+          let totalLen = 0;
+          let sumX = 0;
+          let sumY = 0;
+          for (const s of segments) {
+            totalLen += Math.hypot(s.x2 - s.x1, s.y2 - s.y1);
+            sumX += (s.x1 + s.x2) * 0.5;
+            sumY += (s.y1 + s.y2) * 0.5;
+          }
+          paths.push({
+            segments,
+            totalLen,
+            cx: sumX / segments.length,
+            cy: sumY / segments.length,
+          });
+        }
+      }
+
+      vias = Array.from(viaSet.values());
+
+      if (paths.length > 0) {
+        for (let i = 0; i < packetCount; i++) {
+          packets.push({
+            pathIdx: i % paths.length,
+            progress: Math.random(),
+            speed: 0.003 + Math.random() * 0.0042,
+            length: 26 + Math.random() * 28,
+            dir: Math.random() > 0.5 ? 1 : -1,
+          });
+        }
       }
     };
 
     const drawFrame = (animate: boolean) => {
+      const dark = isDarkRef.current;
+      const isMobile = width < 768;
       ctx.clearRect(0, 0, width, height);
 
       if (animate) {
         time += 0.016;
         if (mouse.active) {
-          mouse.smoothX += (mouse.x - mouse.smoothX) * 0.12;
-          mouse.smoothY += (mouse.y - mouse.smoothY) * 0.12;
+          mouse.smoothX += (mouse.x - mouse.smoothX) * 0.14;
+          mouse.smoothY += (mouse.y - mouse.smoothY) * 0.14;
         }
-        scroll.smoothY += (scroll.targetY - scroll.smoothY) * 0.1;
-        if (parallaxEl) {
-          const py = -Math.min(68, scroll.smoothY * 0.045);
-          parallaxEl.style.transform = `translate3d(0, ${py.toFixed(2)}px, 0)`;
-        }
+        scrollState.smoothY += (scrollState.y - scrollState.smoothY) * 0.12;
+        scrollState.velocity *= 0.88;
       }
 
-      // 1. Soft radial warm amber / gold flux blooms (4%–8% opacity, zero boxes)
-      const blooms = [
-        {
-          cx: width * 0.74,
-          cy: height * 0.28 + Math.sin(time * 0.35) * 14,
-          r: Math.max(width, height) * 0.38,
-          inner: 'rgba(245, 158, 11, 0.075)',
-          mid: 'rgba(251, 191, 36, 0.03)',
-        },
-        {
-          cx: width * 0.28,
-          cy: height * 0.72 + Math.cos(time * 0.28) * 16,
-          r: Math.max(width, height) * 0.34,
-          inner: 'rgba(251, 191, 36, 0.05)',
-          mid: 'rgba(245, 158, 11, 0.02)',
-        },
-        {
-          cx: width * 0.56,
-          cy: height * 0.5 + Math.sin(time * 0.22 + 1.2) * 12,
-          r: Math.max(width, height) * 0.3,
-          inner: 'rgba(245, 158, 11, 0.045)',
-          mid: 'rgba(185, 189, 195, 0.015)',
-        },
-      ];
+      const parallaxShift = animate ? -Math.min(180, scrollState.smoothY * 0.15) : 0;
+      const scrollSpeedBoost = animate
+        ? 1 + Math.min(1.5, scrollState.smoothY / 450) + Math.min(1.3, Math.abs(scrollState.velocity) * 0.035)
+        : 0;
 
-      for (const b of blooms) {
-        const g = ctx.createRadialGradient(b.cx, b.cy, 0, b.cx, b.cy, b.r);
-        g.addColorStop(0, b.inner);
-        g.addColorStop(0.55, b.mid);
-        g.addColorStop(1, 'transparent');
-        ctx.fillStyle = g;
+      // Subtle warm ENIG gold/copper spotlight following pointer
+      if (animate && mouse.active) {
+        const spot = ctx.createRadialGradient(
+          mouse.smoothX,
+          mouse.smoothY,
+          0,
+          mouse.smoothX,
+          mouse.smoothY,
+          250
+        );
+        spot.addColorStop(0, dark ? 'rgba(245, 158, 11, 0.12)' : 'rgba(217, 119, 6, 0.08)');
+        spot.addColorStop(0.55, dark ? 'rgba(217, 119, 6, 0.04)' : 'rgba(217, 119, 6, 0.02)');
+        spot.addColorStop(1, 'transparent');
+        ctx.fillStyle = spot;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      // ─── LAYER B: Live Analog Sine & PWM Oscilloscope Waveforms ───
+      const waveStep = isMobile ? 8 : 4;
+      const drawAnalogWave = (
+        baseY: number,
+        amp: number,
+        freq: number,
+        phaseSpeed: number,
+        strokeColor: string,
+        lineWidth: number
+      ) => {
         ctx.beginPath();
-        ctx.arc(b.cx, b.cy, b.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
+        for (let x = 0; x <= width; x += waveStep) {
+          let localAmp = amp;
+          let localFreq = freq;
+          if (animate && mouse.active) {
+            const dist = Math.hypot(x - mouse.smoothX, baseY - mouse.smoothY);
+            if (dist < 240) {
+              const influence = Math.pow(1 - dist / 240, 1.5);
+              localAmp = amp * (1 + influence * 0.95);
+              localFreq = freq * (1 + influence * 0.45);
+            }
+          }
+          const y =
+            baseY +
+            Math.sin(x * localFreq - time * phaseSpeed) * localAmp +
+            Math.cos(x * localFreq * 0.55 + time * phaseSpeed * 0.6) * (localAmp * 0.28);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      };
 
-      // 2. Concentric subtle curved RF carrier arcs (upper-right & lower-left emitters)
-      const arcEmitters = [
-        { x: width * 0.84, y: height * 0.24, radii: [110, 175, 245], start: 1.9, end: 3.7, color: 'rgba(245, 158, 11, 0.09)' },
-        { x: width * 0.16, y: height * 0.78, radii: [100, 165], start: -1.1, end: 0.5, color: 'rgba(185, 189, 195, 0.07)' },
-      ];
-      for (const em of arcEmitters) {
-        ctx.strokeStyle = em.color;
+      const drawPwmWave = (
+        baseY: number,
+        amp: number,
+        period: number,
+        driftSpeed: number,
+        strokeColor: string
+      ) => {
+        ctx.beginPath();
+        let prevHigh: boolean | null = null;
+        for (let x = 0; x <= width; x += waveStep) {
+          let duty = 0.38;
+          let localAmp = amp;
+          if (animate && mouse.active) {
+            const dist = Math.hypot(x - mouse.smoothX, baseY - mouse.smoothY);
+            if (dist < 230) {
+              const influence = 1 - dist / 230;
+              duty = 0.38 + influence * 0.32;
+              localAmp = amp * (1 + influence * 0.65);
+            }
+          }
+          const phase = (((x + time * driftSpeed) % period) + period) % period / period;
+          const isHigh = phase < duty;
+          const y = baseY + (isHigh ? -localAmp : localAmp);
+
+          if (x === 0) {
+            ctx.moveTo(x, y);
+          } else {
+            if (prevHigh !== null && prevHigh !== isHigh) {
+              ctx.lineTo(x, baseY + (prevHigh ? -localAmp : localAmp));
+            }
+            ctx.lineTo(x, y);
+          }
+          prevHigh = isHigh;
+        }
+        ctx.strokeStyle = strokeColor;
         ctx.lineWidth = 1;
-        for (let rIdx = 0; rIdx < em.radii.length; rIdx++) {
-          const drift = animate ? Math.sin(time * 0.5 + rIdx) * 4 : 0;
-          ctx.beginPath();
-          ctx.arc(em.x, em.y, em.radii[rIdx] + drift, em.start, em.end);
-          ctx.stroke();
-        }
+        ctx.stroke();
+      };
+
+      // Wave 1: Titanium Silver Analog Sine
+      drawAnalogWave(
+        height * 0.27 + parallaxShift * 0.4,
+        16,
+        0.011,
+        1.6,
+        dark ? 'rgba(185, 189, 195, 0.14)' : 'rgba(22, 23, 26, 0.11)',
+        1.15
+      );
+      // Wave 2: PCB Copper Amber Modulated Carrier Sine
+      drawAnalogWave(
+        height * 0.68 + parallaxShift * 0.6,
+        14,
+        0.015,
+        -2.1,
+        dark ? 'rgba(245, 158, 11, 0.16)' : 'rgba(217, 119, 6, 0.13)',
+        1.15
+      );
+      // Wave 3: PWM Logic Square Wave (Desktop only)
+      if (!isMobile) {
+        drawPwmWave(
+          height * 0.48 + parallaxShift * 0.5,
+          11,
+          86,
+          42,
+          dark ? 'rgba(251, 191, 36, 0.12)' : 'rgba(217, 119, 6, 0.1)'
+        );
       }
 
-      // 3. Sweeping Curved RF Telemetry Arcs
-      for (const arc of arcs) {
+      // ─── LAYER A: 45-Degree Routed PCB Traces, ENIG Via Pads & Amber Data Packets ───
+      ctx.save();
+      ctx.translate(0, parallaxShift);
+
+      for (const path of paths) {
+        const dist =
+          animate && mouse.active
+            ? Math.hypot(mouse.smoothX - path.cx, mouse.smoothY - (path.cy + parallaxShift))
+            : 9999;
+        const heat = dist < 240 ? 1 - dist / 240 : 0;
+
         ctx.beginPath();
-        ctx.moveTo(arc.x0, arc.y0);
-        ctx.bezierCurveTo(arc.cx1, arc.cy1, arc.cx2, arc.cy2, arc.x1, arc.y1);
-        ctx.strokeStyle =
-          arc.tone === 'amber'
-            ? 'rgba(245, 158, 11, 0.12)'
-            : arc.tone === 'gold'
-              ? 'rgba(251, 191, 36, 0.09)'
-              : 'rgba(185, 189, 195, 0.09)';
-        ctx.lineWidth = 1.1;
+        for (const s of path.segments) {
+          ctx.moveTo(s.x1, s.y1);
+          ctx.lineTo(s.x2, s.y2);
+        }
+
+        if (heat > 0.05) {
+          ctx.strokeStyle = `rgba(251, 191, 36, ${(dark ? 0.16 : 0.14) + heat * 0.42})`;
+          ctx.lineWidth = 1.15 + heat * 0.7;
+        } else {
+          ctx.strokeStyle = dark
+            ? 'rgba(217, 119, 6, 0.13)'
+            : 'rgba(22, 23, 26, 0.12)';
+          ctx.lineWidth = 1;
+        }
         ctx.stroke();
       }
 
-      // Smooth signal pulses gliding along curved arcs
-      for (const p of pulses) {
-        const arc = arcs[p.arcIdx];
-        if (!arc) continue;
+      // Fast Glowing Amber (#F59E0B) signal packets with short fading trails
+      for (const pkt of packets) {
+        const path = paths[pkt.pathIdx];
+        if (!path || path.totalLen <= 0) continue;
 
         if (animate) {
-          p.t += p.speed * p.dir;
-          if (p.t > 1) p.t = 0;
-          if (p.t < 0) p.t = 1;
+          pkt.progress += pkt.speed * scrollSpeedBoost * pkt.dir;
+          if (pkt.progress > 1) pkt.progress = 0;
+          if (pkt.progress < 0) pkt.progress = 1;
         }
 
-        const tailT = Math.max(0, Math.min(1, p.t - p.dir * p.tailSpan));
-        const head = cubicPoint(arc, p.t);
-        const tail = cubicPoint(arc, tailT);
+        const headDist = pkt.progress * path.totalLen;
+        const tailDist = Math.max(0, Math.min(path.totalLen, headDist - pkt.dir * pkt.length));
+        const head = pointAtDistance(path, headDist);
+        const tail = pointAtDistance(path, tailDist);
 
         const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
-        grad.addColorStop(0, 'rgba(245, 158, 11, 0)');
-        grad.addColorStop(0.55, 'rgba(245, 158, 11, 0.55)');
-        grad.addColorStop(1, 'rgba(251, 191, 36, 0.92)');
+        grad.addColorStop(0, 'rgba(217, 119, 6, 0)');
+        grad.addColorStop(0.55, 'rgba(245, 158, 11, 0.72)');
+        grad.addColorStop(1, 'rgba(251, 191, 36, 1)');
 
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.8;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        const mid = cubicPoint(arc, (p.t + tailT) * 0.5);
         ctx.moveTo(tail.x, tail.y);
-        ctx.quadraticCurveTo(mid.x, mid.y, head.x, head.y);
+        ctx.lineTo(head.x, head.y);
         ctx.stroke();
 
-        ctx.fillStyle = 'rgba(251, 191, 36, 0.95)';
+        ctx.fillStyle = 'rgba(251, 191, 36, 1)';
         ctx.beginPath();
-        ctx.arc(head.x, head.y, 1.8, 0, Math.PI * 2);
+        ctx.arc(head.x, head.y, 1.9, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 4. Sparse, slowly drifting micro-nodes (#F59E0B, #FBBF24, #B9BDC3)
-      for (const n of nodes) {
+      // Gold-Plated ENIG Circular Via Pads (#D97706 / #FBBF24)
+      for (const via of vias) {
         if (animate) {
-          n.phase += n.speed;
-        }
-        let drawX = n.anchorX + Math.cos(n.phase) * n.orbitR;
-        let drawY = n.anchorY + Math.sin(n.phase * 0.85) * n.orbitR;
-
-        if (animate && mouse.active) {
-          const dx = mouse.smoothX - drawX;
-          const dy = mouse.smoothY - drawY;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 180 && dist > 1) {
-            const pull = ((180 - dist) / 180) * 10;
-            drawX += (dx / dist) * pull;
-            drawY += (dy / dist) * pull;
+          via.phase += via.speed;
+          if (mouse.active) {
+            const dx = mouse.smoothX - via.x;
+            const dy = mouse.smoothY - (via.y + parallaxShift);
+            const dist = Math.hypot(dx, dy);
+            if (dist < 170 && dist > 1) {
+              const pull = ((170 - dist) / 170) * 0.35;
+              via.vx += (dx / dist) * pull;
+              via.vy += (dy / dist) * pull;
+            }
           }
+          via.vx += (via.baseX - via.x) * 0.05;
+          via.vy += (via.baseY - via.y) * 0.05;
+          via.vx *= 0.85;
+          via.vy *= 0.85;
+          via.x += via.vx;
+          via.y += via.vy;
         }
 
-        const fillColor =
-          n.tone === 'amber'
-            ? 'rgba(245, 158, 11, 0.42)'
-            : n.tone === 'gold'
-              ? 'rgba(251, 191, 36, 0.4)'
-              : 'rgba(185, 189, 195, 0.34)';
+        const distMouse =
+          animate && mouse.active
+            ? Math.hypot(mouse.smoothX - via.x, mouse.smoothY - (via.y + parallaxShift))
+            : 9999;
+        const heat = distMouse < 190 ? 1 - distMouse / 190 : 0;
+        const pulse = animate ? 0.5 + 0.5 * Math.sin(via.phase) : 0.6;
 
-        const ringColor =
-          n.tone === 'amber'
-            ? 'rgba(245, 158, 11, 0.16)'
-            : n.tone === 'gold'
-              ? 'rgba(251, 191, 36, 0.15)'
-              : 'rgba(185, 189, 195, 0.14)';
-
-        ctx.fillStyle = fillColor;
         ctx.beginPath();
-        ctx.arc(drawX, drawY, n.radius, 0, Math.PI * 2);
+        ctx.arc(via.x, via.y, via.radius, 0, Math.PI * 2);
+        if (heat > 0.08) {
+          ctx.strokeStyle = `rgba(251, 191, 36, ${0.46 + heat * 0.52})`;
+          ctx.lineWidth = 1.45;
+          ctx.stroke();
+        } else if (via.isEnigPad) {
+          ctx.strokeStyle = `rgba(217, 119, 6, ${0.28 + pulse * 0.34})`;
+          ctx.lineWidth = 1.15;
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = dark
+            ? 'rgba(185, 189, 195, 0.22)'
+            : 'rgba(22, 23, 26, 0.2)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        // Drill hole center
+        ctx.fillStyle = dark ? '#16171A' : '#F4F5F7';
+        ctx.beginPath();
+        ctx.arc(via.x, via.y, Math.max(0.8, via.radius * 0.42), 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.strokeStyle = ringColor;
-        ctx.lineWidth = 0.9;
-        ctx.beginPath();
-        ctx.arc(drawX, drawY, n.radius + 3.2, 0, Math.PI * 2);
-        ctx.stroke();
       }
 
-      // 5. Circular RF Wavefronts on Pointer Click
+      ctx.restore();
+
+      // ─── LAYER C: Expanding Amber RF / LoRa Signal Ripples on Click ───
       if (animate && ripples.length > 0) {
         for (let i = ripples.length - 1; i >= 0; i--) {
           const r = ripples[i];
-          r.radius += 3.2;
+          r.radius += 3.6;
           r.alpha = Math.max(0, 1 - r.radius / r.maxRadius);
 
           if (r.alpha <= 0.01) {
@@ -329,25 +473,33 @@ export default function PcbCircuitBackground() {
             continue;
           }
 
-          ctx.strokeStyle = `rgba(245, 158, 11, ${r.alpha * 0.48})`;
-          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = `rgba(245, 158, 11, ${r.alpha * 0.68})`;
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
           ctx.stroke();
+
+          if (r.radius > 22) {
+            ctx.strokeStyle = `rgba(251, 191, 36, ${r.alpha * 0.32})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, r.radius - 18, 0, Math.PI * 2);
+            ctx.stroke();
+          }
         }
       }
     };
 
     const resize = () => {
       width = window.innerWidth;
-      height = window.innerHeight + 160;
+      height = window.innerHeight;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      buildScene();
+      buildCircuit();
       if (reducedMotion) drawFrame(false);
     };
 
@@ -374,13 +526,16 @@ export default function PcbCircuitBackground() {
         x: e.clientX,
         y: e.clientY,
         radius: 6,
-        maxRadius: width < 768 ? 130 : 190,
+        maxRadius: width < 768 ? 140 : 210,
         alpha: 1,
       });
     };
 
     const onScroll = () => {
-      scroll.targetY = window.scrollY || 0;
+      const currentY = window.scrollY || 0;
+      scrollState.velocity = currentY - scrollState.lastY;
+      scrollState.lastY = currentY;
+      scrollState.y = currentY;
     };
 
     const onMotionChange = (e: MediaQueryListEvent) => {
@@ -388,7 +543,6 @@ export default function PcbCircuitBackground() {
       ripples = [];
       cancelAnimationFrame(animId);
       if (reducedMotion) {
-        if (parallaxEl) parallaxEl.style.transform = 'translate3d(0, 0, 0)';
         drawFrame(false);
       } else {
         animId = requestAnimationFrame(loop);
@@ -407,7 +561,6 @@ export default function PcbCircuitBackground() {
     };
 
     if (reducedMotion) {
-      if (parallaxEl) parallaxEl.style.transform = 'translate3d(0, 0, 0)';
       drawFrame(false);
     } else {
       animId = requestAnimationFrame(loop);
@@ -424,29 +577,41 @@ export default function PcbCircuitBackground() {
     };
   }, [isDark]);
 
-  // Strict theme isolation: Day theme renders nothing here
+  // Strict Night theme isolation — Day theme renders DayHardwareBackground instead
   if (!isDark) return null;
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
+      className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none transition-colors duration-500 bg-[#16171A]"
     >
-      {/* Scroll-linked vertical translate3d parallax wrapper */}
-      <div
-        ref={parallaxRef}
-        className="absolute -top-20 -bottom-20 inset-x-0 will-change-transform"
-        style={{ transform: 'translate3d(0, 0, 0)' }}
-      >
-        <canvas ref={canvasRef} className="w-full h-full" />
-      </div>
-
-      {/* Soft dark radial vignette behind Hero text for effortless readability */}
+      {/* Subtle warm Deep Copper ambient glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 58% 72% at 24% 48%, rgba(22, 23, 26, 0.84) 0%, rgba(22, 23, 26, 0.4) 55%, transparent 88%)',
+            'radial-gradient(ellipse 75% 60% at 72% 28%, rgba(217, 119, 6, 0.14) 0%, rgba(245, 158, 11, 0.04) 45%, rgba(9, 9, 11, 0.65) 100%)',
+        }}
+      />
+
+      {/* 60 FPS Multi-Layered ECE PCB Copper Canvas */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+
+      {/* Soft dark radial vignette behind Hero text for 100% crispness */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 58% 72% at 24% 48%, rgba(22, 23, 26, 0.82) 0%, rgba(22, 23, 26, 0.42) 55%, transparent 88%)',
+        }}
+      />
+
+      {/* Subtle bottom depth vignette */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'linear-gradient(to bottom, rgba(22, 23, 26, 0.1) 0%, rgba(9, 9, 11, 0.55) 55%, rgba(9, 9, 11, 0.92) 100%)',
         }}
       />
     </div>

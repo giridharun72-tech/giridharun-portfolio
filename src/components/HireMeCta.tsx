@@ -25,14 +25,6 @@ export default function HireMeCta() {
 
   return (
     <section id="hire-me" className="relative py-28 md:py-36 px-6 overflow-hidden">
-      {/* Soft Expansive Radial Copper-Amber / Terracotta Ambient Aura */}
-      <div
-        aria-hidden="true"
-        className={`animate-aura-breath pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[620px] md:w-[820px] h-[260px] sm:h-[340px] rounded-full blur-[120px] will-change-transform ${
-          isDark ? 'bg-[#F59E0B]/15' : 'bg-[#C2410C]/10'
-        }`}
-      />
-
       {/* Top Ultra-Thin Horizontal Copper Signal Line + Traveling Pulse */}
       <div
         aria-hidden="true"
@@ -43,9 +35,7 @@ export default function HireMeCta() {
         <div className="animate-signal-trace absolute inset-0 w-full will-change-transform">
           <span
             className={`block h-px w-28 bg-gradient-to-r from-transparent to-transparent ${
-              isDark
-                ? 'via-[#FBBF24] shadow-[0_0_12px_rgba(251,191,36,0.9)]'
-                : 'via-[#C2410C] shadow-[0_0_10px_rgba(194,65,12,0.5)]'
+              isDark ? 'via-[#FBBF24]' : 'via-[#C2410C]'
             }`}
           />
         </div>
@@ -60,24 +50,12 @@ export default function HireMeCta() {
       >
         {/* Top Availability Status Pill */}
         <div
-          className={`inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 mb-7 backdrop-blur-md ${
+          className={`inline-flex items-center rounded-full px-4 py-1.5 mb-7 backdrop-blur-md ${
             isDark
               ? 'bg-[#16171A]/70 text-[#B9BDC3] ring-1 ring-[#F59E0B]/30'
               : 'bg-white text-[#3F3F46] ring-1 ring-[#16171A]/12 shadow-xs'
           }`}
         >
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span
-              className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                isDark ? 'bg-[#FBBF24]' : 'bg-[#C2410C]'
-              }`}
-            />
-            <span
-              className={`relative inline-flex rounded-full h-2 w-2 ${
-                isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
-              }`}
-            />
-          </span>
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase">
             STATUS: AVAILABLE FOR INTERNSHIPS &amp; CORE ECE ROLES
           </span>
@@ -94,25 +72,7 @@ export default function HireMeCta() {
 
         {/* Massive Kinetic Copper-to-ENIG Gold / Terracotta Display Headline */}
         <div className="relative inline-block group mb-6">
-          {/* Synchronized GPU Breathing Glow Layer */}
-          <span
-            aria-hidden="true"
-            className={`animate-aura-breath pointer-events-none absolute inset-0 text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-none blur-2xl select-none transition-all duration-500 ${
-              isDark
-                ? 'text-[#F59E0B]/35 group-hover:text-[#FBBF24]/55'
-                : 'text-[#C2410C]/20 group-hover:text-[#C2410C]/35'
-            }`}
-          >
-            HIRE GIRIDHARUN
-          </span>
-
-          <h2
-            className={`relative animate-enig-shimmer text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-none select-none transition-transform duration-300 group-hover:scale-[1.02] ${
-              isDark
-                ? 'drop-shadow-[0_0_24px_rgba(245,158,11,0.35)] group-hover:drop-shadow-[0_0_40px_rgba(251,191,36,0.6)]'
-                : ''
-            }`}
-          >
+          <h2 className="relative animate-enig-shimmer text-5xl sm:text-7xl md:text-8xl font-black tracking-tight leading-none select-none transition-transform duration-300 group-hover:scale-[1.02]">
             HIRE GIRIDHARUN
           </h2>
         </div>
@@ -129,20 +89,14 @@ export default function HireMeCta() {
 
         {/* Open Floating Interactive CTA Row */}
         <div className="flex flex-wrap items-center justify-center gap-4">
-          {/* Primary Magnetic "HIRE ME ->" Button with Breathing Halo + Gloss Sweep */}
+          {/* Primary Magnetic "HIRE ME ->" Button */}
           <div className="relative inline-flex items-center justify-center">
-            <span
-              aria-hidden="true"
-              className={`animate-aura-breath pointer-events-none absolute -inset-1 rounded-full blur-lg will-change-transform ${
-                isDark ? 'bg-[#F59E0B]/40' : 'bg-[#C2410C]/20'
-              }`}
-            />
             <MagneticButton
               onClick={handleScrollToContact}
               className={`relative rounded-full px-8 py-4 text-[14px] sm:text-[15px] font-bold transition-all duration-300 cursor-pointer ${
                 isDark
-                  ? 'bg-[#F59E0B] text-[#16171A] shadow-[0_0_28px_rgba(245,158,11,0.45)] hover:bg-[#FBBF24] hover:shadow-[0_0_44px_rgba(251,191,36,0.7)]'
-                  : 'bg-[#C2410C] text-white shadow-[0_4px_18px_rgba(194,65,12,0.3)] hover:bg-[#9A3412] hover:shadow-[0_8px_28px_rgba(194,65,12,0.42)]'
+                  ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24]'
+                  : 'bg-[#C2410C] text-white hover:bg-[#9A3412]'
               }`}
             >
               <span className="relative z-10 flex items-center gap-2 tracking-wide">

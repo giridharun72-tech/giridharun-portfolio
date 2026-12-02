@@ -145,17 +145,7 @@ export default function DayHardwareBackground() {
       const cx = width * anchor.xRatio;
       const cy = height * anchor.yRatio;
 
-      // Soft warm terracotta radial aura at transmitter focal point
-      const coreGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, anchor.minRadius * 2.2);
-      coreGlow.addColorStop(0, 'rgba(194, 65, 12, 0.09)');
-      coreGlow.addColorStop(0.55, 'rgba(194, 65, 12, 0.03)');
-      coreGlow.addColorStop(1, 'rgba(194, 65, 12, 0)');
-      ctx.fillStyle = coreGlow;
-      ctx.beginPath();
-      ctx.arc(cx, cy, anchor.minRadius * 2.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Concentric expanding circular wavefronts in #C2410C + subtle #16171A harmonic echo
+      // Concentric expanding circular wavefronts in #C2410C + subtle #16171A harmonic echo (no glow spots/dots)
       for (let i = 0; i < anchor.ringCount; i++) {
         const phaseOffset = i / anchor.ringCount;
         const rawProgress = isStatic
@@ -240,20 +230,8 @@ export default function DayHardwareBackground() {
           else ctx.lineTo(px, py);
         }
         ctx.strokeStyle = pulseGrad;
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 1.8;
         ctx.stroke();
-
-        const headY = evalWaveY(wave, headX, timeSec);
-        // Subtle outer halo + crisp traveling signal node dot
-        ctx.fillStyle = `rgba(194, 65, 12, ${(0.15 * edgeFade).toFixed(4)})`;
-        ctx.beginPath();
-        ctx.arc(headX, headY, 6, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = `rgba(194, 65, 12, ${(0.52 * edgeFade).toFixed(4)})`;
-        ctx.beginPath();
-        ctx.arc(headX, headY, 2.4, 0, Math.PI * 2);
-        ctx.fill();
       }
     };
 

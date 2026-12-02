@@ -266,17 +266,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   {/* Subtle Caption Bar */}
                   {activeMedia?.caption && !isMediaFailed && (
                     <div
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-[12px] leading-snug ${
+                      className={`px-3 py-2 rounded-lg border text-[12px] leading-snug ${
                         isDark
                           ? 'border-white/[0.06] bg-white/[0.02] text-zinc-400'
                           : 'border-black/[0.06] bg-black/[0.02] text-zinc-600'
                       }`}
                     >
-                      <span
-                        className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                          isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
-                        }`}
-                      />
                       <span>{activeMedia.caption}</span>
                     </div>
                   )}

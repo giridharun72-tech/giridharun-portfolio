@@ -49,22 +49,32 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['hero', 'projects', 'experience', 'achievements', 'academics', 'skills', 'contact'];
-      const scrollPos = window.scrollY + 200;
+    const trackedIds = [
+      'hero',
+      'projects',
+      'experience',
+      'achievements',
+      'academics',
+      'certifications',
+      'skills',
+      'contact',
+    ];
 
-      for (const s of sections) {
-        const el = document.getElementById(s);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(s);
-            break;
-          }
+    const handleScroll = () => {
+      const triggerOffset = 140;
+      let current = 'hero';
+
+      for (const id of trackedIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= triggerOffset) {
+          current = id === 'certifications' ? 'academics' : id;
         }
       }
+
+      setActiveSection(current);
     };
+
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -77,7 +87,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
     >
       {/* ─── Outer Cockpit Bezel Frame ─── */}
       <div
-        className={`relative w-full rounded-2xl md:rounded-[28px] lg:rounded-[32px] border overflow-hidden transition-all duration-400 ${
+        className={`relative w-full rounded-2xl md:rounded-[28px] lg:rounded-[32px] border overflow-x-clip transition-all duration-400 ${
           isDark
             ? 'border-white/[0.09] shadow-[0_0_50px_rgba(0,0,0,0.8)]'
             : 'border-[#16171A]/12 shadow-[0_12px_45px_rgba(22,23,26,0.06)]'
@@ -86,7 +96,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
         {/* Top Signal-Trace Scroll Progress Bar */}
         <motion.div
           style={{ scaleX }}
-          className={`fixed top-0 left-0 right-0 h-[2.5px] origin-left z-50 pointer-events-none ${
+          className={`fixed top-0 left-0 right-0 h-[2.5px] origin-left z-[60] pointer-events-none ${
             isDark
               ? 'bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FBBF24] shadow-[0_0_12px_rgba(245,158,11,0.85),0_1px_6px_rgba(217,119,6,0.5)]'
               : 'bg-[#C2410C] shadow-[0_0_10px_rgba(194,65,12,0.45)]'
@@ -109,29 +119,17 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
 
         {/* ─── Cockpit Header Navbar ─── */}
         <header
-          className={`sticky top-0 z-40 w-full border-b backdrop-blur-xl transition-colors duration-400 ${
+          className={`sticky top-0 z-50 w-full rounded-t-2xl md:rounded-t-[28px] lg:rounded-t-[32px] border-b backdrop-blur-md transition-colors duration-400 ${
             isDark
-              ? 'border-white/[0.06] bg-[#09090B]/85'
-              : 'border-[#16171A]/10 bg-[#F4F4F5]/90'
+              ? 'border-white/[0.08] bg-[#16171A]/90'
+              : 'border-[#16171A]/[0.12] bg-[#F4F4F5]/90'
           }`}
         >
           <div className="mx-auto flex h-14 md:h-16 w-full max-w-6xl items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-3 px-6">
             
-            {/* Left: Brand Identity & Live Pulse */}
+            {/* Left: Brand Identity */}
             <div className="flex items-center gap-3 shrink-0 whitespace-nowrap xl:justify-self-start">
-              <a href="#" className="inline-flex h-9 items-center gap-2 group rounded-md focus-amber">
-                <span className="relative flex h-2 w-2">
-                  <span
-                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
-                    }`}
-                  />
-                  <span
-                    className={`relative inline-flex rounded-full h-2 w-2 ${
-                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
-                    }`}
-                  />
-                </span>
+              <a href="#" className="inline-flex h-9 items-center group rounded-md focus-amber">
                 <span className={`text-[14px] font-bold tracking-tight transition-colors ${isDark ? 'text-zinc-100 group-hover:text-white' : 'text-[#16171A] group-hover:text-[#C2410C]'}`}>
                   {PERSONAL_INFO.name}
                 </span>
@@ -179,8 +177,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
             {/* Right: IST Live Clock -> Download Resume Pill -> Icon-Only Theme Button */}
             <div className="flex items-center gap-3 shrink-0 xl:justify-self-end">
               {time && (
-                <div className={`hidden xl:inline-flex h-9 items-center gap-1.5 whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-[#3F3F46]'}`}>
-                  <span className={`inline-block w-1 h-1 rounded-full ${isDark ? 'bg-zinc-600' : 'bg-[#3F3F46]'}`} />
+                <div className={`hidden xl:inline-flex h-9 items-center whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-[#3F3F46]'}`}>
                   {time}
                 </div>
               )}

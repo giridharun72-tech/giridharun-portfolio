@@ -138,24 +138,13 @@ export default function BootLoader() {
       }`}
       aria-label="System boot sequence"
     >
-      {/* Soft Warm Radial Copper Glow Behind Boot Package (Box-Free) */}
+      {/* Soft Subtle Warm Copper Backdrop Tint */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
             'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 70%)',
-        }}
-      />
-
-      {/* Warm Deep Copper Core Ambient Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute h-80 w-80 rounded-full blur-3xl transition-opacity duration-300"
-        style={{
-          background: coreFlash
-            ? 'radial-gradient(circle, rgba(251, 191, 36, 0.28) 0%, rgba(245, 158, 11, 0.1) 50%, transparent 75%)'
-            : 'radial-gradient(circle, rgba(217, 119, 6, 0.18) 0%, rgba(245, 158, 11, 0.05) 50%, transparent 75%)',
         }}
       />
 

@@ -122,24 +122,12 @@ export default function Hero() {
             {/* Status Pill */}
             <motion.div {...fade(0.08)} className="mb-6">
               <div
-                className={`inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 backdrop-blur-md transition-colors ${
+                className={`inline-flex items-center rounded-full border px-3.5 py-1.5 backdrop-blur-md transition-colors ${
                   isDark
                     ? 'border-[#F59E0B]/25 bg-[#16171A]/85 text-[#B9BDC3]'
                     : 'border-[#16171A]/12 bg-white text-[#3F3F46] shadow-xs'
                 }`}
               >
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span
-                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
-                    }`}
-                  />
-                  <span
-                    className={`relative inline-flex rounded-full h-2 w-2 ${
-                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
-                    }`}
-                  />
-                </span>
                 <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
                   Open to Internships · Embedded Systems · IoT · Core ECE
                 </span>

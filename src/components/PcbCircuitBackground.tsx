@@ -23,27 +23,6 @@ interface DataPacket {
   dir: 1 | -1;
 }
 
-interface ViaNode {
-  x: number;
-  y: number;
-  baseX: number;
-  baseY: number;
-  vx: number;
-  vy: number;
-  radius: number;
-  phase: number;
-  speed: number;
-  isEnigPad: boolean;
-}
-
-interface RfRipple {
-  x: number;
-  y: number;
-  radius: number;
-  maxRadius: number;
-  alpha: number;
-}
-
 function pointAtDistance(path: TracePath, dist: number): { x: number; y: number } {
   let remaining = Math.max(0, Math.min(path.totalLen, dist));
   for (const seg of path.segments) {
@@ -96,8 +75,6 @@ export default function PcbCircuitBackground() {
 
     let paths: TracePath[] = [];
     let packets: DataPacket[] = [];
-    let vias: ViaNode[] = [];
-    let ripples: RfRipple[] = [];
 
     const buildCircuit = () => {
       const isMobile = width < 768;
@@ -108,32 +85,12 @@ export default function PcbCircuitBackground() {
 
       paths = [];
       packets = [];
-      vias = [];
 
-      const viaSet = new Map<string, ViaNode>();
-      const registerVia = (x: number, y: number, isEndpoint: boolean) => {
-        const key = `${Math.round(x)}:${Math.round(y)}`;
-        if (viaSet.has(key)) return;
-        viaSet.set(key, {
-          x,
-          y,
-          baseX: x,
-          baseY: y,
-          vx: 0,
-          vy: 0,
-          radius: isEndpoint ? 3.2 : 2.2,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.025 + Math.random() * 0.028,
-          isEnigPad: Math.random() > 0.35,
-        });
-      };
-
-      // Build authentic 45-degree chamfered PCB bus traces
+      // Build authentic 45-degree chamfered PCB bus traces (clean linework only, zero via dots)
       for (let i = 0; i < traceCount; i++) {
         const segments: TraceSegment[] = [];
         let cx = Math.round((Math.random() * width) / unit) * unit;
         let cy = Math.round((Math.random() * genHeight) / unit) * unit;
-        registerVia(cx, cy, true);
 
         const legs = 3 + Math.floor(Math.random() * 3);
         let horizontal = Math.random() > 0.5;
@@ -162,7 +119,6 @@ export default function PcbCircuitBackground() {
               segments.push({ x1: cx, y1: cy, x2: mx, y2: my });
               cx = mx;
               cy = my;
-              if (Math.random() > 0.55) registerVia(cx, cy, false);
             }
           }
 
@@ -170,7 +126,6 @@ export default function PcbCircuitBackground() {
         }
 
         if (segments.length > 0) {
-          registerVia(cx, cy, true);
           let totalLen = 0;
           let sumX = 0;
           let sumY = 0;
@@ -187,8 +142,6 @@ export default function PcbCircuitBackground() {
           });
         }
       }
-
-      vias = Array.from(viaSet.values());
 
       if (paths.length > 0) {
         for (let i = 0; i < packetCount; i++) {
@@ -222,23 +175,6 @@ export default function PcbCircuitBackground() {
       const scrollSpeedBoost = animate
         ? 1 + Math.min(1.5, scrollState.smoothY / 450) + Math.min(1.3, Math.abs(scrollState.velocity) * 0.035)
         : 0;
-
-      // Subtle warm ENIG gold/copper spotlight following pointer
-      if (animate && mouse.active) {
-        const spot = ctx.createRadialGradient(
-          mouse.smoothX,
-          mouse.smoothY,
-          0,
-          mouse.smoothX,
-          mouse.smoothY,
-          250
-        );
-        spot.addColorStop(0, dark ? 'rgba(245, 158, 11, 0.12)' : 'rgba(217, 119, 6, 0.08)');
-        spot.addColorStop(0.55, dark ? 'rgba(217, 119, 6, 0.04)' : 'rgba(217, 119, 6, 0.02)');
-        spot.addColorStop(1, 'transparent');
-        ctx.fillStyle = spot;
-        ctx.fillRect(0, 0, width, height);
-      }
 
       // ─── LAYER B: Live Analog Sine & PWM Oscilloscope Waveforms ───
       const waveStep = isMobile ? 8 : 4;
@@ -398,96 +334,9 @@ export default function PcbCircuitBackground() {
         ctx.moveTo(tail.x, tail.y);
         ctx.lineTo(head.x, head.y);
         ctx.stroke();
-
-        ctx.fillStyle = 'rgba(251, 191, 36, 1)';
-        ctx.beginPath();
-        ctx.arc(head.x, head.y, 1.9, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      // Gold-Plated ENIG Circular Via Pads (#D97706 / #FBBF24)
-      for (const via of vias) {
-        if (animate) {
-          via.phase += via.speed;
-          if (mouse.active) {
-            const dx = mouse.smoothX - via.x;
-            const dy = mouse.smoothY - (via.y + parallaxShift);
-            const dist = Math.hypot(dx, dy);
-            if (dist < 170 && dist > 1) {
-              const pull = ((170 - dist) / 170) * 0.35;
-              via.vx += (dx / dist) * pull;
-              via.vy += (dy / dist) * pull;
-            }
-          }
-          via.vx += (via.baseX - via.x) * 0.05;
-          via.vy += (via.baseY - via.y) * 0.05;
-          via.vx *= 0.85;
-          via.vy *= 0.85;
-          via.x += via.vx;
-          via.y += via.vy;
-        }
-
-        const distMouse =
-          animate && mouse.active
-            ? Math.hypot(mouse.smoothX - via.x, mouse.smoothY - (via.y + parallaxShift))
-            : 9999;
-        const heat = distMouse < 190 ? 1 - distMouse / 190 : 0;
-        const pulse = animate ? 0.5 + 0.5 * Math.sin(via.phase) : 0.6;
-
-        ctx.beginPath();
-        ctx.arc(via.x, via.y, via.radius, 0, Math.PI * 2);
-        if (heat > 0.08) {
-          ctx.strokeStyle = `rgba(251, 191, 36, ${0.46 + heat * 0.52})`;
-          ctx.lineWidth = 1.45;
-          ctx.stroke();
-        } else if (via.isEnigPad) {
-          ctx.strokeStyle = `rgba(217, 119, 6, ${0.28 + pulse * 0.34})`;
-          ctx.lineWidth = 1.15;
-          ctx.stroke();
-        } else {
-          ctx.strokeStyle = dark
-            ? 'rgba(185, 189, 195, 0.22)'
-            : 'rgba(22, 23, 26, 0.2)';
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-
-        // Drill hole center
-        ctx.fillStyle = dark ? '#16171A' : '#F4F5F7';
-        ctx.beginPath();
-        ctx.arc(via.x, via.y, Math.max(0.8, via.radius * 0.42), 0, Math.PI * 2);
-        ctx.fill();
       }
 
       ctx.restore();
-
-      // ─── LAYER C: Expanding Amber RF / LoRa Signal Ripples on Click ───
-      if (animate && ripples.length > 0) {
-        for (let i = ripples.length - 1; i >= 0; i--) {
-          const r = ripples[i];
-          r.radius += 3.6;
-          r.alpha = Math.max(0, 1 - r.radius / r.maxRadius);
-
-          if (r.alpha <= 0.01) {
-            ripples.splice(i, 1);
-            continue;
-          }
-
-          ctx.strokeStyle = `rgba(245, 158, 11, ${r.alpha * 0.68})`;
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-          ctx.stroke();
-
-          if (r.radius > 22) {
-            ctx.strokeStyle = `rgba(251, 191, 36, ${r.alpha * 0.32})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.arc(r.x, r.y, r.radius - 18, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-        }
-      }
     };
 
     const resize = () => {
@@ -520,17 +369,6 @@ export default function PcbCircuitBackground() {
       mouse.active = false;
     };
 
-    const onPointerDown = (e: PointerEvent) => {
-      if (reducedMotion) return;
-      ripples.push({
-        x: e.clientX,
-        y: e.clientY,
-        radius: 6,
-        maxRadius: width < 768 ? 140 : 210,
-        alpha: 1,
-      });
-    };
-
     const onScroll = () => {
       const currentY = window.scrollY || 0;
       scrollState.velocity = currentY - scrollState.lastY;
@@ -540,7 +378,6 @@ export default function PcbCircuitBackground() {
 
     const onMotionChange = (e: MediaQueryListEvent) => {
       reducedMotion = e.matches;
-      ripples = [];
       cancelAnimationFrame(animId);
       if (reducedMotion) {
         drawFrame(false);
@@ -551,7 +388,6 @@ export default function PcbCircuitBackground() {
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
     motionQuery.addEventListener('change', onMotionChange);
 
@@ -571,7 +407,6 @@ export default function PcbCircuitBackground() {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseleave', onMouseLeave);
-      window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('scroll', onScroll);
       motionQuery.removeEventListener('change', onMotionChange);
     };
@@ -585,16 +420,7 @@ export default function PcbCircuitBackground() {
       aria-hidden="true"
       className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none transition-colors duration-500 bg-[#16171A]"
     >
-      {/* Subtle warm Deep Copper ambient glow */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 75% 60% at 72% 28%, rgba(217, 119, 6, 0.14) 0%, rgba(245, 158, 11, 0.04) 45%, rgba(9, 9, 11, 0.65) 100%)',
-        }}
-      />
-
-      {/* 60 FPS Multi-Layered ECE PCB Copper Canvas */}
+      {/* 60 FPS ECE PCB Copper Linework & Waveform Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
 
       {/* Soft dark radial vignette behind Hero text for 100% crispness */}

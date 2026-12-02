@@ -38,7 +38,7 @@ export default function NotFound() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href="/"
-            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-3 text-[13px] font-bold transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber cta-lift ${
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-3 text-[13px] font-bold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber cta-lift ${
               isDark
                 ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24]'
                 : 'bg-[#C2410C] text-white hover:bg-[#9A3412]'
@@ -50,7 +50,7 @@ export default function NotFound() {
 
           <a
             href="/#projects"
-            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-3 text-[13px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber ${
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-3 text-[13px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
               isDark
                 ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5]'
                 : 'border-[#16171A]/15 bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C]'
@@ -62,7 +62,7 @@ export default function NotFound() {
 
           <a
             href="/#contact"
-            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-3 text-[13px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber ${
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-3 text-[13px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
               isDark
                 ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5]'
                 : 'border-[#16171A]/15 bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C]'

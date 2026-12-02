@@ -135,12 +135,10 @@ html.light textarea:-webkit-autofill:focus {
   z-index: 9999;
 }
 
-/* Hide OS cursor only on desktop fine-pointer devices where CustomCursor is active */
-@media (pointer: fine) {
-  body,
-  a,
-  button,
-  [role="button"] {
+/* Hide OS cursor only on desktop fine-pointer devices with hover when CustomCursor is active */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not(.custom-cursor-disabled),
+  html:not(.custom-cursor-disabled) * {
     cursor: none !important;
   }
 }
@@ -259,10 +257,43 @@ html.light .animate-enig-shimmer {
   outline-offset: 2px;
 }
 
+/* ─── Tactile Press & Elastic Release (Night & Day Themes) ─── */
+a[href],
+button:not(:disabled),
+[role="button"] {
+  transition-property: transform, translate, scale, color, background-color, border-color, box-shadow, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a[href]:active,
+button:not(:disabled):active,
+[role="button"]:active {
+  scale: 0.95;
+  transition-duration: 50ms;
+  transition-timing-function: linear;
+}
+
+button:disabled:active {
+  scale: 1 !important;
+}
+
+.tactile-press-card {
+  transition-property: scale, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tactile-press-card:active:not(:has(a:active, button:active, [role="button"]:active)) {
+  scale: 0.97;
+  transition-duration: 50ms;
+  transition-timing-function: linear;
+}
+
 .cta-lift {
   transition:
     translate 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    scale 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 150ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.25s ease,
     background-color 0.25s ease;
 }
@@ -272,7 +303,12 @@ html.light .animate-enig-shimmer {
 }
 
 .cta-lift:active {
-  scale: 0.98;
+  scale: 0.95;
+  transition:
+    translate 50ms linear,
+    scale 50ms linear,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -280,7 +316,12 @@ html.light .animate-enig-shimmer {
     translate: none;
   }
 
+  a[href]:active,
+  button:not(:disabled):active,
+  [role="button"]:active,
+  .tactile-press-card:active:not(:has(a:active, button:active, [role="button"]:active)),
   .cta-lift:active {
-    scale: none;
+    scale: 1 !important;
+    transition-duration: 0ms !important;
   }
 }

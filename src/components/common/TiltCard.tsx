@@ -60,7 +60,14 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
   };
 
   return (
-    <div style={{ perspective: 1000 }} className="h-full select-none">
+    <div
+      style={{ perspective: 1000 }}
+      className={`h-full select-none ${
+        onClick
+          ? 'tactile-press-card transition-transform duration-150 ease-out active:scale-[0.97] active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100'
+          : ''
+      }`}
+    >
       <motion.div
         ref={cardRef}
         onMouseMove={handleMouseMove}

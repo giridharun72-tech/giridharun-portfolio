@@ -45,7 +45,7 @@ function CopyField({
       <button
         type="button"
         onClick={handleCopy}
-        className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-mono transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+        className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-mono transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
           copied
             ? isDark
               ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]'
@@ -303,7 +303,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={status === 'submitting'}
-                    className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                    className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                       isDark
                         ? 'bg-white text-zinc-950 hover:bg-zinc-200 shadow-sm'
                         : 'bg-zinc-950 text-white hover:bg-zinc-800 shadow-sm'

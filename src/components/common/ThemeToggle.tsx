@@ -12,7 +12,7 @@ export default function ThemeToggle() {
       onClick={(e: React.MouseEvent<HTMLButtonElement>) => toggleTheme(e)}
       aria-label="Toggle theme"
       title={isDark ? 'Switch to Day Mode' : 'Switch to Night Mode'}
-      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 select-none cursor-pointer focus-amber ${
+      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 select-none cursor-pointer focus-amber ${
         isDark
           ? 'border-white/10 bg-white/[0.03] text-[#B9BDC3] hover:border-[#F59E0B]/70 hover:text-[#FBBF24] hover:bg-white/[0.06]'
           : 'border-[#16171A]/15 bg-white text-[#C2410C] hover:border-[#C2410C] hover:bg-[#C2410C]/10'

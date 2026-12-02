@@ -115,7 +115,7 @@ export default function Internship() {
               <div className="mb-6" style={{ transform: 'translateZ(22px)' }}>
                 <button
                   onClick={() => setShowCert(true)}
-                  className={`inline-flex items-center gap-1.5 text-[13px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 text-[13px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
                   }`}
                 >
@@ -187,7 +187,7 @@ export default function Internship() {
                             href={repo.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 ${
+                            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${
                               isDark
                                 ? 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/30 hover:bg-white/[0.08] hover:text-white'
                                 : 'border-black/10 bg-black/[0.03] text-zinc-800 hover:border-black/30 hover:bg-black/[0.06] hover:text-black'
@@ -202,7 +202,7 @@ export default function Internship() {
                               href={repo.wokwiUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 ${
+                              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${
                                 isDark
                                   ? 'bg-[#F59E0B]/15 text-[#FBBF24] border-[#F59E0B]/40 hover:bg-[#F59E0B] hover:text-[#16171A]'
                                   : 'bg-[#C2410C]/10 text-[#C2410C] border-[#C2410C]/40 hover:bg-[#C2410C] hover:text-white'

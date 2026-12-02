@@ -46,7 +46,7 @@ export default function Footer() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className={`min-h-[44px] px-2 rounded-lg text-[12px] font-mono transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+          className={`min-h-[44px] px-2 rounded-lg text-[12px] font-mono transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
             isDark ? 'text-[var(--text-muted)] hover:text-white' : 'text-[#3F3F46] hover:text-[#C2410C] font-medium'
           }`}
         >

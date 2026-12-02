@@ -140,7 +140,7 @@ export default function CertificateModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-1.5 text-zinc-400 hover:text-white transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 rounded-md hover:bg-white/5 cursor-pointer"
+                  className="p-1.5 text-zinc-400 hover:text-white transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 rounded-md hover:bg-white/5 cursor-pointer"
                   aria-label="Close"
                   title="Close"
                 >

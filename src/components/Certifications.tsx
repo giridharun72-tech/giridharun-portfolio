@@ -110,7 +110,7 @@ function CertCard({
                       title: cert.title,
                     })
                   }
-                  className={`inline-flex items-center gap-1 text-[12px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer shrink-0 ${
+                  className={`inline-flex items-center gap-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer shrink-0 ${
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
                   }`}
                 >
@@ -121,7 +121,7 @@ function CertCard({
                   href={cert.certificateUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1 text-[12px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 shrink-0 ${
+                  className={`inline-flex items-center gap-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 shrink-0 ${
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
                   }`}
                 >

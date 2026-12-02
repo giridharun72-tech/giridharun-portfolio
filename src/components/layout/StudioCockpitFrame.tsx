@@ -151,7 +151,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   <a
                     key={link.href}
                     href={link.href}
-                    className={`relative whitespace-nowrap rounded-full px-2.5 lg:px-3 py-1 text-[12px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber ${
+                    className={`relative whitespace-nowrap rounded-full px-2.5 lg:px-3 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
                       isActive
                         ? (isDark ? 'text-zinc-100' : 'text-[#C2410C] font-semibold')
                         : (isDark ? 'text-zinc-400 hover:text-zinc-200' : 'text-[#3F3F46] hover:text-[#C2410C]')
@@ -186,7 +186,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                 href="/assets/giridharun_resume.pdf"
                 download="Giridharun_S_Resume.pdf"
                 aria-label="Download Resume PDF"
-                className={`hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber cta-lift ${
+                className={`hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber cta-lift ${
                   isDark
                     ? 'border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#16171A] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
                     : 'border-[#C2410C]/65 bg-[#C2410C]/8 text-[#C2410C] hover:bg-[#C2410C] hover:text-white hover:shadow-[0_4px_16px_rgba(194,65,12,0.25)]'
@@ -202,7 +202,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
+                className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
                 aria-label="Toggle Navigation"
               >
                 <div className="w-5 h-4 flex flex-col justify-between">
@@ -241,7 +241,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                     href="/assets/giridharun_resume.pdf"
                     download="Giridharun_S_Resume.pdf"
                     onClick={() => setMobileOpen(false)}
-                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber ${
+                    className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
                       isDark
                         ? 'border-[#F59E0B]/60 bg-[#F59E0B]/10 text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#16171A]'
                         : 'border-[#C2410C]/70 bg-[#C2410C]/10 text-[#C2410C] hover:bg-[#C2410C] hover:text-white'

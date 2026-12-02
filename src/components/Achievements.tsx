@@ -130,7 +130,7 @@ function AchievementCard({
                       item.awardPhotoCaption || item.title
                     )
                   }
-                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                     isDark
                       ? 'border-[#F59E0B]/55 bg-[#F59E0B]/10 text-[#FBBF24] hover:border-[#FBBF24] hover:bg-[#F59E0B]/20 hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
                       : 'border-[#C2410C]/55 bg-[#C2410C]/10 text-[#C2410C] hover:border-[#9A3412] hover:bg-[#C2410C] hover:text-white'
@@ -151,7 +151,7 @@ function AchievementCard({
                         item.nominationDownloadName || 'MKCE_SIH2026_Nomination_NEURONEX.pdf'
                       )
                     }
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                       isDark
                         ? 'border-[#F59E0B]/55 bg-[#F59E0B]/10 text-[#FBBF24] hover:border-[#FBBF24] hover:bg-[#F59E0B]/20 hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
                         : 'border-[#C2410C]/55 bg-[#C2410C]/10 text-[#C2410C] hover:border-[#9A3412] hover:bg-[#C2410C] hover:text-white'
@@ -163,7 +163,7 @@ function AchievementCard({
                   <a
                     href={item.nominationPdfUrl}
                     download={item.nominationDownloadName || 'MKCE_SIH2026_Nomination_NEURONEX.pdf'}
-                    className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber ${
+                    className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
                       isDark
                         ? 'text-[var(--text-muted)] hover:text-[#FBBF24]'
                         : 'text-[#3F3F46] hover:text-[#C2410C]'
@@ -183,7 +183,7 @@ function AchievementCard({
                       item.certificateTitle || item.title
                     )
                   }
-                  className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                  className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-[#3F3F46] hover:text-[#C2410C] font-semibold'
                   }`}
                 >
@@ -195,7 +195,7 @@ function AchievementCard({
                   href={item.linkedInPostUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber ${
+                  className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
                     isDark
                       ? 'text-[var(--text-muted)] hover:text-[#FBBF24]'
                       : 'text-[#3F3F46] hover:text-[#C2410C]'

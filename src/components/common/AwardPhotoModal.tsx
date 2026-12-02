@@ -83,7 +83,7 @@ export default function AwardPhotoModal({
               onClick={onClose}
               aria-label="Close award photo modal"
               title="Close (Esc)"
-              className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#16171A]/90 text-[#F4F4F5] hover:border-[var(--accent-amber)] hover:text-[var(--accent-gold)] hover:bg-[#16171A] transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber"
+              className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#16171A]/90 text-[#F4F4F5] hover:border-[var(--accent-amber)] hover:text-[var(--accent-gold)] hover:bg-[#16171A] transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber"
             >
               <X className="h-5 w-5" />
             </button>

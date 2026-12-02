@@ -85,7 +85,7 @@ export default function PdfProofModal({
                   href={pdfUrl}
                   download={downloadName}
                   aria-label="Download Nomination PDF"
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--accent-amber)]/45 bg-[var(--accent-amber)]/10 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[var(--accent-gold)] hover:bg-[var(--accent-amber)] hover:text-[#16171A] transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 focus-amber"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[var(--accent-amber)]/45 bg-[var(--accent-amber)]/10 px-3 py-1.5 text-[11px] sm:text-xs font-medium text-[var(--accent-gold)] hover:bg-[var(--accent-amber)] hover:text-[#16171A] transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber"
                 >
                   <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
                   <span className="hidden sm:inline">Download PDF</span>
@@ -96,7 +96,7 @@ export default function PdfProofModal({
                   onClick={onClose}
                   aria-label="Close nomination PDF modal"
                   title="Close (Esc)"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#F4F4F5] hover:border-[var(--accent-amber)] hover:text-[var(--accent-gold)] transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#F4F4F5] hover:border-[var(--accent-amber)] hover:text-[var(--accent-gold)] transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber"
                 >
                   <X className="h-4 w-4" strokeWidth={1.75} />
                 </button>

@@ -250,7 +250,7 @@ export default function Hero() {
                   title={stat.hint}
                   aria-label={`${stat.format(stat.targetValue)} ${stat.label} — Jump to section`}
                   onClick={() => scrollToSection(stat.targetId)}
-                  className={`group min-h-[44px] flex flex-col items-start justify-center text-left rounded-md py-1 cursor-pointer focus-amber transition-colors ${
+                  className={`group min-h-[44px] flex flex-col items-start justify-center text-left rounded-md py-1 cursor-pointer focus-amber transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 ${
                     idx > 0 ? 'sm:border-l sm:border-[var(--divider-subtle)] sm:pl-6' : ''
                   } ${idx < PROOF_STATS.length - 1 ? 'sm:pr-6' : ''}`}
                 >

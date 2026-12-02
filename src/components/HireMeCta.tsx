@@ -110,7 +110,7 @@ export default function HireMeCta() {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-medium backdrop-blur-md transition-all duration-300 cursor-pointer focus-amber ${
+            className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-medium backdrop-blur-md transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber ${
               copied
                 ? isDark
                   ? 'bg-[#F59E0B]/15 text-[#FBBF24] ring-1 ring-[#FBBF24]/70 shadow-[0_0_24px_rgba(245,158,11,0.3)]'

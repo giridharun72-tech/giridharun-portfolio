@@ -73,7 +73,7 @@ export default function MagneticButton({
         rel={rel}
         download={download}
         aria-label={ariaLabel}
-        className={`inline-flex rounded-full focus-amber ${wrapperClassName}`}
+        className={`inline-flex rounded-full focus-amber transition-transform duration-150 active:scale-[0.98] motion-reduce:active:scale-100 ${wrapperClassName}`}
       >
         {content}
       </a>
@@ -85,7 +85,7 @@ export default function MagneticButton({
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className={`inline-flex rounded-full bg-transparent p-0 border-0 focus-amber ${wrapperClassName}`}
+      className={`inline-flex rounded-full bg-transparent p-0 border-0 focus-amber transition-transform duration-150 active:scale-[0.98] motion-reduce:active:scale-100 ${wrapperClassName}`}
     >
       {content}
     </button>

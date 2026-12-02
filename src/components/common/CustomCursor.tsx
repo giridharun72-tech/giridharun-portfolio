@@ -10,6 +10,7 @@ export default function CustomCursor() {
 
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
+  const pulseRef = useRef<HTMLDivElement>(null);
 
   const isDarkRef = useRef(isDark);
   useEffect(() => {
@@ -37,13 +38,17 @@ export default function CustomCursor() {
   useEffect(() => {
     if (!enabled) return;
 
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionQuery.matches;
+
     let animId = 0;
     let visible = false;
     let isHovered = false;
     let isClicked = false;
 
     const target = { x: -100, y: -100 };
-    const ring = { x: -100, y: -100, size: 30 };
+    const ring = { x: -100, y: -100, size: 30, scale: 1 };
+    let dotScale = 1;
 
     const updateVisibility = (show: boolean) => {
       visible = show;
@@ -51,14 +56,36 @@ export default function CustomCursor() {
       if (ringRef.current) ringRef.current.style.opacity = show ? '1' : '0';
     };
 
+    const positionDot = () => {
+      if (!dotRef.current) return;
+      dotRef.current.style.transform = `translate3d(${target.x - 3}px, ${target.y - 3}px, 0) scale(${dotScale.toFixed(3)})`;
+    };
+
+    const triggerPulseRing = (x: number, y: number) => {
+      const pEl = pulseRef.current;
+      if (!pEl || reducedMotion) return;
+
+      pEl.getAnimations().forEach((anim) => anim.cancel());
+      pEl.style.borderColor = isDarkRef.current ? '#F59E0B' : '#C2410C';
+      const baseTransform = `translate3d(${x - 16}px, ${y - 16}px, 0)`;
+
+      pEl.animate(
+        [
+          { transform: `${baseTransform} scale(0.85)`, opacity: 0.72 },
+          { transform: `${baseTransform} scale(1.75)`, opacity: 0 },
+        ],
+        {
+          duration: 210,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards',
+        }
+      );
+    };
+
     const onMouseMove = (e: MouseEvent) => {
       target.x = e.clientX;
       target.y = e.clientY;
-
-      // Instant zero-lag 6px Racing Red center dot via translate3d
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${e.clientX - 3}px, ${e.clientY - 3}px, 0)`;
-      }
+      positionDot();
 
       if (!visible) {
         ring.x = e.clientX;
@@ -70,43 +97,65 @@ export default function CustomCursor() {
       isHovered = Boolean(el?.closest(INTERACTIVE_SELECTOR));
     };
 
-    const onMouseDown = () => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       isClicked = true;
+      target.x = e.clientX;
+      target.y = e.clientY;
+      triggerPulseRing(e.clientX, e.clientY);
     };
 
-    const onMouseUp = () => {
+    const onPointerUp = () => {
       isClicked = false;
     };
 
     const onMouseLeave = () => {
+      isClicked = false;
       updateVisibility(false);
     };
 
     const onTouchStart = () => {
+      isClicked = false;
       updateVisibility(false);
       setEnabled(false);
     };
 
+    const onMotionChange = (e: MediaQueryListEvent) => {
+      reducedMotion = e.matches;
+      if (reducedMotion) {
+        dotScale = 1;
+        ring.scale = 1;
+        pulseRef.current?.getAnimations().forEach((anim) => anim.cancel());
+      }
+    };
+
     window.addEventListener('mousemove', onMouseMove, { passive: true });
-    window.addEventListener('mousedown', onMouseDown, { passive: true });
-    window.addEventListener('mouseup', onMouseUp, { passive: true });
+    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('pointerup', onPointerUp, { passive: true });
+    window.addEventListener('pointercancel', onPointerUp, { passive: true });
+    window.addEventListener('blur', onPointerUp);
     document.addEventListener('mouseleave', onMouseLeave);
     window.addEventListener('touchstart', onTouchStart, { passive: true, once: true });
+    motionQuery.addEventListener('change', onMotionChange);
 
     const tick = () => {
-      // Smooth lerp trailing interpolation for 30px Titanium Silver ring
       ring.x += (target.x - ring.x) * 0.18;
       ring.y += (target.y - ring.y) * 0.18;
 
-      const targetSize = isClicked ? 22 : isHovered ? 44 : 30;
+      const targetSize = isHovered ? 44 : 30;
       ring.size += (targetSize - ring.size) * 0.22;
+
+      const desiredScale = !reducedMotion && isClicked ? 0.85 : 1;
+      ring.scale += (desiredScale - ring.scale) * 0.34;
+      dotScale += (desiredScale - dotScale) * 0.38;
+      positionDot();
 
       const rEl = ringRef.current;
       if (rEl) {
         const half = ring.size * 0.5;
         rEl.style.width = `${ring.size}px`;
         rEl.style.height = `${ring.size}px`;
-        rEl.style.transform = `translate3d(${ring.x - half}px, ${ring.y - half}px, 0)`;
+        rEl.style.transform = `translate3d(${ring.x - half}px, ${ring.y - half}px, 0) scale(${ring.scale.toFixed(3)})`;
 
         if (isHovered || isClicked) {
           rEl.style.borderColor = isDarkRef.current ? '#F59E0B' : '#C2410C';
@@ -133,18 +182,21 @@ export default function CustomCursor() {
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', onMouseMove);
-      window.removeEventListener('mousedown', onMouseDown);
-      window.removeEventListener('mouseup', onMouseUp);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+      window.removeEventListener('blur', onPointerUp);
       document.removeEventListener('mouseleave', onMouseLeave);
       window.removeEventListener('touchstart', onTouchStart);
+      motionQuery.removeEventListener('change', onMotionChange);
     };
   }, [enabled]);
 
   if (!enabled) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[10001] overflow-hidden" aria-hidden="true">
-      {/* Instant 6px PCB Copper / Deep Terracotta center dot */}
+    <div className="pointer-events-none fixed inset-0 z-[10001] overflow-hidden select-none" aria-hidden="true">
+      {/* Instant 6px PCB Copper / Deep Terracotta center pointer */}
       <div
         ref={dotRef}
         style={{ opacity: 0, willChange: 'transform' }}
@@ -155,7 +207,14 @@ export default function CustomCursor() {
         }`}
       />
 
-      {/* Smoothly trailing 30px Titanium Silver precision ring */}
+      {/* Crisp 210ms outer click-pulse ring (scales & fades cleanly on pointerdown) */}
+      <div
+        ref={pulseRef}
+        style={{ opacity: 0, width: 32, height: 32, willChange: 'transform, opacity' }}
+        className="fixed top-0 left-0 rounded-full border-[1.5px]"
+      />
+
+      {/* Smoothly trailing precision cursor ring */}
       <div
         ref={ringRef}
         style={{

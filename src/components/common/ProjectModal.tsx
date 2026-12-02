@@ -114,7 +114,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <button
                 onClick={onClose}
-                className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                className={`p-1.5 rounded-lg border transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer ${
                   isDark
                     ? 'border-white/10 text-zinc-400 hover:text-white hover:bg-white/5'
                     : 'border-black/10 text-zinc-600 hover:text-black hover:bg-black/5'
@@ -341,7 +341,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold border transition-all duration-200 ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold border transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 ${
                     isDark
                       ? 'border-white/15 bg-white/[0.05] text-zinc-200 hover:border-white/30 hover:bg-white/10 hover:text-white'
                       : 'border-black/15 bg-black/[0.03] text-zinc-800 hover:border-black/30 hover:bg-black/[0.06] hover:text-black'
@@ -357,7 +357,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold transition-all duration-200 ${
+                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 ${
                       isDark
                         ? 'bg-white text-zinc-950 hover:bg-zinc-200 shadow-sm'
                         : 'bg-zinc-950 text-white hover:bg-zinc-800 shadow-sm'
@@ -371,7 +371,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <button
                 onClick={onClose}
-                className={`text-[12px] font-medium px-4 py-2 rounded-lg transition-colors cursor-pointer ${
+                className={`text-[12px] font-medium px-4 py-2 rounded-lg transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer ${
                   isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'
                 }`}
               >

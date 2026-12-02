@@ -132,7 +132,7 @@ function ProjectCard({
                 e.stopPropagation();
                 onSelect(project);
               }}
-              className={`inline-flex items-center gap-1.5 font-medium transition-all duration-200 group-hover:translate-x-1 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 font-medium transition-all duration-150 group-hover:translate-x-1 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer ${
                 isDark ? 'text-zinc-300 group-hover:text-white' : 'text-zinc-700 group-hover:text-zinc-950'
               }`}
             >
@@ -181,7 +181,7 @@ export default function Projects() {
             <button
               key={cat}
               onClick={() => setActive(cat)}
-              className={`text-[12px] font-medium rounded-lg px-3.5 py-1.5 border transition-all duration-200 cursor-pointer focus-amber ${
+              className={`text-[12px] font-medium rounded-lg px-3.5 py-1.5 border transition-all duration-150 active:scale-[0.98] motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                 active === cat
                   ? isDark
                     ? 'bg-[#F59E0B]/15 text-[#FBBF24] border-[#F59E0B]/45 hover:bg-[#F59E0B] hover:text-[#16171A] shadow-sm'

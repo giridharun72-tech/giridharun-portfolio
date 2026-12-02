@@ -3,7 +3,6 @@ import { Analytics } from '@vercel/analytics/react';
 import { ThemeProvider } from './context/ThemeContext';
 import BootLoader from './components/common/BootLoader';
 import StudioCockpitFrame from './components/layout/StudioCockpitFrame';
-import PcbCircuitBackground from './components/PcbCircuitBackground';
 import CustomCursor from './components/common/CustomCursor';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
@@ -23,13 +22,10 @@ export default function App() {
         {/* Fast hardware PCB boot sequence (once per session) */}
         <BootLoader />
 
-        {/* 60 FPS interactive PCB circuit background on Carbon Black */}
-        <PcbCircuitBackground />
-
         {/* Desktop fine-pointer hardware cursor */}
         <CustomCursor />
 
-        {/* Studio Cockpit HUD Frame with integrated navigation & day/night toggle */}
+        {/* Studio Cockpit HUD Frame with integrated navigation, z-0 theme backgrounds & day/night toggle */}
         <StudioCockpitFrame>
           <main>
             <Hero />

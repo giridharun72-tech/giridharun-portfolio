@@ -52,22 +52,13 @@ export default function Esp32ParallaxBackground() {
         isDark ? 'bg-[#09090B]' : 'bg-[#F4F5F7]'
       }`}
     >
-      {/* ─── Layer 1: Subtle Cyber HUD Grid Crosshairs & Lines ─── */}
+      {/* ─── Layer 1: Soft Ambient Backlight Contour (Box-Free) ─── */}
       <div
-        className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${
-          isDark ? 'opacity-[0.035]' : 'opacity-[0.04]'
-        }`}
+        className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: isDark
-            ? `
-              linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px)
-            `
-            : `
-              linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px)
-            `,
-          backgroundSize: '80px 80px',
+          background: isDark
+            ? 'radial-gradient(ellipse 65% 55% at 70% 42%, rgba(245, 158, 11, 0.05) 0%, transparent 72%)'
+            : 'radial-gradient(ellipse 65% 55% at 70% 42%, rgba(194, 65, 12, 0.04) 0%, transparent 72%)',
         }}
       />
 

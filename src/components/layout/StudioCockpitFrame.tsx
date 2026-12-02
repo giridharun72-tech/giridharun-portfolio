@@ -5,6 +5,7 @@ import { PERSONAL_INFO } from '../../data/portfolioData';
 import { useTheme } from '../../context/ThemeContext';
 import ThemeToggle from '../common/ThemeToggle';
 import DayHardwareBackground from '../common/DayHardwareBackground';
+import PcbCircuitBackground from '../PcbCircuitBackground';
 
 interface StudioCockpitFrameProps {
   children: React.ReactNode;
@@ -69,13 +70,17 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
   }, []);
 
   return (
-    <div className="relative min-h-screen p-2 sm:p-3 md:p-5 lg:p-6 transition-colors duration-400">
+    <div
+      className={`relative min-h-screen p-2 sm:p-3 md:p-5 lg:p-6 transition-colors duration-400 ${
+        isDark ? 'bg-[#16171A]' : 'bg-[#F4F4F5]'
+      }`}
+    >
       {/* ─── Outer Cockpit Bezel Frame ─── */}
       <div
         className={`relative w-full rounded-2xl md:rounded-[28px] lg:rounded-[32px] border overflow-hidden transition-all duration-400 ${
           isDark
-            ? 'border-white/[0.09] bg-[#16171A]/35 shadow-[0_0_50px_rgba(0,0,0,0.8)]'
-            : 'border-[#16171A]/12 bg-[#F4F4F5]/95 shadow-[0_12px_45px_rgba(22,23,26,0.06)]'
+            ? 'border-white/[0.09] shadow-[0_0_50px_rgba(0,0,0,0.8)]'
+            : 'border-[#16171A]/12 shadow-[0_12px_45px_rgba(22,23,26,0.06)]'
         }`}
       >
         {/* Top Signal-Trace Scroll Progress Bar */}
@@ -254,7 +259,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
           )}
         </header>
 
-        {/* Day-Theme Only Low-Contrast Hardware Drafting Layer (z-0 behind z-10 content) */}
+        {/* Box-Free Hardware Backgrounds (z-0 above page base, strictly below z-10 content) */}
+        <PcbCircuitBackground />
         <DayHardwareBackground />
 
         {/* ─── Main Viewport Canvas Container ─── */}

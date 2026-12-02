@@ -138,14 +138,13 @@ export default function BootLoader() {
       }`}
       aria-label="System boot sequence"
     >
-      {/* Subtle Background PCB Grid */}
+      {/* Soft Warm Radial Copper Glow Behind Boot Package (Box-Free) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.045]"
+        className="pointer-events-none absolute inset-0"
         style={{
-          backgroundImage:
-            'linear-gradient(rgba(185,189,195,0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(185,189,195,0.45) 1px, transparent 1px)',
-          backgroundSize: '42px 42px',
+          background:
+            'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(245, 158, 11, 0.06) 0%, transparent 70%)',
         }}
       />
 

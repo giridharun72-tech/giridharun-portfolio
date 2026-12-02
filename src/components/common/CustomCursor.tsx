@@ -109,9 +109,13 @@ export default function CustomCursor() {
         rEl.style.transform = `translate3d(${ring.x - half}px, ${ring.y - half}px, 0)`;
 
         if (isHovered || isClicked) {
-          rEl.style.borderColor = '#F59E0B';
-          rEl.style.backgroundColor = 'rgba(245, 158, 11, 0.12)';
-          rEl.style.boxShadow = '0 0 14px rgba(245, 158, 11, 0.35)';
+          rEl.style.borderColor = isDarkRef.current ? '#F59E0B' : '#C2410C';
+          rEl.style.backgroundColor = isDarkRef.current
+            ? 'rgba(245, 158, 11, 0.12)'
+            : 'rgba(194, 65, 12, 0.12)';
+          rEl.style.boxShadow = isDarkRef.current
+            ? '0 0 14px rgba(245, 158, 11, 0.35)'
+            : '0 0 14px rgba(194, 65, 12, 0.28)';
         } else {
           rEl.style.borderColor = isDarkRef.current
             ? 'rgba(185, 189, 195, 0.72)'
@@ -140,11 +144,15 @@ export default function CustomCursor() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[10001] overflow-hidden" aria-hidden="true">
-      {/* Instant 6px PCB Copper Amber center dot */}
+      {/* Instant 6px PCB Copper / Deep Terracotta center dot */}
       <div
         ref={dotRef}
         style={{ opacity: 0, willChange: 'transform' }}
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-[#F59E0B] shadow-[0_0_8px_rgba(245,158,11,0.85)] transition-opacity duration-150"
+        className={`fixed top-0 left-0 h-1.5 w-1.5 rounded-full transition-opacity duration-150 ${
+          isDark
+            ? 'bg-[#F59E0B] shadow-[0_0_8px_rgba(245,158,11,0.85)]'
+            : 'bg-[#C2410C] shadow-[0_0_8px_rgba(194,65,12,0.7)]'
+        }`}
       />
 
       {/* Smoothly trailing 30px Titanium Silver precision ring */}

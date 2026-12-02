@@ -31,16 +31,16 @@ export default function Skills() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[#F59E0B] uppercase">// 06</span>
-            <span className="h-px w-6 bg-[#F59E0B]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">TECHNICAL ARSENAL</span>
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 06</span>
+            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
+            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">TECHNICAL ARSENAL</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-zinc-950'
+            isDark ? 'text-white' : 'text-[#16171A]'
           }`}>
             Technical Skills
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
             Core competencies across hardware, firmware, software, and cloud platforms.
           </p>
         </div>
@@ -58,18 +58,18 @@ export default function Skills() {
               variants={staggerItemVariants}
               className="h-full"
             >
-              <TiltCard className="p-6 h-full flex flex-col justify-between hover:border-[#F59E0B]/70">
+              <TiltCard className={`p-6 h-full flex flex-col justify-between ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
                 <div>
                   <h3
                     className={`text-[15px] font-semibold mb-1 transition-colors ${
-                      isDark ? 'text-zinc-100' : 'text-zinc-950'
+                      isDark ? 'text-zinc-100' : 'text-[#16171A]'
                     }`}
                     style={{ transform: 'translateZ(24px)' }}
                   >
                     {cat.title}
                   </h3>
                   <p
-                    className="text-[12px] text-zinc-500 mb-4"
+                    className="text-[12px] text-[var(--text-muted)] mb-4"
                     style={{ transform: 'translateZ(14px)' }}
                   >
                     {cat.description}
@@ -88,7 +88,7 @@ export default function Skills() {
                       className={`text-[11px] rounded px-2.5 py-1 select-none cursor-default border transition-colors ${
                         isDark
                           ? 'text-zinc-300 bg-white/[0.04] border-white/[0.06] hover:border-[#F59E0B]/50 hover:text-[#FBBF24]'
-                          : 'text-zinc-800 bg-black/[0.03] border-black/[0.08] hover:border-[#D97706]/50 hover:text-black font-medium'
+                          : 'text-[#16171A] bg-[#FAFAFB] border-[#16171A]/12 hover:border-[#C2410C] hover:text-[#C2410C] font-medium'
                       }`}
                     >
                       {s.name}

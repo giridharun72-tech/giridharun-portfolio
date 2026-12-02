@@ -74,7 +74,7 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
         className={`relative group rounded-xl border backdrop-blur-md transition-all duration-300 cursor-default select-none ${
           isDark
             ? 'border-white/[0.08] bg-[#111113]/80'
-            : 'border-black/[0.08] bg-white/90 shadow-[0_4px_25px_rgba(0,0,0,0.035)] hover:border-black/[0.16]'
+            : 'border-[#16171A]/[0.12] bg-white shadow-[0_4px_25px_rgba(22,23,26,0.04)] hover:border-[#C2410C]/65'
         } ${className}`}
       >
         {/* Spotlight overlay inside card */}

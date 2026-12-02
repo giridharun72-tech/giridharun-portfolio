@@ -579,7 +579,7 @@ export default function PcbCircuitBackground() {
   return (
     <div
       className={`fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none transition-colors duration-500 ${
-        isDark ? 'bg-[#16171A]' : 'bg-[#F4F5F7]'
+        isDark ? 'bg-[#16171A]' : 'bg-[#F4F4F5]'
       }`}
     >
       {/* Subtle warm Deep Copper ambient glow */}

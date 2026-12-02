@@ -53,8 +53,9 @@ export default function ProfilePortrait({ className = '' }: ProfilePortraitProps
         <div
           className="pointer-events-none absolute -inset-4 rounded-3xl blur-2xl transition-opacity duration-500"
           style={{
-            background:
-              'radial-gradient(circle at 50% 45%, rgba(217, 119, 6, 0.32) 0%, rgba(245, 158, 11, 0.1) 55%, transparent 78%)',
+            background: isDark
+              ? 'radial-gradient(circle at 50% 45%, rgba(217, 119, 6, 0.32) 0%, rgba(245, 158, 11, 0.1) 55%, transparent 78%)'
+              : 'radial-gradient(circle at 50% 45%, rgba(194, 65, 12, 0.22) 0%, rgba(154, 52, 18, 0.08) 55%, transparent 78%)',
             opacity: isHovered ? 0.95 : 0.65,
           }}
         />
@@ -64,7 +65,7 @@ export default function ProfilePortrait({ className = '' }: ProfilePortraitProps
           className={`relative aspect-[4/4.5] w-full rounded-2xl overflow-hidden border-2 transition-all duration-500 ${
             isDark
               ? 'border-[#F59E0B]/90 bg-[#16171A] shadow-[0_0_48px_rgba(217,119,6,0.28)] group-hover:border-[#FBBF24] group-hover:shadow-[0_0_64px_rgba(245,158,11,0.42)]'
-              : 'border-[#D97706]/90 bg-zinc-900 shadow-[0_14px_45px_rgba(217,119,6,0.22)]'
+              : 'border-[#C2410C]/90 bg-white shadow-[0_14px_45px_rgba(194,65,12,0.2)] group-hover:border-[#9A3412]'
           }`}
         >
           <img

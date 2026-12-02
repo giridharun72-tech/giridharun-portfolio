@@ -32,33 +32,33 @@ function CopyField({
       className={`flex items-center gap-3 rounded-xl border px-4 py-3.5 transition-colors ${
         isDark
           ? 'border-white/[0.08] bg-[#111113]/80'
-          : 'border-black/[0.08] bg-white/90 shadow-xs'
+          : 'border-[#16171A]/[0.12] bg-white shadow-xs'
       }`}
     >
-      <Icon className="h-4 w-4 text-zinc-500 shrink-0" />
+      <Icon className="h-4 w-4 text-[var(--text-muted)] shrink-0" />
       <div className="flex-1 min-w-0">
-        <span className="text-[11px] text-zinc-500 block">{label}</span>
-        <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-200' : 'text-zinc-900 font-medium'}`}>
+        <span className="text-[11px] text-[var(--text-muted)] block">{label}</span>
+        <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-200' : 'text-[#16171A] font-medium'}`}>
           {value}
         </span>
       </div>
       <button
         type="button"
         onClick={handleCopy}
-        className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-mono transition-all cursor-pointer ${
+        className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-mono transition-all cursor-pointer focus-amber ${
           copied
             ? isDark
               ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]'
-              : 'border-[#D97706]/45 bg-[#F59E0B]/10 text-[#D97706]'
+              : 'border-[#C2410C]/45 bg-[#C2410C]/10 text-[#C2410C]'
             : isDark
             ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-[#F59E0B]/60 hover:text-zinc-100'
-            : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:border-[#D97706]/60 hover:text-black'
+            : 'border-[#16171A]/12 bg-[#FAFAFB] text-[#3F3F46] hover:border-[#C2410C] hover:text-[#C2410C]'
         }`}
         aria-label={`Copy ${label}`}
       >
         {copied ? (
           <>
-            <Check className="h-3.5 w-3.5 text-[#F59E0B]" />
+            <Check className={`h-3.5 w-3.5 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />
             <span>Copied!</span>
           </>
         ) : (
@@ -129,16 +129,16 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[#F59E0B] uppercase">// 07</span>
-            <span className="h-px w-6 bg-[#F59E0B]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">TRANSMISSION &amp; COLLABORATION</span>
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 07</span>
+            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
+            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">TRANSMISSION &amp; COLLABORATION</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-zinc-950'
+            isDark ? 'text-white' : 'text-[#16171A]'
           }`}>
             Get in Touch
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
             Open to collaborations, internships, and conversations about embedded systems and engineering.
           </p>
         </div>
@@ -156,24 +156,24 @@ export default function Contact() {
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 focus-amber ${
                   isDark
                     ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#D97706]/70 hover:text-black font-medium shadow-xs'
+                    : 'border-[#16171A]/[0.12] bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] font-medium shadow-xs'
                 }`}
               >
                 <GithubIcon className="h-4 w-4 shrink-0" />
                 <span>GitHub</span>
-                <ExternalLink className="h-3 w-3 text-zinc-500 shrink-0" />
+                <ExternalLink className="h-3 w-3 text-[var(--text-muted)] shrink-0" />
               </a>
               <a
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 focus-amber ${
                   isDark
                     ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#D97706]/70 hover:text-black font-medium shadow-xs'
+                    : 'border-[#16171A]/[0.12] bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] font-medium shadow-xs'
                 }`}
               >
                 {/* LinkedIn icon — inline SVG (lucide-react version has no Linkedin export) */}
@@ -183,20 +183,20 @@ export default function Contact() {
                   <circle cx="4" cy="4" r="2"/>
                 </svg>
                 <span>LinkedIn</span>
-                <ExternalLink className="h-3 w-3 text-zinc-500 shrink-0" />
+                <ExternalLink className="h-3 w-3 text-[var(--text-muted)] shrink-0" />
               </a>
               <a
                 href={PERSONAL_INFO.iotHub}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 ${
+                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 focus-amber ${
                   isDark
                     ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                    : 'border-black/[0.08] bg-white/90 text-zinc-700 hover:border-[#D97706]/70 hover:text-black font-medium shadow-xs'
+                    : 'border-[#16171A]/[0.12] bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] font-medium shadow-xs'
                 }`}
               >
                 <span>IoT Hub</span>
-                <ExternalLink className="h-3 w-3 text-zinc-500 shrink-0" />
+                <ExternalLink className="h-3 w-3 text-[var(--text-muted)] shrink-0" />
               </a>
             </div>
           </div>
@@ -244,7 +244,7 @@ export default function Contact() {
                       className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
                           ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-[#D97706]/70 focus:ring-1 focus:ring-[#D97706]/30'
+                          : 'border-[#16171A]/15 bg-[#FAFAFB] text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
                       }`}
                     />
                   </div>
@@ -252,7 +252,7 @@ export default function Contact() {
                     <label
                       htmlFor="contact-email"
                       className={`block text-[11px] font-mono uppercase tracking-wider mb-1.5 ${
-                        isDark ? 'text-zinc-400' : 'text-zinc-600'
+                        isDark ? 'text-zinc-400' : 'text-[#3F3F46]'
                       }`}
                     >
                       Email
@@ -268,7 +268,7 @@ export default function Contact() {
                       className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
                           ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                          : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-[#D97706]/70 focus:ring-1 focus:ring-[#D97706]/30'
+                          : 'border-[#16171A]/15 bg-[#FAFAFB] text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
                       }`}
                     />
                   </div>
@@ -278,7 +278,7 @@ export default function Contact() {
                   <label
                     htmlFor="contact-message"
                     className={`block text-[11px] font-mono uppercase tracking-wider mb-1.5 ${
-                      isDark ? 'text-zinc-400' : 'text-zinc-600'
+                      isDark ? 'text-zinc-400' : 'text-[#3F3F46]'
                     }`}
                   >
                     Message
@@ -294,7 +294,7 @@ export default function Contact() {
                     className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none resize-none transition-colors ${
                       isDark
                         ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                        : 'border-black/10 bg-zinc-50 text-zinc-900 placeholder:text-zinc-400 focus:border-[#D97706]/70 focus:ring-1 focus:ring-[#D97706]/30'
+                        : 'border-[#16171A]/15 bg-[#FAFAFB] text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
                     }`}
                   />
                 </div>

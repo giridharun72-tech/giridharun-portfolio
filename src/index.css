@@ -19,16 +19,18 @@
 
   html.light {
     --surface-carbon: #ffffff;
-    --surface-base: #f8f9fa;
-    --accent-amber: #d97706;
-    --accent-copper: #b45309;
-    --accent-gold: #f59e0b;
-    --text-silver: #3f3f46;
-    --text-primary: #09090b;
-    --text-muted: #52525b;
-    --divider-subtle: rgba(217, 119, 6, 0.25);
-    --amber-glow-soft: 0 4px 18px rgba(217, 119, 6, 0.2);
-    --amber-glow-strong: 0 8px 26px rgba(217, 119, 6, 0.34);
+    --surface-subtle: #fafafb;
+    --surface-base: #f4f4f5;
+    --border-crisp: rgba(22, 23, 26, 0.12);
+    --accent-amber: #c2410c;
+    --accent-copper: #9a3412;
+    --accent-gold: #c2410c;
+    --text-silver: #16171a;
+    --text-primary: #16171a;
+    --text-muted: #3f3f46;
+    --divider-subtle: rgba(22, 23, 26, 0.14);
+    --amber-glow-soft: 0 4px 18px rgba(194, 65, 12, 0.24);
+    --amber-glow-strong: 0 8px 28px rgba(194, 65, 12, 0.36);
   }
 
   html {
@@ -45,8 +47,8 @@
   }
 
   html.light body {
-    background-color: #F8F9FA;
-    color: #09090B;
+    background-color: #F4F4F5;
+    color: #16171A;
   }
 
   code, pre, .font-mono {
@@ -59,8 +61,8 @@
   }
 
   html.light ::selection {
-    background: rgba(0, 0, 0, 0.15);
-    color: #000;
+    background: rgba(194, 65, 12, 0.16);
+    color: #16171A;
   }
 }
 
@@ -70,7 +72,7 @@
 ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #3F3F46; }
 
-html.light ::-webkit-scrollbar-track { background: #F8F9FA; }
+html.light ::-webkit-scrollbar-track { background: #F4F4F5; }
 html.light ::-webkit-scrollbar-thumb { background: #D4D4D8; }
 html.light ::-webkit-scrollbar-thumb:hover { background: #A1A1AA; }
 
@@ -216,6 +218,21 @@ html.light textarea:-webkit-autofill:focus {
   animation: enigShimmerSweep 5s linear infinite;
 }
 
+html.light .animate-enig-shimmer {
+  background: linear-gradient(
+    110deg,
+    #9a3412 8%,
+    #c2410c 34%,
+    #ea580c 50%,
+    #c2410c 68%,
+    #9a3412 96%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .animate-aura-breath {
   animation: auraBreath 4.2s ease-in-out infinite;
 }
@@ -253,5 +270,42 @@ html.light textarea:-webkit-autofill:focus {
 @media (prefers-reduced-motion: reduce) {
   .cta-lift:hover {
     transform: none;
+  }
+}
+
+/* ─── Day-Only Calm Hardware Drafting Drift (Strict html.light isolation) ─── */
+@keyframes dayWaveDriftForward {
+  0% {
+    transform: translate3d(-320px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes dayWaveDriftReverse {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-320px, 0, 0);
+  }
+}
+
+html.light .day-wave-drift-slow {
+  will-change: transform;
+  animation: dayWaveDriftForward 44s linear infinite;
+}
+
+html.light .day-wave-drift-reverse {
+  will-change: transform;
+  animation: dayWaveDriftReverse 58s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.light .day-wave-drift-slow,
+  html.light .day-wave-drift-reverse {
+    animation: none !important;
+    transform: translate3d(0, 0, 0) !important;
   }
 }

@@ -13,16 +13,16 @@ export default function Academics() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[#F59E0B] uppercase">// 04</span>
-            <span className="h-px w-6 bg-[#F59E0B]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">ACADEMIC FOUNDATION</span>
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 04</span>
+            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
+            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">ACADEMIC FOUNDATION</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-zinc-950'
+            isDark ? 'text-white' : 'text-[#16171A]'
           }`}>
             Education
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
             Academic background in Electronics &amp; Communication Engineering.
           </p>
         </div>
@@ -36,7 +36,7 @@ export default function Academics() {
         >
           {ACADEMICS.map((rec, idx) => (
             <motion.div key={idx} variants={staggerItemVariants}>
-              <TiltCard className="p-6 hover:border-[#F59E0B]/70">
+              <TiltCard className={`p-6 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
                 <div className="flex items-start gap-4">
                   <div
                     className={`shrink-0 mt-0.5 h-10 w-10 rounded-lg border flex items-center justify-center transition-colors ${

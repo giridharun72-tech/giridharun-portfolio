@@ -25,7 +25,9 @@ function ProjectCard({
     <motion.div variants={staggerItemVariants} className="h-full">
       <TiltCard
         onClick={() => onSelect(project)}
-        className="p-6 h-full flex flex-col justify-between cursor-pointer group transition-all duration-300 hover:border-[#F59E0B]/70"
+        className={`p-6 h-full flex flex-col justify-between cursor-pointer group transition-all duration-300 ${
+          isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'
+        }`}
       >
         <div>
           {/* Badge & Quick Links */}
@@ -159,16 +161,16 @@ export default function Projects() {
         {/* Header */}
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[#F59E0B] uppercase">// 01</span>
-            <span className="h-px w-6 bg-[#F59E0B]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">ENGINEERING SHOWCASE</span>
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 01</span>
+            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
+            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">ENGINEERING SHOWCASE</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-zinc-950'
+            isDark ? 'text-white' : 'text-[#16171A]'
           }`}>
             Projects
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
             End-to-end engineering — from analog circuitry and embedded telemetry to full-stack cloud platforms.
           </p>
         </div>
@@ -179,14 +181,14 @@ export default function Projects() {
             <button
               key={cat}
               onClick={() => setActive(cat)}
-              className={`text-[12px] font-medium rounded-lg px-3.5 py-1.5 border transition-all duration-200 cursor-pointer ${
+              className={`text-[12px] font-medium rounded-lg px-3.5 py-1.5 border transition-all duration-200 cursor-pointer focus-amber ${
                 active === cat
                   ? isDark
                     ? 'bg-[#F59E0B]/15 text-[#FBBF24] border-[#F59E0B]/45 hover:bg-[#F59E0B] hover:text-[#16171A] shadow-sm'
-                    : 'bg-[#F59E0B]/15 text-[#D97706] border-[#D97706]/45 hover:bg-[#F59E0B] hover:text-[#16171A] shadow-sm'
+                    : 'bg-[#C2410C] text-white border-[#C2410C] hover:bg-[#9A3412] shadow-xs'
                   : isDark
                   ? 'text-zinc-300 border-white/10 hover:border-[#F59E0B]/55 hover:text-white'
-                  : 'text-zinc-600 border-black/10 hover:border-[#D97706]/55 hover:text-zinc-950'
+                  : 'text-[#3F3F46] bg-white border-[#16171A]/12 hover:border-[#C2410C] hover:text-[#C2410C]'
               }`}
             >
               {cat}

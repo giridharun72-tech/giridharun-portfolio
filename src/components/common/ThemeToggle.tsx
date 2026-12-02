@@ -57,7 +57,7 @@ export default function ThemeToggle() {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-3.5 w-3.5 text-amber-500"
+            className="h-3.5 w-3.5 text-[#C2410C]"
           >
             <circle cx="12" cy="12" r="4" fill="currentColor" fillOpacity="0.2" />
             <path d="M12 2v2" />
@@ -80,7 +80,7 @@ export default function ThemeToggle() {
       {/* Subtle indicator beacon */}
       <span
         className={`h-1.5 w-1.5 rounded-full transition-colors duration-300 ${
-          isDark ? 'bg-[#F59E0B] shadow-[0_0_6px_rgba(245,158,11,0.75)]' : 'bg-[#D97706] shadow-[0_0_6px_rgba(217,119,6,0.55)]'
+          isDark ? 'bg-[#F59E0B] shadow-[0_0_6px_rgba(245,158,11,0.75)]' : 'bg-[#C2410C] shadow-[0_0_6px_rgba(194,65,12,0.5)]'
         }`}
       />
     </button>

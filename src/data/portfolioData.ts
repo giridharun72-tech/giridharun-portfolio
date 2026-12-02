@@ -39,17 +39,17 @@ export const ACHIEVEMENTS: Achievement[] = [
   },
   {
     id: 'sih-internal',
-    title: 'NEURONEX — Offline LoRa Multi-Node Mesh Mine Deformation & Early Warning System',
-    subtitle: 'Smart India Hackathon (SIH) 2026 · Dual-Axis Pendulum & MEMS Inclinometer Telemetry',
-    organization: 'Smart India Hackathon (SIH) 2026 · Research & Innovation Cell, MKCE Karur',
+    title: 'NEURONEX — Autonomous Mine Deformation & Early Warning System',
+    subtitle: 'Shortlisted — MKCE Internal SIH 2026 Nomination Round (09–10 Sep 2026) · PS ID: SIH26025',
+    organization: 'Dept. of ECE · M. Kumarasamy College of Engineering, Karur',
     date: '09–10 September 2026',
-    topic: 'Offline LoRa Multi-Node Mesh Mine Deformation & Early Warning System',
+    topic: 'Autonomous Mine Deformation & Early Warning System (PS ID: SIH26025 · Hardware Track)',
     badge: 'SIH 2026 · SHORTLISTED · PS ID: SIH26025 (HARDWARE)',
     nominationPdfUrl: '/sih-2026-nomination.pdf',
     nominationPdfTitle: 'MKCE Internal SIH 2026 Nomination Proof — Team NEURONEX (SIH26025)',
     nominationDownloadName: 'MKCE_SIH2026_Nomination_NEURONEX.pdf',
     summary:
-      'Primary SIH 2026 hardware project featuring dual-axis orthogonal pendulum / MEMS inclinometer displacement tracking and offline multi-node LoRa mesh telemetry. Alongside submitting two projects on the SIH 2026 portal, our team earned Shortlisted recognition on the MKCE Internal SIH 2026 nomination list (Team Leader Kanishkar N, alongside Kavin B, Giridharun S, Kanishkaa JB, Kanishka S, and Gobika E).',
+      'Shortlisted at the MKCE Internal SIH 2026 Nomination Round (09–10 Sep 2026) as our primary Hardware Track entry alongside two submissions on the SIH 2026 portal. Built an offline LoRa multi-node mesh telemetry network with dual-axis orthogonal pendulum and MEMS inclinometer sensor fusion for sub-millimeter rock displacement tracking and localized emergency alerts. Team NEURONEX: Kanishkar N (Team Leader), Giridharun S, Kavin B, Kanishkaa JB, Kanishka S, and Gobika E.',
   },
   {
     id: 'science-sparkathon-26',
@@ -88,9 +88,9 @@ export const ACHIEVEMENTS: Achievement[] = [
 export const PROJECTS: Project[] = [
   {
     id: 'mine-deformation',
-    title: 'Autonomous Mine Deformation & Early Warning System',
+    title: 'NEURONEX — Autonomous Mine Deformation & Early Warning System',
     category: 'Hardware & IoT',
-    badge: 'SIH Internal College Round · Competed among 50 teams',
+    badge: 'SIH 2026 Shortlisted · PS ID: SIH26025',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -101,15 +101,16 @@ export const PROJECTS: Project[] = [
         width: 867,
         height: 445,
         blueprintInvert: true,
-        caption: 'Custom 80mm gravity-referenced pendulum inclinometer with 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy, zero silicon thermal drift)',
+        caption: 'Custom 80mm gravity-referenced dual-axis orthogonal pendulum inclinometer with 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy, zero silicon thermal drift)',
       },
     ],
-    stack: ['LoRa Telemetry', 'Dual-Axis Pendulum Inclinometer', 'MEMS Inclinometers', 'Telescopic Jointmeters'],
-    summary: 'Battery-less solar and LoRa sensor node built for Smart India Hackathon 2026. Uses a custom single-pendulum magnetic encoder to detect underground coal mine ground shifts early.',
+    stack: ['LoRa Multi-Node Mesh', 'Dual-Axis Orthogonal Pendulum', 'MEMS Inclinometers', 'AS5048A 14-Bit Encoder'],
+    summary:
+      'Offline LoRa multi-node mesh telemetry network with dual-axis orthogonal pendulum and MEMS inclinometer sensor fusion for sub-millimeter rock displacement tracking and localized emergency alerts — Shortlisted at the MKCE Internal SIH 2026 Nomination Round (09–10 Sep 2026; primary hardware entry alongside two SIH 2026 portal submissions).',
     highlights: [
-      'Custom In-House Sensor: Single-pendulum inclinometer with 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy, zero silicon thermal drift)',
-      'Zero-Maintenance Power: Solar + supercapacitor architecture designed for 100% battery-less operation in remote mine zones',
-      'Offline-Ready Telemetry: Multi-node LoRa network for real-time subsidence alerts without needing cellular or internet coverage',
+      'Dual-Axis Orthogonal Pendulum + MEMS Sensor Fusion: 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy, zero silicon thermal drift) for sub-millimeter rock displacement tracking',
+      'Offline LoRa Multi-Node Mesh & Localized Alerts: Real-time underground subsidence monitoring and emergency alarm triggers without cellular or internet coverage',
+      'Zero-Maintenance Solar Power: Battery-less solar + supercapacitor architecture engineered for Hardware Track Problem ID SIH26025',
     ],
     iconName: 'Radio',
   },
@@ -143,7 +144,7 @@ export const PROJECTS: Project[] = [
     id: 'seedvault-iot',
     title: 'SeedVault – IoT Seed Viability Predictor & Bio-Preservation System',
     category: 'Hardware & IoT',
-    badge: 'Indian Patent Structured (Form 2)',
+    badge: 'Live Cloud Deployment · IoT Bio-Preservation',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -165,13 +166,13 @@ export const PROJECTS: Project[] = [
       },
     ],
     stack: ['ESP32', 'SHT30-D', 'DHT11', 'MQ-135', 'Load Cell', 'Peltier Module', '12V Cooling Fan', 'I2C OLED', 'Python (Flask)', "Harrington's Laws"],
-    summary: "Closed-loop environmental bio-preservation chamber and cloud telemetry dashboard predicting seed viability across 55+ species; structured for Indian Patent filing (Form 2).",
+    summary: 'Closed-loop environmental bio-preservation chamber and full-stack Flask cloud dashboard predicting seed viability across 55+ crop species.',
     highlights: [
-      "Mathematical modeling based on Harrington's Rule of Thumb for seed longevity prediction",
-      'Closed-loop thermal & humidity regulation via Peltier semiconductor coolers and PID fan control',
-      'Live cloud telemetry dashboard deployed on PythonAnywhere with multi-parameter history',
+      'Closed-loop Peltier thermal and humidity regulation with PID fan control and MQ-135 gas sensing',
+      "Harrington's Rule mathematical modeling for seed longevity prediction across 55+ crop species",
+      'Full-stack Flask cloud dashboard deployed on PythonAnywhere with real-time ESP32 multi-parameter telemetry history',
     ],
-    liveLink: 'https://giridharuns2007.pythonanywhere.com/',
+    liveLink: 'https://giridharuns2007.pythonanywhere.com',
     iconName: 'Sprout',
   },
   {

@@ -17,21 +17,21 @@ export default function Internship() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
           <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[#F59E0B] uppercase">// 02</span>
-            <span className="h-px w-6 bg-[#F59E0B]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">INDUSTRY EXPERIENCE</span>
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 02</span>
+            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
+            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">INDUSTRY EXPERIENCE</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-zinc-950'
+            isDark ? 'text-white' : 'text-[#16171A]'
           }`}>
             Experience
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
             Professional internship experience in IoT engineering and embedded systems.
           </p>
         </div>
 
-        <TiltCard className="p-6 md:p-8 hover:border-[#F59E0B]/70">
+        <TiltCard className={`p-6 md:p-8 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
           <div className="flex items-start gap-4">
             <div
               className={`shrink-0 mt-0.5 h-10 w-10 rounded-lg border flex items-center justify-center transition-colors ${
@@ -77,10 +77,10 @@ export default function Internship() {
                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${
                     isDark
                       ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FBBF24]'
-                      : 'border-[#D97706]/40 bg-[#F59E0B]/10 text-[#D97706]'
+                      : 'border-[#C2410C]/35 bg-[#C2410C]/10 text-[#C2410C]'
                   }`}
                 >
-                  <CheckCircle className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
+                  <CheckCircle className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />
                   <span>{INTERNSHIP.status}</span>
                 </div>
               </div>
@@ -149,7 +149,7 @@ export default function Internship() {
                         className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
                           isDark
                             ? 'bg-[#09090B]/60 border-white/10 hover:border-[#F59E0B]/70'
-                            : 'bg-white/80 border-black/10 hover:border-[#D97706]/70 shadow-xs'
+                            : 'bg-[#FAFAFB] border-[#16171A]/12 hover:border-[#C2410C]/70 shadow-xs'
                         }`}
                       >
                         {/* Header: Bold task label on left, subtle C++ badge on right */}
@@ -205,7 +205,7 @@ export default function Internship() {
                               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-colors ${
                                 isDark
                                   ? 'bg-[#F59E0B]/15 text-[#FBBF24] border-[#F59E0B]/40 hover:bg-[#F59E0B] hover:text-[#16171A]'
-                                  : 'bg-[#F59E0B]/10 text-[#D97706] border-[#D97706]/40 hover:bg-[#F59E0B] hover:text-[#16171A]'
+                                  : 'bg-[#C2410C]/10 text-[#C2410C] border-[#C2410C]/40 hover:bg-[#C2410C] hover:text-white'
                               }`}
                             >
                               <Play className="h-3 w-3 shrink-0 fill-current" />

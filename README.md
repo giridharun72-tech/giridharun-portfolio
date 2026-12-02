@@ -29,7 +29,7 @@ Personal engineering portfolio showcasing hands-on electronics, embedded systems
 | **SeedVault** | IoT & Predictive Web App | ESP32 temperature/humidity storage monitor with a Python/Flask shelf-life dashboard. |
 | **Analog Fan Regulator** | Pure Analog Hardware | 12V temperature-controlled PWM fan built on a hand-soldered dot-PCB using LM35, LM358, and NE555 (zero microcontroller). |
 | **MilkScan AI** | Embedded Hardware | Portable ESP32 milk quality and adulteration analyzer — **1st Prize** at a 12-hour hardware hackathon. |
-| **NEURONEX Mine Monitor** | LoRa & Custom Mechanics | Battery-less solar + supercapacitor LoRa node with a custom 14-bit AS5048A magnetic encoder pendulum tilt sensor (SIH 2026). |
+| **NEURONEX Mine Monitor** | LoRa & Custom Mechanics | Offline LoRa multi-node mesh with dual-axis orthogonal pendulum & MEMS sensor fusion — **SIH 2026 Shortlisted (PS ID: SIH26025)** at MKCE, Karur. |
 | **SmartBus** | Full-Stack Java | Real-time public bus tracking and seat reservation web app built with Java Spring Boot and WebSockets. |
 | **Olymbia Technologies** | Web Platform | Modern web interface showcasing IoT telemetry dashboards and embedded engineering solutions. |
 

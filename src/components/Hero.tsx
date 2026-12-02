@@ -125,12 +125,20 @@ export default function Hero() {
                 className={`inline-flex items-center gap-2.5 rounded-full border px-3.5 py-1.5 backdrop-blur-md transition-colors ${
                   isDark
                     ? 'border-[#F59E0B]/25 bg-[#16171A]/85 text-[#B9BDC3]'
-                    : 'border-black/10 bg-white/80 text-zinc-700 shadow-xs'
+                    : 'border-[#16171A]/12 bg-white text-[#3F3F46] shadow-xs'
                 }`}
               >
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F59E0B] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F59E0B]" />
+                  <span
+                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
+                    }`}
+                  />
+                  <span
+                    className={`relative inline-flex rounded-full h-2 w-2 ${
+                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
+                    }`}
+                  />
                 </span>
                 <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
                   Open to Internships · Embedded Systems · IoT · Core ECE
@@ -141,7 +149,9 @@ export default function Hero() {
             {/* Greeting */}
             <motion.p
               {...fade(0.14)}
-              className="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-[#F59E0B] font-semibold mb-2"
+              className={`font-mono text-xs sm:text-sm tracking-[0.22em] uppercase font-semibold mb-2 transition-colors ${
+                isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'
+              }`}
             >
               Hello, I&apos;m
             </motion.p>
@@ -149,7 +159,11 @@ export default function Hero() {
             {/* Hero Display Name */}
             <motion.h1
               {...fade(0.2)}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.03] text-[#F59E0B] mb-5 drop-shadow-[0_0_28px_rgba(245,158,11,0.38)]"
+              className={`text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.03] mb-5 transition-colors ${
+                isDark
+                  ? 'text-[#F59E0B] drop-shadow-[0_0_28px_rgba(245,158,11,0.38)]'
+                  : 'text-[#C2410C]'
+              }`}
             >
               {PERSONAL_INFO.name}
             </motion.h1>
@@ -158,7 +172,7 @@ export default function Hero() {
             <motion.p
               {...fade(0.28)}
               className={`text-[15px] md:text-[16px] leading-relaxed mb-8 max-w-xl transition-colors ${
-                isDark ? 'text-[#B9BDC3]' : 'text-zinc-700'
+                isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'
               }`}
             >
               B.E. Electronics &amp; Communication Engineering student at MKCE, Karur (8.18 CGPA).
@@ -176,7 +190,11 @@ export default function Hero() {
                 href="/assets/giridharun_resume.pdf"
                 download="Giridharun_S_Resume.pdf"
                 wrapperClassName="cta-lift"
-                className="min-h-[44px] rounded-full bg-[var(--accent-amber)] px-6 py-3 text-[13px] font-bold text-[#16171A] shadow-[var(--amber-glow-soft)] hover:bg-[var(--accent-gold)] hover:shadow-[var(--amber-glow-strong)] transition-all duration-300"
+                className={`min-h-[44px] rounded-full px-6 py-3 text-[13px] font-bold transition-all duration-300 ${
+                  isDark
+                    ? 'bg-[#F59E0B] text-[#16171A] shadow-[0_0_28px_rgba(245,158,11,0.38)] hover:bg-[#FBBF24] hover:shadow-[0_0_38px_rgba(251,191,36,0.55)]'
+                    : 'bg-[#C2410C] text-white shadow-[0_4px_16px_rgba(194,65,12,0.25)] hover:bg-[#9A3412] hover:shadow-[0_8px_26px_rgba(194,65,12,0.38)]'
+                }`}
               >
                 <span className="flex items-center gap-2">
                   <Download className="h-4 w-4 shrink-0" />
@@ -189,8 +207,8 @@ export default function Hero() {
                 wrapperClassName="cta-lift"
                 className={`min-h-[44px] rounded-full border-2 px-6 py-3 text-[13px] font-semibold backdrop-blur-md transition-all duration-300 ${
                   isDark
-                    ? 'border-[var(--accent-amber)]/75 bg-transparent text-[var(--accent-amber)] hover:border-[var(--accent-gold)] hover:bg-[var(--accent-amber)]/10 hover:text-[var(--accent-gold)] hover:shadow-[var(--amber-glow-soft)]'
-                    : 'border-[var(--accent-copper)] bg-transparent text-[var(--accent-copper)] hover:bg-[var(--accent-copper)]/10'
+                    ? 'border-[#F59E0B]/75 bg-transparent text-[#F59E0B] hover:border-[#FBBF24] hover:bg-[#F59E0B]/10 hover:text-[#FBBF24] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
+                    : 'border-[#C2410C] bg-transparent text-[#C2410C] hover:border-[#9A3412] hover:bg-[#C2410C]/8 hover:text-[#9A3412]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -206,7 +224,7 @@ export default function Hero() {
                 className={`min-h-[44px] rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
                   isDark
                     ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#D97706] hover:text-black shadow-xs'
+                    : 'border-[#16171A]/15 bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] shadow-xs'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -222,7 +240,7 @@ export default function Hero() {
                 className={`min-h-[44px] rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
                   isDark
                     ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'border-black/15 bg-white/80 text-zinc-800 hover:border-[#D97706] hover:text-black shadow-xs'
+                    : 'border-[#16171A]/15 bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] shadow-xs'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -251,8 +269,8 @@ export default function Hero() {
                   <span
                     className={`text-[28px] sm:text-[30px] font-extrabold tracking-tight leading-none mb-1.5 tabular-nums transition-colors ${
                       isDark
-                        ? 'text-[var(--accent-amber)] group-hover:text-[var(--accent-gold)]'
-                        : 'text-[var(--accent-copper)] group-hover:text-[var(--accent-amber)]'
+                        ? 'text-[#F59E0B] group-hover:text-[#FBBF24]'
+                        : 'text-[#C2410C] group-hover:text-[#9A3412]'
                     }`}
                   >
                     {stat.format(stat.targetValue * statProgress)}
@@ -273,22 +291,22 @@ export default function Hero() {
                 className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 backdrop-blur-sm transition-colors ${
                   isDark
                     ? 'border-[#F59E0B]/35 bg-[#16171A]/85 text-[#F4F4F5] shadow-[0_0_16px_rgba(217,119,6,0.12)]'
-                    : 'border-[#D97706]/35 bg-white/85 text-zinc-900 shadow-xs'
+                    : 'border-[#16171A]/12 bg-white text-[#16171A] shadow-xs'
                 }`}
               >
-                <Trophy className="h-3.5 w-3.5 text-[#F59E0B] shrink-0" />
+                <Trophy className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />
                 <span className="font-semibold">WHIZZHACK&apos;26</span>
-                <span className={isDark ? 'text-[#B9BDC3]' : 'text-zinc-600'}>
+                <span className={isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'}>
                   · 1st Prize (Hardware)
                 </span>
               </div>
 
               <div
                 className={`inline-flex items-center gap-1.5 px-2 py-1 ${
-                  isDark ? 'text-[#B9BDC3]/80' : 'text-zinc-600'
+                  isDark ? 'text-[#B9BDC3]/80' : 'text-[#3F3F46]'
                 }`}
               >
-                <MapPin className="h-3.5 w-3.5 text-[#F59E0B]" />
+                <MapPin className={`h-3.5 w-3.5 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />
                 <span>{PERSONAL_INFO.location}</span>
               </div>
             </motion.div>

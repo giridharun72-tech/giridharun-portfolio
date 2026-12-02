@@ -4,6 +4,7 @@ import { Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { useTheme } from '../../context/ThemeContext';
 import ThemeToggle from '../common/ThemeToggle';
+import DayHardwareBackground from '../common/DayHardwareBackground';
 
 interface StudioCockpitFrameProps {
   children: React.ReactNode;
@@ -74,13 +75,17 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
         className={`relative w-full rounded-2xl md:rounded-[28px] lg:rounded-[32px] border overflow-hidden transition-all duration-400 ${
           isDark
             ? 'border-white/[0.09] bg-[#16171A]/35 shadow-[0_0_50px_rgba(0,0,0,0.8)]'
-            : 'border-black/[0.09] bg-[#F8F9FA]/75 shadow-[0_12px_45px_rgba(0,0,0,0.06)]'
+            : 'border-[#16171A]/12 bg-[#F4F4F5]/95 shadow-[0_12px_45px_rgba(22,23,26,0.06)]'
         }`}
       >
         {/* Top Signal-Trace Scroll Progress Bar */}
         <motion.div
           style={{ scaleX }}
-          className="fixed top-0 left-0 right-0 h-[2.5px] origin-left z-50 pointer-events-none bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FBBF24] shadow-[0_0_12px_rgba(245,158,11,0.85),0_1px_6px_rgba(217,119,6,0.5)]"
+          className={`fixed top-0 left-0 right-0 h-[2.5px] origin-left z-50 pointer-events-none ${
+            isDark
+              ? 'bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FBBF24] shadow-[0_0_12px_rgba(245,158,11,0.85),0_1px_6px_rgba(217,119,6,0.5)]'
+              : 'bg-[#C2410C] shadow-[0_0_10px_rgba(194,65,12,0.45)]'
+          }`}
         />
 
         {/* ─── Cockpit Corner HUD Bracket Accents ─── */}
@@ -102,7 +107,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
           className={`sticky top-0 z-40 w-full border-b backdrop-blur-xl transition-colors duration-400 ${
             isDark
               ? 'border-white/[0.06] bg-[#09090B]/85'
-              : 'border-black/[0.06] bg-[#F8F9FA]/90'
+              : 'border-[#16171A]/10 bg-[#F4F4F5]/90'
           }`}
         >
           <div className="mx-auto flex h-14 md:h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
@@ -111,14 +116,22 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
             <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
               <a href="#" className="flex items-center gap-2 group">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 bg-[#F59E0B]" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F59E0B]" />
+                  <span
+                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
+                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
+                    }`}
+                  />
+                  <span
+                    className={`relative inline-flex rounded-full h-2 w-2 ${
+                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
+                    }`}
+                  />
                 </span>
-                <span className={`text-[14px] font-bold tracking-tight transition-colors ${isDark ? 'text-zinc-100 group-hover:text-white' : 'text-zinc-950 group-hover:text-black'}`}>
+                <span className={`text-[14px] font-bold tracking-tight transition-colors ${isDark ? 'text-zinc-100 group-hover:text-white' : 'text-[#16171A] group-hover:text-[#C2410C]'}`}>
                   {PERSONAL_INFO.name}
                 </span>
               </a>
-              <span className={`hidden xl:inline-block text-[11px] font-mono border-l pl-3 ${isDark ? 'text-zinc-500 border-white/10' : 'text-zinc-400 border-black/10'}`}>
+              <span className={`hidden xl:inline-block text-[11px] font-mono border-l pl-3 ${isDark ? 'text-zinc-500 border-white/10' : 'text-[#3F3F46] border-[#16171A]/15'}`}>
                 B.E. ECE
               </span>
             </div>
@@ -127,7 +140,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
             <nav className={`hidden md:flex items-center gap-1 rounded-full border p-1 backdrop-blur-md transition-colors ${
               isDark
                 ? 'border-white/[0.08] bg-white/[0.02]'
-                : 'border-black/[0.08] bg-black/[0.02]'
+                : 'border-[#16171A]/12 bg-white/80'
             }`}>
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.href.replace('#', '');
@@ -135,10 +148,10 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   <a
                     key={link.href}
                     href={link.href}
-                    className={`relative whitespace-nowrap rounded-full px-2 lg:px-3 py-1 text-[12px] font-medium transition-colors duration-200 ${
+                    className={`relative whitespace-nowrap rounded-full px-2 lg:px-3 py-1 text-[12px] font-medium transition-colors duration-200 focus-amber ${
                       isActive
-                        ? (isDark ? 'text-zinc-100' : 'text-zinc-950 font-semibold')
-                        : (isDark ? 'text-zinc-400 hover:text-zinc-200' : 'text-zinc-600 hover:text-zinc-950')
+                        ? (isDark ? 'text-zinc-100' : 'text-[#C2410C] font-semibold')
+                        : (isDark ? 'text-zinc-400 hover:text-zinc-200' : 'text-[#3F3F46] hover:text-[#C2410C]')
                     }`}
                   >
                     {isActive && (
@@ -147,7 +160,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                         className={`absolute inset-0 rounded-full border ${
                           isDark
                             ? 'bg-white/[0.1] border-white/[0.12]'
-                            : 'bg-black/[0.06] border-black/[0.08]'
+                            : 'bg-[#C2410C]/[0.08] border-[#C2410C]/35'
                         }`}
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                       />
@@ -164,8 +177,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               <ThemeToggle />
 
               {time && (
-                <div className="hidden lg:flex items-center gap-1.5 whitespace-nowrap text-[11px] font-mono text-zinc-500">
-                  <span className={`inline-block w-1 h-1 rounded-full ${isDark ? 'bg-zinc-600' : 'bg-zinc-400'}`} />
+                <div className={`hidden lg:flex items-center gap-1.5 whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-[#3F3F46]'}`}>
+                  <span className={`inline-block w-1 h-1 rounded-full ${isDark ? 'bg-zinc-600' : 'bg-[#3F3F46]'}`} />
                   {time}
                 </div>
               )}
@@ -176,8 +189,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                 aria-label="Download Resume PDF"
                 className={`hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-200 focus-amber cta-lift ${
                   isDark
-                    ? 'border-[var(--accent-amber)]/50 bg-[var(--accent-amber)]/10 text-[var(--accent-amber)] hover:bg-[var(--accent-amber)] hover:text-[#16171A] hover:shadow-[var(--amber-glow-soft)]'
-                    : 'border-[var(--accent-copper)]/60 bg-[var(--accent-amber)]/10 text-[var(--accent-copper)] hover:bg-[var(--accent-copper)] hover:text-white'
+                    ? 'border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#16171A] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
+                    : 'border-[#C2410C]/65 bg-[#C2410C]/8 text-[#C2410C] hover:bg-[#C2410C] hover:text-white hover:shadow-[0_4px_16px_rgba(194,65,12,0.25)]'
                 }`}
               >
                 <Download className="h-3.5 w-3.5 shrink-0" />
@@ -207,7 +220,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               className={`md:hidden border-t px-6 py-4 backdrop-blur-2xl ${
                 isDark
                   ? 'border-white/10 bg-[#09090B]/95 text-zinc-300'
-                  : 'border-black/10 bg-[#F8F9FA]/95 text-zinc-700'
+                  : 'border-[#16171A]/12 bg-[#F4F4F5]/95 text-[#16171A]'
               }`}
             >
               <div className="flex flex-col gap-2">
@@ -216,20 +229,20 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`py-2 text-[14px] font-medium focus-amber rounded-md ${isDark ? 'hover:text-white' : 'hover:text-black'}`}
+                    className={`py-2 text-[14px] font-medium focus-amber rounded-md ${isDark ? 'hover:text-white' : 'hover:text-[#C2410C]'}`}
                   >
                     {link.label}
                   </a>
                 ))}
-                <div className={`mt-2 flex items-center gap-3 border-t pt-3 ${isDark ? 'border-white/10' : 'border-black/10'}`}>
+                <div className={`mt-2 flex items-center gap-3 border-t pt-3 ${isDark ? 'border-white/10' : 'border-[#16171A]/12'}`}>
                   <a
                     href="/assets/giridharun_resume.pdf"
                     download="Giridharun_S_Resume.pdf"
                     onClick={() => setMobileOpen(false)}
                     className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-200 focus-amber ${
                       isDark
-                        ? 'border-[var(--accent-amber)]/60 bg-[var(--accent-amber)]/10 text-[var(--accent-amber)] hover:bg-[var(--accent-amber)] hover:text-[#16171A]'
-                        : 'border-[var(--accent-copper)] bg-[var(--accent-amber)]/10 text-[var(--accent-copper)] hover:bg-[var(--accent-copper)] hover:text-white'
+                        ? 'border-[#F59E0B]/60 bg-[#F59E0B]/10 text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#16171A]'
+                        : 'border-[#C2410C]/70 bg-[#C2410C]/10 text-[#C2410C] hover:bg-[#C2410C] hover:text-white'
                     }`}
                   >
                     <Download className="h-4 w-4 shrink-0" />
@@ -240,6 +253,9 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
             </motion.div>
           )}
         </header>
+
+        {/* Day-Theme Only Low-Contrast Hardware Drafting Layer (z-0 behind z-10 content) */}
+        <DayHardwareBackground />
 
         {/* ─── Main Viewport Canvas Container ─── */}
         <div className="relative z-10">{children}</div>

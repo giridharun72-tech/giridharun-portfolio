@@ -12,12 +12,12 @@ interface StudioCockpitFrameProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Achievements', href: '#achievements' },
-  { label: 'Academics', href: '#academics' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Achievements', href: '/#achievements' },
+  { label: 'Academics', href: '/#academics' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps) {
@@ -146,7 +146,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                 : 'border-[#16171A]/12 bg-white/80'
             }`}>
               {NAV_LINKS.map((link) => {
-                const isActive = activeSection === link.href.replace('#', '');
+                const isActive = activeSection === link.href.replace('/#', '');
                 return (
                   <a
                     key={link.href}

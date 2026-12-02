@@ -14,33 +14,54 @@ import Skills from './components/Skills';
 import Contact from './components/Contact';
 import HireMeCta from './components/HireMeCta';
 import Footer from './components/Footer';
+import NotFound from './components/NotFound';
 
-export default function App() {
+interface AppProps {
+  initialPath?: string;
+  isPrerender?: boolean;
+}
+
+function isHomePath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  return normalized === '/' || normalized === '/index.html';
+}
+
+export default function App({ initialPath, isPrerender = false }: AppProps) {
+  const pathname =
+    initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
+  const showHome = isHomePath(pathname);
+
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={isPrerender ? 'always' : 'user'}>
       <ThemeProvider>
-        {/* Fast hardware PCB boot sequence (once per session) */}
-        <BootLoader />
+        {/* Fast hardware PCB boot sequence (client-only, once per session) */}
+        {!isPrerender && showHome && <BootLoader />}
 
         {/* Desktop fine-pointer hardware cursor */}
-        <CustomCursor />
+        {!isPrerender && <CustomCursor />}
 
         {/* Studio Cockpit HUD Frame with integrated navigation, z-0 theme backgrounds & day/night toggle */}
         <StudioCockpitFrame>
           <main>
-            <Hero />
-            <Projects />
-            <Internship />
-            <Achievements />
-            <Academics />
-            <Certifications />
-            <Skills />
-            <Contact />
-            <HireMeCta />
+            {showHome ? (
+              <>
+                <Hero />
+                <Projects />
+                <Internship />
+                <Achievements />
+                <Academics />
+                <Certifications />
+                <Skills />
+                <Contact />
+                <HireMeCta />
+              </>
+            ) : (
+              <NotFound />
+            )}
           </main>
           <Footer />
         </StudioCockpitFrame>
-        <Analytics />
+        {!isPrerender && <Analytics />}
       </ThemeProvider>
     </MotionConfig>
   );

@@ -61,6 +61,7 @@ export default function ProfilePortrait({ className = '' }: ProfilePortraitProps
             height={714}
             loading="eager"
             decoding="sync"
+            fetchPriority="high"
             className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>

@@ -136,7 +136,7 @@ function ProjectCard({
                 isDark ? 'text-zinc-300 group-hover:text-white' : 'text-zinc-700 group-hover:text-zinc-950'
               }`}
             >
-              View Details
+              {project.caseStudy ? 'View Case Study' : 'View Details'}
               <ArrowRight className="h-3 w-3" />
             </button>
           </div>

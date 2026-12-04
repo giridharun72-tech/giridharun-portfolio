@@ -116,9 +116,9 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'milkscan-ai',
-    title: 'MilkScan AI (ECOMilk System) – Multi-Parameter Milk Quality & Adulteration Tester',
+    title: 'Automated Portable Milk Quality & Adulteration Detection System (MilkScan AI)',
     category: 'Hardware & IoT',
-    badge: "1st Prize Winner · WHIZZHACK'26 (ESEC) / 12-Hr Hackathon",
+    badge: "1st Prize Winner · WHIZZHACK'26 (ESEC) · Form-2 Architecture",
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -128,23 +128,128 @@ export const PROJECTS: Project[] = [
         type: 'image',
         width: 465,
         height: 509,
-        caption: 'Portable multi-sensor dairy screening enclosure with pH probe, sensor array, and LCD display',
+        caption: 'Portable multi-sensor dairy screening enclosure with pH probe, sample chamber, and local readout',
+      },
+      {
+        label: '3D Enclosure',
+        src: '/assets/projects/milkscan-3d-enclosure.jpg',
+        type: 'image',
+        width: 1188,
+        height: 769,
+        caption: '3D Perspective & Orthographic Layout (40 cm × 25 cm × 20 cm hard board/MDF chassis with aluminium foil insulation, 20×4 I2C LCD & Start/Next buttons)',
+      },
+      {
+        label: '3D Cutaway',
+        src: '/assets/projects/milkscan-3d-cutaway.jpg',
+        type: 'image',
+        width: 1024,
+        height: 762,
+        caption: 'Internal cutaway showing isolated milk sample chamber, servo-actuated multi-probe assembly, and ESP32 prototyping compartment',
+      },
+      {
+        label: 'Block Diagram (Fig. 1)',
+        src: '/assets/projects/milkscan-block-diagram.jpg',
+        type: 'image',
+        width: 1242,
+        height: 720,
+        caption: 'FIG. 1 Overall System Block Diagram: Multi-sensor & chemical adulterant sensing feeding ESP32 analysis, Blynk Cloud, SIM800L & local buzzer',
+      },
+      {
+        label: 'Schematic (Fig. 2)',
+        src: '/assets/projects/milkscan-schematic.jpg',
+        type: 'image',
+        width: 1249,
+        height: 697,
+        caption: 'FIG. 2 ESP32 DevKit V1 Schematic & Driver Interfacing: DS18B20, pH (GPIO34), Turbidity (GPIO35), Conductivity (GPIO32), BTS7960 DC Pump, Relay & SIM800L',
       },
     ],
-    stack: ['Embedded Microcontrollers', 'Multi-Sensor Array', 'Real-Time Edge Analytics'],
-    summary: 'Portable ESP32-based milk quality analyzer that detects adulteration in real time. Built and won 1st Prize at a 12-hour hardware hackathon.',
+    stack: ['ESP32 DevKit V1', 'DS18B20', 'pH / Turbidity / Conductivity', 'BTS7960 Driver', '12V Pump & Relay', 'SIM800L GSM', '20×4 I2C LCD', 'Blynk Cloud'],
+    summary:
+      'Automated portable ESP32 DevKit V1 dairy quality analyzer (40 × 25 × 20 cm) combining multi-sensor & chemical adulteration screening with BTS7960 pump fluid handling, 20×4 LCD UI, SIM800L SMS alerts, and Blynk cloud logging.',
     highlights: [
-      'Engineered within a competitive 12-hour build sprint at ESEC, securing 1st Prize in Hardware Track',
-      'Integrated optical, impedance, and temperature sensors for rapid milk adulteration analysis',
-      'On-device decision matrix delivering instant purity scoring without lab delays',
+      'Engineered within a competitive 12-hour build sprint at WHIZZHACK’26 (ESEC), securing 1st Prize in Hardware Track',
+      'Multi-parameter sensor array (DS18B20 temperature, pH GPIO34, turbidity GPIO35, conductivity GPIO32) targeting Fat, SNF, Density, Urea, Sucrose, and Detergent checks',
+      'Automated BTS7960 H-bridge 12V DC sample pump & active-LOW relay water-flush pump with 20×4 I2C LCD, GPIO27 buzzer, SIM800L GSM, and Blynk Cloud',
     ],
+    caseStudy: {
+      courseOrCode: 'WHIZZHACK’26 · Form-2 Diagram Set',
+      dimensionsOrSpec: '40 cm (L) × 25 cm (W) × 20 cm (H) · Hard Board / MDF + Aluminium Foil Insulation',
+      patentTitle: 'An Automated Portable System and Method for Real-Time Analysis and Detection of Milk Quality and Adulteration',
+      architecture: [
+        {
+          stage: 'Mechanical & 3D Chassis',
+          detail: 'Dual-compartment 40 cm × 25 cm × 20 cm aluminium-foil-insulated MDF housing with recessed 20×4 I2C LCD, Start/Next tactile buttons, hinged top electronics cover, and isolated sample bay.',
+        },
+        {
+          stage: 'Multi-Sensor & Adulterant Array',
+          detail: 'ESP32 DevKit V1 acquires DS18B20 digital temperature plus analog pH (GPIO34), turbidity (GPIO35), and conductivity (GPIO32) to classify Fat, SNF, Density, and chemical adulterants (Urea, Sucrose, Detergent).',
+        },
+        {
+          stage: 'Fluid Handling & Actuation',
+          detail: 'Motor/servo probe lowering assembly paired with PWM-driven BTS7960 12V DC sample pump and an active-LOW relay switching a 12V water flush pump.',
+        },
+        {
+          stage: 'Alerts, GSM & Cloud Telemetry',
+          detail: 'Calibration & record database runs locally with immediate 20×4 LCD verdicts, GPIO27 buzzer alarm, SIM800L (4V rail) SMS alerts, and Blynk Cloud remote sync.',
+        },
+      ],
+      testResults: {
+        title: 'System Verification & Functional Architecture Blocks (Form-2)',
+        columns: ['Subsystem', 'Interface / Spec', 'Operational Role'],
+        rows: [
+          {
+            condition: 'Physical Sensing & Temp',
+            reading: 'DS18B20 (DATA) + pH (GPIO34)',
+            outcome: 'Thermal-compensated acidity & composition profiling inside sample cup',
+          },
+          {
+            condition: 'Optical & Ionic Screening',
+            reading: 'Turbidity (GPIO35) + Conductivity (GPIO32)',
+            outcome: 'Detects dilution, particulates, salts, urea, sucrose, and detergent anomalies',
+          },
+          {
+            condition: 'Sample & Flush Handling',
+            reading: 'BTS7960 PWM + Active-LOW Relay (12V)',
+            outcome: 'Automated milk intake, chamber transfer, and post-test water rinse cycle',
+          },
+          {
+            condition: 'Operator & Remote Alerts',
+            reading: '20×4 I2C LCD + GPIO27 Buzzer + SIM800L + Blynk',
+            outcome: 'Pass/adulteration readout on device, audible warning, SMS & cloud record sync',
+          },
+        ],
+      },
+      resources: {
+        items: [
+          { category: 'Controller', item: 'ESP32 DevKit V1 + Prototyping Bay', specOrCost: 'Wi-Fi + multi-ADC (GPIO32/34/35), I2C, UART' },
+          { category: 'Sensing Probes', item: 'DS18B20, pH, Turbidity & Conductivity', specOrCost: 'Quality & Urea / Sucrose / Detergent screening' },
+          { category: 'Fluid Drivers', item: 'BTS7960 DC Driver & 12V Relay + Pumps', specOrCost: 'PWM DC sample pump + active-LOW water flush pump' },
+          { category: 'UI & Telemetry', item: '20×4 I2C LCD, Start/Next, Buzzer, SIM800L', specOrCost: 'SDA/SCL local UI, GPIO27 buzzer, 4V GSM & Blynk Cloud' },
+          { category: 'Power & Chassis', item: '12V DC Regulated Rail + 40×25×20 cm Box', specOrCost: 'Hard board/MDF with aluminium foil thermal shield' },
+        ],
+      },
+      obstacles: [
+        {
+          stage: 'Laboratory Delays vs Field Screening',
+          detail: 'Replaced centralized chemical lab assays with a portable 40 × 25 × 20 cm countertop system operated directly via Start/Next push buttons.',
+        },
+        {
+          stage: 'Wet Chamber vs Electronics Isolation',
+          detail: 'Separated the insulated sample container and servo/probe bay from the ESP32 and BTS7960 compartment using sealed cabling and an automated 12V water flush pump.',
+        },
+        {
+          stage: 'Off-Grid Alert Reliability',
+          detail: 'Combined local 20×4 LCD and buzzer alerts with a dedicated 4V-supplied SIM800L GSM link and Blynk Cloud dashboard so collection centers work reliably without stable Wi-Fi.',
+        },
+      ],
+    },
     iconName: 'Activity',
   },
   {
     id: 'seedvault-iot',
-    title: 'SeedVault – IoT Seed Viability Predictor & Bio-Preservation System',
+    title: 'Bio-Preservation System for Agricultural Seed Stocks (SeedVault)',
     category: 'Hardware & IoT',
-    badge: 'Live Cloud Deployment · IoT Bio-Preservation',
+    badge: 'ECB1212 Design Thinking · IPO Form-2 · ₹2,830 BOM',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -154,32 +259,141 @@ export const PROJECTS: Project[] = [
         type: 'image',
         width: 980,
         height: 721,
-        caption: 'Live ESP32 closed-loop chamber with Peltier cooling, heatsink/fan, relay, load cell, and MQ-135 gas sensor',
+        caption: 'Live ESP32 closed-loop chamber with Peltier cooling, heatsink/fan, 2-channel relay, load cell, moisture sensor, and MQ-135 gas sensor',
       },
       {
-        label: 'Live OLED Telemetry',
-        src: '/assets/projects/seedvault-oled.jpg',
+        label: '3D System Layout',
+        src: '/assets/projects/seedvault-3d-layout.jpg',
         type: 'image',
-        width: 293,
-        height: 270,
-        caption: "Real-time Harrington's Law seed viability prediction & environmental telemetry on I2C OLED",
+        width: 1400,
+        height: 875,
+        caption: 'Smart Seed Storage System 3D layout showing seed chamber, DHT11, MQ-135, capacitive moisture tray, HX711 load cell, Peltier cold plate, ESP32, and relay module',
+      },
+      {
+        label: 'Circuit Diagram',
+        src: '/assets/projects/seedvault-schematic.jpg',
+        type: 'image',
+        width: 1024,
+        height: 469,
+        caption: 'ESP32 pinout schematic: MQ-135 (GPIO32/33), HX711 (GPIO13/14), DHT11, Capacitive Moisture, 0.96" I2C OLED, and 2-Channel Relay (GPIO5/17) driving Peltier & 12V Fan',
+      },
+      {
+        label: 'OLED: Sensor Trial',
+        src: '/assets/projects/seedvault-oled-sensors.jpg',
+        type: 'image',
+        width: 306,
+        height: 337,
+        caption: 'Paddy trial OLED readout: Temp 29.7°C (Target 18°C), Humidity 67.6%, Seed Moist 0.0%, MQ-135 Gas 304 raw, Peltier P:1 & Fan F:1 active',
+      },
+      {
+        label: 'OLED: Viability',
+        src: '/assets/projects/seedvault-oled-viability.jpg',
+        type: 'image',
+        width: 281,
+        height: 301,
+        caption: 'Paddy trial longevity screen: Est Life 3.15 mo vs Ref Life 12.0 mo, SDI 3.81, TF 1.92, MC Loss 11.0% under closed-loop USB mode',
+      },
+      {
+        label: 'IPO Form-2 Spec',
+        src: '/assets/projects/seedvault-patent-form2.jpg',
+        type: 'image',
+        width: 746,
+        height: 795,
+        caption: 'Complete Patent Specification (The Patents Act, 1970 — Section 10; rule 13): Applicants Dr S Vimalnath, Giridharun S, Gowtham N K, Gopala Krishnan M, Gokul Prasath M',
       },
     ],
-    stack: ['ESP32', 'SHT30-D', 'DHT11', 'MQ-135', 'Load Cell', 'Peltier Module', '12V Cooling Fan', 'I2C OLED', 'Python (Flask)', "Harrington's Laws"],
-    summary: 'Closed-loop environmental bio-preservation chamber and full-stack Flask cloud dashboard predicting seed viability across 55+ crop species.',
+    stack: ['ESP32', 'DHT11', 'MQ-135', 'Capacitive Moisture', 'Load Cell + HX711', 'Peltier + 12V Fan', '2-Channel Relay', '0.96" I2C OLED', 'Python Flask'],
+    summary:
+      'Closed-loop ESP32 bio-preservation chamber (₹2,830 BOM, IPO Form-2 patent specification) monitoring temperature, humidity, MQ-135 gas, moisture, and weight to automate Peltier cooling and predict seed viability.',
     highlights: [
-      'Closed-loop Peltier thermal and humidity regulation with PID fan control and MQ-135 gas sensing',
-      "Harrington's Rule mathematical modeling for seed longevity prediction across 55+ crop species",
-      'Full-stack Flask cloud dashboard deployed on PythonAnywhere with real-time ESP32 multi-parameter telemetry history',
+      'Paddy seed trial validated at 29.7°C chamber (18.0°C target), 67.6% RH, 304 raw MQ-135 gas, SDI 3.81, and 3.15 mo estimated storage life (12.0 mo reference)',
+      'Multi-sensor ESP32 closed-loop control automatically engaging Peltier cooling and 12V circulation fan via a 2-channel relay (GPIO5 & GPIO17)',
+      'Drafted complete Indian Patent Office (IPO Form-2) specification with ₹2,830 total prototype BOM and live PythonAnywhere cloud telemetry',
     ],
+    caseStudy: {
+      courseOrCode: 'ECB1212 — Design Thinking · IPO Form-2 Patent',
+      dimensionsOrSpec: 'Prototype Cost: ₹2,830 · Peltier + ESP32 Closed-Loop Chamber',
+      patentTitle:
+        'Adaptive Multi-Parameter Bio-Preservation Method for Agricultural Seed Stocks Using Predictive Viability Modeling and Closed-Loop Environmental Regulation',
+      architecture: [
+        {
+          stage: 'Multi-Parameter Sensor Suite',
+          detail: 'DHT11 (chamber temperature & humidity), MQ-135 (AO GPIO32 / DO GPIO33 respiratory gas), Capacitive Moisture Sensor on seed tray, and Load Cell + HX711 (DT GPIO14 / SCK GPIO13) for mass/moisture tracking.',
+        },
+        {
+          stage: 'ESP32 Closed-Loop Thermal Actuation',
+          detail: 'ESP32 evaluates real-time crop target thresholds (e.g., 18.0°C for Paddy) and drives a 2-Channel Relay (IN1 GPIO5, IN2 GPIO17) to toggle the Peltier cold plate and 12V heatsink fan.',
+        },
+        {
+          stage: 'Predictive Viability & Edge UI',
+          detail: 'Computes Seed Deterioration Index (SDI), Temperature Factor (TF), and estimated vs. reference shelf life for live display on the 0.96" I2C OLED and Wi-Fi web monitoring interface.',
+        },
+      ],
+      testResults: {
+        title: 'Experimental Telemetry — Paddy Seed Reference Trial',
+        columns: ['Parameter', 'Measured / Target', 'Control & Viability Action'],
+        rows: [
+          {
+            condition: 'Chamber Temperature',
+            reading: '29.7°C (Target: 18.0°C)',
+            outcome: 'Exceeded safe threshold; Peltier (P:1) & Fan (F:1) automatically activated',
+          },
+          {
+            condition: 'Relative Humidity',
+            reading: '67.6% RH',
+            outcome: 'Monitored continuously to prevent fungal spore germination',
+          },
+          {
+            condition: 'Air Quality (MQ-135)',
+            reading: '304 raw',
+            outcome: 'Established baseline respiratory gas tracking inside sealed box',
+          },
+          {
+            condition: 'Seed Deterioration Index (SDI)',
+            reading: '3.81 (TF: 1.92 · MC Loss: 11.0%)',
+            outcome: 'Quantifies accelerated biological aging at elevated ambient heat',
+          },
+          {
+            condition: 'Estimated Storage Life',
+            reading: '3.15 mo (Ref Life: 12.0 mo)',
+            outcome: 'Predicts remaining viability window; extends toward 12.0 mo as cooling stabilizes',
+          },
+        ],
+      },
+      resources: {
+        totalCost: '₹2,830 Total Prototype Cost',
+        items: [
+          { category: 'Controller & UI', item: 'ESP32 (₹400) + 0.96" OLED (₹180)', specOrCost: '₹580' },
+          { category: 'Environmental Sensors', item: 'DHT11 (₹100) + MQ-135 (₹180) + Capacitive Moisture (₹150)', specOrCost: '₹430' },
+          { category: 'Mass Sensing', item: 'Load Cell (₹200) + HX711 Module (₹100)', specOrCost: '₹300' },
+          { category: 'Cooling & Relay', item: '2-Channel Relay (₹120) + Peltier Module (₹250) + 12V Fan (₹150)', specOrCost: '₹520' },
+          { category: 'Power & Enclosure', item: 'Power Supply & Buck Converter (₹500) + Storage Box & Wiring (₹500)', specOrCost: '₹1,000' },
+          { category: 'Patent Filing (Form-2)', item: 'MKCE ECE Applicants (Section 10; rule 13)', specOrCost: 'Complete Specification Drafted' },
+        ],
+      },
+      obstacles: [
+        {
+          stage: 'Manual Storage Inspection Gaps',
+          detail: 'Conventional seed containers rely on manual periodic checks, leaving temperature and humidity surges undetected until germination rates collapse.',
+        },
+        {
+          stage: 'Heat, Humidity & Fungal Spoilage',
+          detail: 'Ambient heat (29.7°C) and elevated humidity (67.6%) drive SDI to 3.81 and cut Paddy longevity down toward 3.15 months without active Peltier cooling.',
+        },
+        {
+          stage: 'Review & Farmer Feedback Trade-Offs',
+          detail: 'Design review feedback praised the automated cooling loop and ₹2,830 cost ceiling while identifying higher-accuracy moisture calibration, threshold alerts, and simpler UX as next-iteration priorities.',
+        },
+      ],
+    },
     liveLink: 'https://giridharuns2007.pythonanywhere.com',
     iconName: 'Sprout',
   },
   {
     id: 'analog-fan-regulator',
-    title: '100% Analog Temperature-Controlled 12V Fan Speed Regulator',
+    title: 'Temperature-Controlled Automatic Fan Speed Regulator (Zero-MCU)',
     category: 'Analog Electronics',
-    badge: 'Zero-Microcontroller Pure Hardware · UN SDG 7 & 9',
+    badge: 'ECB1204 Analog IC · 100% Hardware PWM · SDG 7 & 9',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -189,7 +403,7 @@ export const PROJECTS: Project[] = [
         type: 'image',
         width: 1024,
         height: 368,
-        caption: '12V cooling fan enclosure with passive Arduino Uno + 0.96" I2C OLED temperature readout',
+        caption: '12V brushless DC cooling fan enclosure with passive Arduino Uno R3 + 0.96" I2C OLED thermal status display',
       },
       {
         label: 'Soldered Dot-PCB',
@@ -197,17 +411,99 @@ export const PROJECTS: Project[] = [
         type: 'image',
         width: 153,
         height: 470,
-        caption: 'Pure analog LM35 + LM358 + NE555 PWM + IRFZ44N MOSFET stage hand-soldered on dot-PCB',
+        caption: 'Pure analog LM35 + LM358 + NE555 PWM + IRFZ44N MOSFET stage hand-soldered on dot-PCB with 1N4007 flyback diode',
+      },
+      {
+        label: 'Block Diagram',
+        src: '/assets/projects/analog-fan-block-diagram.jpg',
+        type: 'image',
+        width: 1024,
+        height: 572,
+        caption: 'System Block Diagram: 12V 2A rail, LM2596 +5V sensor rail, 0.27V reference divider, LM35, LM358 comparator, NE555 1kHz PWM, IRFZ44N MOSFET & 12V fan',
+      },
+      {
+        label: 'Circuit Schematic',
+        src: '/assets/projects/analog-fan-schematic.jpg',
+        type: 'image',
+        width: 1400,
+        height: 694,
+        caption: 'Complete 5-Stage Circuit Schematic: +12V->5V Power Stage, LM35 Sensor, LM358 Pre-Amp (Rf = 94 kΩ), NE555 Triangle Ramp, LM358 Comparator + IRFZ44N Driver',
       },
     ],
-    stack: ['LM35 Sensor', 'LM358 Op-Amp', 'NE555 Timer PWM', 'IRFZ44N MOSFET', 'LM2596 Buck Converter', 'Arduino Uno + 0.96" I2C OLED (Passive Telemetry)'],
-    summary: 'Pure analog closed-loop PWM motor controller featuring hardware manual override and voltage-divider protection, aligned with UN SDG 7 and SDG 9.',
+    stack: ['LM35DZ (+10 mV/°C)', 'LM358N Dual Op-Amp', 'NE555P Timer', 'IRFZ44N MOSFET', '1N4007 Flyback', 'LM2596 / LM7805', 'Arduino Uno + SSD1306 (Passive)'],
+    summary:
+      '100% autonomous analog closed-loop PWM controller (LM35, LM358 Rf = 94 kΩ, NE555 triangle ramp, IRFZ44N MOSFET) with hardware manual override and passive Arduino + OLED telemetry.',
     highlights: [
-      '100% analog control loop operating entirely without firmware or microcontroller execution',
-      'NE555 astable oscillator with LM358 op-amp comparator generating variable duty-cycle PWM',
-      'High-power IRFZ44N N-channel power MOSFET switching stage with flyback diode inductive protection',
-      'Arduino Uno and 0.96" I2C OLED included strictly as isolated passive monitoring telemetry',
+      'Pure analog closed-loop control scaling LM35 (+10 mV/°C) via LM358 (Rf = 94 kΩ, 1.67 V–3.33 V) against an NE555 ramp to drive an IRFZ44N MOSFET (RDS(on) ≈ 17.5 mΩ)',
+      'Zero-latency switching with 1N4007 flyback protection and a 2-pin emergency gate-pull-down push button override',
+      'Verified across Ambient Standby (< 30.0°C / 0% duty / ROOM: COOL), Thermal Acceleration (≥ 30.0°C / ROOM: HOT), and Manual Override (FAN: OFF)',
     ],
+    caseStudy: {
+      courseOrCode: 'ECB1204 — Analog Integrated Circuit (Nov 2026)',
+      dimensionsOrSpec: '12V 2A Main Rail · +5V Sub-Rail · Rf = 94 kΩ · RDS(on) ≈ 17.5 mΩ',
+      architecture: [
+        {
+          stage: 'Sensing & Pre-Amplifier Stage',
+          detail: 'LM35DZ (+10 mV/°C on regulated +5V sub-rail) feeds LM358 (1/2) non-inverting amplifier with Rf = 94 kΩ (2 × 47 kΩ) and 10 kΩ trimpot scaling thermal voltage to 1.67 V–3.33 V.',
+        },
+        {
+          stage: 'Triangle Ramp & PWM Comparator',
+          detail: 'NE555P astable oscillator (10 nF / 0.1 µF) generates a continuous triangle ramp at Pin 6 compared against the amplified LM35 signal in LM358 (2/2) to modulate PWM duty cycle smoothly.',
+        },
+        {
+          stage: 'MOSFET Power Stage & Protection',
+          detail: 'IRFZ44N N-channel power MOSFET (55V, 49A, RDS(on) ≈ 17.5 mΩ) switches the 12V brushless DC fan low-side across a 1 kΩ gate resistor, shielded by a 1N4007 flyback diode.',
+        },
+        {
+          stage: 'Manual Override & Passive Telemetry',
+          detail: '2-pin push button shorts the MOSFET gate to GND (after the 1 kΩ resistor) for instant stop; an isolated Arduino Uno R3 samples A0 & D2 (via 10 kΩ / 4.7 kΩ divider stepping 10.5 V down to 3.36 V) to update the SSD1306 OLED.',
+        },
+      ],
+      testResults: {
+        title: 'Experimental Operating States (Table 9.2)',
+        columns: ['Condition', 'Sensor Temp / Input', 'OLED Status & Fan State'],
+        rows: [
+          {
+            condition: 'Ambient Standby',
+            reading: '< 30.0°C',
+            outcome: 'ROOM: COOL · OFF (0% PWM Duty / 0 RPM)',
+          },
+          {
+            condition: 'Thermal Acceleration',
+            reading: '≥ 30.0°C',
+            outcome: 'ROOM: HOT · Active Proportional PWM Speed Scaling',
+          },
+          {
+            condition: 'Manual Override',
+            reading: 'Any Temp (Pin D2 LOW)',
+            outcome: 'FAN: OFF · Instantly Halted (0V MOSFET Gate)',
+          },
+        ],
+      },
+      resources: {
+        items: [
+          { category: 'Active Analog ICs', item: 'LM35DZ, LM358N, NE555P', specOrCost: 'Sensor (+4–30V), Dual Op-Amp (+3–32V), Timer (up to 200 mA)' },
+          { category: 'Power Devices', item: 'IRFZ44N MOSFET + 1N4007 Diode', specOrCost: '55V / 49A / 17.5 mΩ low-side switch + flyback clamp' },
+          { category: 'Passives & Power', item: 'LM2596/LM7805, 2×47 kΩ (94 kΩ), 10 kΩ/4.7 kΩ, Trimpot', specOrCost: '5V regulation, gain tuning, divider & ramp C3 (0.1 µF)' },
+          { category: 'Actuator & Override', item: '12V Brushless DC Fan + 2-Pin Push Button', specOrCost: '0–16,000 RPM cooling load & instant emergency cutoff' },
+          { category: 'Telemetry & Firmware', item: 'Arduino Uno R3 + 0.96" SSD1306 OLED + Arduino IDE', specOrCost: 'Wire.h, Adafruit_GFX/SSD1306 passive monitor (A0, D2, 0x3C)' },
+        ],
+      },
+      obstacles: [
+        {
+          stage: 'Continuous Full-Speed Fan Wastage',
+          detail: 'Fixed full-speed fans cause constant acoustic noise, bearing wear, and wasted power; proportional PWM runs silently at 0% duty below 30.0°C.',
+        },
+        {
+          stage: 'Relay Arcing & PCB Thermal Shock',
+          detail: 'Binary electromechanical thermostat relays suffer contact arcing, high inrush surges, and abrupt thermal cycling; linear/PWM IRFZ44N switching eliminates relay fatigue.',
+        },
+        {
+          stage: 'MCU Boot Latency & Inductive EMI',
+          detail: 'Direct microcontroller fan control risks firmware crashes, boot delays, and motor EMI resets; keeping actuation 100% analog preserves fail-safe operation while decoupling Arduino telemetry behind a 10 kΩ / 4.7 kΩ divider.',
+        },
+      ],
+    },
     iconName: 'Gauge',
   },
   {

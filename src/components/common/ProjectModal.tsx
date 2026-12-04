@@ -1,7 +1,18 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, CheckCircle2, Cpu, Maximize2, Minimize2 } from 'lucide-react';
+import {
+  X,
+  ExternalLink,
+  CheckCircle2,
+  Cpu,
+  Maximize2,
+  Minimize2,
+  FlaskConical,
+  Package,
+  AlertTriangle,
+  FileText,
+} from 'lucide-react';
 import { GithubIcon } from './Icons';
 import type { Project } from '../../types';
 import { useTheme } from '../../context/ThemeContext';
@@ -12,17 +23,21 @@ interface ProjectModalProps {
   onClose: () => void;
 }
 
+type CaseStudyTab = 'architecture' | 'testing' | 'resources' | 'obstacles';
+
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { isDark } = useTheme();
   const [activeMediaIdx, setActiveMediaIdx] = useState(0);
   const [failedIndices, setFailedIndices] = useState<Record<number, boolean>>({});
   const [isFullSize, setIsFullSize] = useState(false);
+  const [activeTab, setActiveTab] = useState<CaseStudyTab>('architecture');
 
-  // Reset media index, error state, and full-size zoom whenever project changes
+  // Reset media index, error state, active tab, and full-size zoom whenever project changes
   useEffect(() => {
     setActiveMediaIdx(0);
     setFailedIndices({});
     setIsFullSize(false);
+    setActiveTab('architecture');
   }, [project]);
 
   // Handle ESC key press & body scroll locking
@@ -59,6 +74,22 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const activeMedia = mediaList[activeMediaIdx];
   const isMediaFailed = !!failedIndices[activeMediaIdx];
   const githubHref = project?.githubUrl || project?.githubLink || 'https://github.com/giridharun72-tech';
+  const caseStudy = project?.caseStudy;
+
+  const availableTabs: { id: CaseStudyTab; label: string; icon: typeof Cpu }[] = caseStudy
+    ? [
+        { id: 'architecture', label: 'Architecture & Specs', icon: Cpu },
+        ...(caseStudy.testResults
+          ? [{ id: 'testing' as const, label: 'Testing & Results', icon: FlaskConical }]
+          : []),
+        ...(caseStudy.resources
+          ? [{ id: 'resources' as const, label: 'Resources / BOM', icon: Package }]
+          : []),
+        ...(caseStudy.obstacles?.length
+          ? [{ id: 'obstacles' as const, label: 'Obstacles & Trade-Offs', icon: AlertTriangle }]
+          : []),
+      ]
+    : [];
 
   return createPortal(
     <AnimatePresence>
@@ -78,7 +109,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 20 }}
             transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-            className={`relative max-w-2xl w-full my-auto rounded-2xl border overflow-hidden shadow-2xl transition-colors duration-300 ${
+            className={`relative max-w-3xl w-full my-auto rounded-2xl border overflow-hidden shadow-2xl transition-colors duration-300 ${
               isDark
                 ? 'bg-[#111113] border-white/10 text-zinc-100 shadow-[0_25px_70px_rgba(0,0,0,0.95)]'
                 : 'bg-white border-black/10 text-zinc-900 shadow-[0_25px_70px_rgba(0,0,0,0.18)]'
@@ -126,7 +157,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </div>
 
             {/* Modal Scrollable Body */}
-            <div className="p-6 max-h-[75vh] overflow-y-auto space-y-6">
+            <div className="p-6 max-h-[76vh] overflow-y-auto space-y-6">
               {/* Title & Summary */}
               <div>
                 <h2
@@ -159,11 +190,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                               key={item.label}
                               type="button"
                               onClick={() => setActiveMediaIdx(idx)}
-                              className={`text-[11px] font-mono px-3 py-1 rounded-full border transition-all duration-200 cursor-pointer ${
+                              className={`text-[11px] font-mono px-3 py-1 rounded-full border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
                                 isActive
                                   ? isDark
-                                    ? 'bg-white text-zinc-950 border-white font-semibold shadow-sm'
-                                    : 'bg-zinc-950 text-white border-zinc-950 font-semibold shadow-sm'
+                                    ? 'bg-[#F59E0B] text-[#16171A] border-[#F59E0B] font-semibold shadow-sm'
+                                    : 'bg-[#C2410C] text-white border-[#C2410C] font-semibold shadow-sm'
                                   : isDark
                                   ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25'
                                   : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:text-black hover:border-black/25'
@@ -278,55 +309,310 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               )}
 
-              {/* Architecture & Key Technical Highlights */}
-              {project.highlights && project.highlights.length > 0 && (
-                <div className="space-y-3">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
-                      // TECHNICAL ARCHITECTURE &amp; HIGHLIGHTS
-                    </span>
-                    <span className={`h-px flex-1 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
-                  </div>
-                  <ul className="space-y-2.5">
-                    {project.highlights.map((highlight, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-[13px] leading-relaxed">
-                        <CheckCircle2
-                          className={`h-4 w-4 shrink-0 mt-0.5 ${
-                            isDark ? 'text-zinc-400' : 'text-zinc-600'
-                          }`}
-                        />
-                        <span className={isDark ? 'text-zinc-300' : 'text-zinc-700'}>
-                          {highlight}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+              {/* Structured Case Study Section Switcher (when caseStudy metadata is present) */}
+              {caseStudy && availableTabs.length > 0 && (
+                <div
+                  role="tablist"
+                  aria-label="Case study sections"
+                  className={`flex flex-wrap gap-2 pb-2 border-b ${
+                    isDark ? 'border-white/10' : 'border-black/10'
+                  }`}
+                >
+                  {availableTabs.map((tab) => {
+                    const Icon = tab.icon;
+                    const selected = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
+                          selected
+                            ? isDark
+                              ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24] font-semibold'
+                              : 'border-[#C2410C] bg-[#C2410C]/10 text-[#C2410C] font-semibold'
+                            : isDark
+                            ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:text-zinc-200 hover:border-white/20'
+                            : 'border-black/10 bg-black/[0.02] text-zinc-600 hover:text-zinc-950 hover:border-black/25'
+                        }`}
+                      >
+                        <Icon className="h-3.5 w-3.5 shrink-0" />
+                        <span>{tab.label}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               )}
 
-              {/* Full Tech Stack Component Badges */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
-                    // HARDWARE, SENSORS &amp; SOFTWARE STACK
-                  </span>
-                  <span className={`h-px flex-1 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {project.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className={`font-mono text-[11px] rounded-lg px-2.5 py-1 border transition-colors ${
+              {/* Tab Panel 1 (or default view when no caseStudy): Architecture, Specs & Highlights */}
+              {(!caseStudy || activeTab === 'architecture') && (
+                <div role={caseStudy ? 'tabpanel' : undefined} className="space-y-6">
+                  {caseStudy && (caseStudy.courseOrCode || caseStudy.dimensionsOrSpec || caseStudy.patentTitle) && (
+                    <div
+                      className={`rounded-xl border p-4 space-y-2 ${
                         isDark
-                          ? 'text-zinc-300 bg-white/[0.04] border-white/[0.08]'
-                          : 'text-zinc-800 bg-black/[0.04] border-black/[0.08]'
+                          ? 'border-white/[0.08] bg-white/[0.02]'
+                          : 'border-black/[0.08] bg-black/[0.02]'
                       }`}
                     >
-                      {tech}
-                    </span>
-                  ))}
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                        {caseStudy.courseOrCode && (
+                          <span className={isDark ? 'text-[#FBBF24]' : 'text-[#C2410C] font-semibold'}>
+                            {caseStudy.courseOrCode}
+                          </span>
+                        )}
+                        {caseStudy.dimensionsOrSpec && (
+                          <span className={isDark ? 'text-zinc-400' : 'text-zinc-600'}>
+                            {caseStudy.dimensionsOrSpec}
+                          </span>
+                        )}
+                      </div>
+                      {caseStudy.patentTitle && (
+                        <div className="flex items-start gap-2 pt-1 text-[12px] leading-relaxed">
+                          <FileText
+                            className={`h-4 w-4 shrink-0 mt-0.5 ${
+                              isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'
+                            }`}
+                          />
+                          <div>
+                            <span className="font-mono text-[10px] uppercase tracking-wider block text-zinc-500">
+                              Patent Specification Title
+                            </span>
+                            <span className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
+                              “{caseStudy.patentTitle}”
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {caseStudy?.architecture && caseStudy.architecture.length > 0 && (
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
+                          // SYSTEM ARCHITECTURE &amp; SIGNAL CHAIN
+                        </span>
+                        <span className={`h-px flex-1 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {caseStudy.architecture.map((block, idx) => (
+                          <div
+                            key={block.stage}
+                            className={`rounded-xl border p-3.5 space-y-1 ${
+                              isDark
+                                ? 'border-white/[0.08] bg-white/[0.02]'
+                                : 'border-black/[0.08] bg-zinc-50'
+                            }`}
+                          >
+                            <div
+                              className={`text-[11px] font-mono font-semibold uppercase tracking-wide ${
+                                isDark ? 'text-[#FBBF24]' : 'text-[#C2410C]'
+                              }`}
+                            >
+                              0{idx + 1}. {block.stage}
+                            </div>
+                            <p
+                              className={`text-[12.5px] leading-relaxed ${
+                                isDark ? 'text-zinc-300' : 'text-zinc-700'
+                              }`}
+                            >
+                              {block.detail}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {project.highlights && project.highlights.length > 0 && (
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
+                          // TECHNICAL HIGHLIGHTS
+                        </span>
+                        <span className={`h-px flex-1 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+                      </div>
+                      <ul className="space-y-2.5">
+                        {project.highlights.map((highlight, idx) => (
+                          <li key={idx} className="flex items-start gap-2.5 text-[13px] leading-relaxed">
+                            <CheckCircle2
+                              className={`h-4 w-4 shrink-0 mt-0.5 ${
+                                isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'
+                              }`}
+                            />
+                            <span className={isDark ? 'text-zinc-300' : 'text-zinc-700'}>
+                              {highlight}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Full Tech Stack Component Badges */}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
+                        // HARDWARE, SENSORS &amp; SOFTWARE STACK
+                      </span>
+                      <span className={`h-px flex-1 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className={`font-mono text-[11px] rounded-lg px-2.5 py-1 border transition-colors ${
+                            isDark
+                              ? 'text-zinc-300 bg-white/[0.04] border-white/[0.08]'
+                              : 'text-zinc-800 bg-black/[0.04] border-black/[0.08]'
+                          }`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {/* Tab Panel 2: Testing & Experimental Data */}
+              {caseStudy?.testResults && activeTab === 'testing' && (
+                <div role="tabpanel" className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
+                      // {caseStudy.testResults.title}
+                    </span>
+                    <span className={`h-px flex-1 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+                  </div>
+
+                  <div
+                    className={`rounded-xl border overflow-hidden ${
+                      isDark ? 'border-white/10 bg-white/[0.02]' : 'border-black/10 bg-zinc-50'
+                    }`}
+                  >
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-[12.5px]">
+                        <thead>
+                          <tr
+                            className={`border-b font-mono text-[11px] uppercase tracking-wider ${
+                              isDark
+                                ? 'border-white/10 bg-white/[0.04] text-zinc-400'
+                                : 'border-black/10 bg-black/[0.04] text-zinc-600'
+                            }`}
+                          >
+                            <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[0]}</th>
+                            <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[1]}</th>
+                            <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[2]}</th>
+                          </tr>
+                        </thead>
+                        <tbody className={isDark ? 'divide-y divide-white/[0.06]' : 'divide-y divide-black/[0.06]'}>
+                          {caseStudy.testResults.rows.map((row) => (
+                            <tr key={row.condition}>
+                              <td className={`px-4 py-3 font-medium whitespace-nowrap ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
+                                {row.condition}
+                              </td>
+                              <td className={`px-4 py-3 font-mono font-semibold ${isDark ? 'text-[#FBBF24]' : 'text-[#C2410C]'}`}>
+                                {row.reading}
+                              </td>
+                              <td className={`px-4 py-3 leading-relaxed ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
+                                {row.outcome}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Tab Panel 3: Resources & Bill of Materials */}
+              {caseStudy?.resources && activeTab === 'resources' && (
+                <div role="tabpanel" className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
+                      // RESOURCES, COMPONENTS &amp; BILL OF MATERIALS
+                    </span>
+                    {caseStudy.resources.totalCost && (
+                      <span
+                        className={`font-mono text-[11px] font-semibold rounded-full px-3 py-1 border ${
+                          isDark
+                            ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]'
+                            : 'border-[#C2410C]/40 bg-[#C2410C]/10 text-[#C2410C]'
+                        }`}
+                      >
+                        {caseStudy.resources.totalCost}
+                      </span>
+                    )}
+                  </div>
+
+                  <div
+                    className={`rounded-xl border divide-y ${
+                      isDark
+                        ? 'border-white/10 bg-white/[0.02] divide-white/[0.06]'
+                        : 'border-black/10 bg-zinc-50 divide-black/[0.06]'
+                    }`}
+                  >
+                    {caseStudy.resources.items.map((res) => (
+                      <div
+                        key={res.category + res.item}
+                        className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5"
+                      >
+                        <div>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block">
+                            {res.category}
+                          </span>
+                          <span className={`text-[13px] font-medium ${isDark ? 'text-zinc-100' : 'text-zinc-900'}`}>
+                            {res.item}
+                          </span>
+                        </div>
+                        <span
+                          className={`font-mono text-[12px] sm:text-right shrink-0 ${
+                            isDark ? 'text-[#FBBF24]' : 'text-[#C2410C] font-medium'
+                          }`}
+                        >
+                          {res.specOrCost}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Tab Panel 4: Engineering Obstacles & Trade-Offs */}
+              {caseStudy?.obstacles && caseStudy.obstacles.length > 0 && activeTab === 'obstacles' && (
+                <div role="tabpanel" className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
+                      // OBSTACLES ADDRESSED &amp; ENGINEERING TRADE-OFFS
+                    </span>
+                    <span className={`h-px flex-1 ${isDark ? 'bg-white/10' : 'bg-black/10'}`} />
+                  </div>
+
+                  <div className="space-y-2.5">
+                    {caseStudy.obstacles.map((item) => (
+                      <div
+                        key={item.stage}
+                        className={`rounded-xl border p-4 space-y-1 ${
+                          isDark
+                            ? 'border-white/[0.08] bg-white/[0.02]'
+                            : 'border-black/[0.08] bg-zinc-50'
+                        }`}
+                      >
+                        <div className={`text-[13px] font-semibold ${isDark ? 'text-[#FBBF24]' : 'text-[#C2410C]'}`}>
+                          {item.stage}
+                        </div>
+                        <p className={`text-[13px] leading-relaxed ${isDark ? 'text-zinc-300' : 'text-zinc-700'}`}>
+                          {item.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Action Footer */}
@@ -359,8 +645,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${
                       isDark
-                        ? 'bg-white text-zinc-950 hover:bg-zinc-200 shadow-sm'
-                        : 'bg-zinc-950 text-white hover:bg-zinc-800 shadow-sm'
+                        ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] shadow-sm'
+                        : 'bg-[#C2410C] text-white hover:bg-[#9A3412] shadow-sm'
                     }`}
                   >
                     <ExternalLink className="h-3.5 w-3.5" />

@@ -9,6 +9,40 @@ export interface ProjectMediaItem {
   blueprintInvert?: boolean;
 }
 
+export interface CaseStudySpecItem {
+  stage: string;
+  detail: string;
+}
+
+export interface CaseStudyTestRow {
+  condition: string;
+  reading: string;
+  outcome: string;
+}
+
+export interface CaseStudyResourceItem {
+  category: string;
+  item: string;
+  specOrCost: string;
+}
+
+export interface ProjectCaseStudy {
+  courseOrCode?: string;
+  dimensionsOrSpec?: string;
+  patentTitle?: string;
+  architecture?: CaseStudySpecItem[];
+  testResults?: {
+    title: string;
+    columns: [string, string, string];
+    rows: CaseStudyTestRow[];
+  };
+  resources?: {
+    totalCost?: string;
+    items: CaseStudyResourceItem[];
+  };
+  obstacles?: CaseStudySpecItem[];
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -17,6 +51,7 @@ export interface Project {
   stack: string[];
   summary: string;
   highlights?: string[];
+  caseStudy?: ProjectCaseStudy;
   liveLink?: string;
   githubUrl?: string;
   githubLink?: string;

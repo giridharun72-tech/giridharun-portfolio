@@ -50,8 +50,10 @@ function ProjectCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className={`p-1 rounded-md transition-colors ${
-                    isDark ? 'text-zinc-500 hover:text-white hover:bg-white/5' : 'text-zinc-500 hover:text-black hover:bg-black/5'
+                  className={`p-1.5 rounded-md transition-colors cursor-pointer focus-amber ${
+                    isDark
+                      ? 'text-zinc-400 hover:text-[#FBBF24] hover:bg-white/10'
+                      : 'text-zinc-600 hover:text-[#C2410C] hover:bg-black/5'
                   }`}
                   aria-label="GitHub Repository"
                   title="GitHub Repository"
@@ -65,8 +67,10 @@ function ProjectCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className={`p-1 rounded-md transition-colors ${
-                    isDark ? 'text-zinc-500 hover:text-white hover:bg-white/5' : 'text-zinc-500 hover:text-black hover:bg-black/5'
+                  className={`p-1.5 rounded-md transition-colors cursor-pointer focus-amber ${
+                    isDark
+                      ? 'text-zinc-400 hover:text-[#FBBF24] hover:bg-white/10'
+                      : 'text-zinc-600 hover:text-[#C2410C] hover:bg-black/5'
                   }`}
                   aria-label="Live Demo"
                   title="Live Demo"
@@ -132,8 +136,10 @@ function ProjectCard({
                 e.stopPropagation();
                 onSelect(project);
               }}
-              className={`inline-flex items-center gap-1.5 font-medium transition-all duration-150 ease-out group-hover:translate-x-1 active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
-                isDark ? 'text-zinc-300 group-hover:text-white' : 'text-zinc-700 group-hover:text-zinc-950'
+              className={`inline-flex items-center gap-1.5 font-medium rounded-md px-1.5 py-0.5 transition-all duration-150 ease-out group-hover:translate-x-1 active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                isDark
+                  ? 'text-zinc-300 group-hover:text-[#FBBF24] hover:text-[#FBBF24]'
+                  : 'text-zinc-700 group-hover:text-[#C2410C] hover:text-[#C2410C]'
               }`}
             >
               {project.caseStudy ? 'View Case Study' : 'View Details'}

@@ -78,12 +78,16 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
           rotateY,
           transformStyle: 'preserve-3d',
         }}
-        className={`relative group rounded-xl border backdrop-blur-md transition-all duration-300 cursor-default select-none ${
+        className={`relative group rounded-xl border transition-all duration-300 select-none ${
+          onClick ? 'cursor-pointer' : 'cursor-default'
+        } ${
           isDark
-            ? 'border-white/[0.08] bg-[#111113]/80'
-            : 'border-[#16171A]/[0.12] bg-white shadow-[0_4px_25px_rgba(22,23,26,0.04)] hover:border-[#C2410C]/65'
+            ? 'border-white/[0.08] bg-[#111113]/85'
+            : 'border-[#16171A]/[0.12] bg-white shadow-[0_4px_25px_rgba(22,23,26,0.04)] hover:border-[#C2410C]/65 hover:shadow-[0_10px_28px_rgba(194,65,12,0.08)]'
         } ${className}`}
       >
+        {/* Inner backdrop blur layer kept separate from preserve-3d tilt plane so child pointer hit-testing stays crisp */}
+        <div className="pointer-events-none absolute inset-0 rounded-xl backdrop-blur-md" />
         {/* Spotlight overlay inside card */}
         <motion.div
           className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"

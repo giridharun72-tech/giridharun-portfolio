@@ -252,12 +252,22 @@ html.light .animate-enig-shimmer {
   }
 }
 
-.focus-amber:focus-visible {
+.focus-amber:focus-visible,
+a[href]:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
   outline: 2px solid var(--accent-amber);
   outline-offset: 2px;
 }
 
 /* ─── Tactile Press & Elastic Release (Night & Day Themes) ─── */
+a[href],
+button:not(:disabled),
+[role="button"],
+.tactile-press-card {
+  cursor: pointer;
+}
+
 a[href],
 button:not(:disabled),
 [role="button"] {

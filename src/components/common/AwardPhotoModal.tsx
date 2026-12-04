@@ -67,7 +67,7 @@ export default function AwardPhotoModal({
           role="dialog"
           aria-modal="true"
           aria-label={caption}
-          className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
+          className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 cursor-pointer"
         >
           <motion.div
             key="award-photo-dialog"
@@ -76,7 +76,7 @@ export default function AwardPhotoModal({
             exit={{ opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl rounded-2xl border border-[var(--accent-amber)]/35 bg-[#16171A]/90 p-3 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.75),0_0_32px_rgba(245,158,11,0.16)]"
+            className="relative w-full max-w-4xl rounded-2xl border border-[var(--accent-amber)]/35 bg-[#16171A]/90 p-3 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.75),0_0_32px_rgba(245,158,11,0.16)] cursor-auto"
           >
             <button
               type="button"

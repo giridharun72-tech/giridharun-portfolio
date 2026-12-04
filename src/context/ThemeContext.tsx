@@ -85,7 +85,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             top: shockwave.y,
             borderColor: shockwave.isDark ? 'rgba(255, 255, 255, 0.35)' : 'rgba(194, 65, 12, 0.45)',
           }}
-          className="pointer-events-none fixed z-[9999] -translate-x-1/2 -translate-y-1/2 h-8 w-8 rounded-full border-2 animate-theme-shockwave"
+          className="pointer-events-none fixed z-[9500] -translate-x-1/2 -translate-y-1/2 h-8 w-8 rounded-full border-2 animate-theme-shockwave"
         />
       )}
     </ThemeContext.Provider>

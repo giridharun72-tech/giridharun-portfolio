@@ -67,7 +67,7 @@ export default function CertificateModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4"
+          className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 cursor-pointer"
           onClick={handleBackdrop}
         >
           <motion.div
@@ -76,7 +76,7 @@ export default function CertificateModal({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.94, opacity: 0 }}
             transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-            className="relative max-w-4xl w-[92vw] max-h-[90vh] flex flex-col bg-[#111113] rounded-xl border border-white/10 overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-[92vw] max-h-[90vh] flex flex-col bg-[#111113] rounded-xl border border-white/10 overflow-hidden shadow-2xl cursor-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
@@ -89,7 +89,7 @@ export default function CertificateModal({
                   <button
                     type="button"
                     onClick={() => setZoomed((z) => !z)}
-                    className="inline-flex items-center gap-1 p-1.5 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/5 cursor-pointer"
+                    className="inline-flex items-center gap-1 p-1.5 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/5 cursor-pointer focus-amber"
                     aria-label={zoomed ? 'Fit to Screen' : 'Zoom in'}
                     title={zoomed ? 'Fit to Screen' : 'Zoom in'}
                   >
@@ -102,7 +102,7 @@ export default function CertificateModal({
                     href={openHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2 py-1 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/5 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1.5 px-2 py-1 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/5 text-[11px] font-medium cursor-pointer focus-amber"
                     aria-label={hasPdf ? 'Open PDF' : 'Open Image'}
                     title={hasPdf ? 'Open PDF' : 'Open Image'}
                   >
@@ -116,7 +116,7 @@ export default function CertificateModal({
                     href={verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2 py-1 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/5 text-[11px] font-medium"
+                    className="inline-flex items-center gap-1.5 px-2 py-1 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/5 text-[11px] font-medium cursor-pointer focus-amber"
                     aria-label="Verify Certificate"
                     title="Verify Certificate"
                   >
@@ -129,7 +129,7 @@ export default function CertificateModal({
                   <a
                     href={downloadHref}
                     download
-                    className="p-1.5 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/5"
+                    className="p-1.5 text-zinc-400 hover:text-white transition-colors rounded-md hover:bg-white/5 cursor-pointer focus-amber"
                     aria-label={hasPdf ? 'Download PDF' : 'Download'}
                     title={hasPdf ? 'Download PDF' : 'Download'}
                   >
@@ -140,7 +140,7 @@ export default function CertificateModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="p-1.5 text-zinc-400 hover:text-white transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 rounded-md hover:bg-white/5 cursor-pointer"
+                  className="p-1.5 text-zinc-400 hover:text-white transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 rounded-md hover:bg-white/5 cursor-pointer focus-amber"
                   aria-label="Close"
                   title="Close"
                 >
@@ -194,7 +194,7 @@ export default function CertificateModal({
                     href={pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-4 py-2.5 text-xs font-semibold text-[#FBBF24] hover:bg-[#F59E0B] hover:text-[#16171A] transition-colors"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-4 py-2.5 text-xs font-semibold text-[#FBBF24] hover:bg-[#F59E0B] hover:text-[#16171A] transition-colors cursor-pointer focus-amber"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Open Full-Clarity PDF</span>

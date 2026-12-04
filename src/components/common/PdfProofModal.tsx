@@ -63,7 +63,7 @@ export default function PdfProofModal({
           role="dialog"
           aria-modal="true"
           aria-label={headerTitle}
-          className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6"
+          className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 cursor-pointer"
         >
           <motion.div
             key="pdf-proof-dialog"
@@ -72,7 +72,7 @@ export default function PdfProofModal({
             exit={{ opacity: 0, scale: 0.94 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl rounded-2xl border border-[var(--accent-amber)]/35 bg-[#16171A]/95 p-3 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.75),0_0_32px_rgba(245,158,11,0.16)]"
+            className="relative w-full max-w-4xl rounded-2xl border border-[var(--accent-amber)]/35 bg-[#16171A]/95 p-3 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.75),0_0_32px_rgba(245,158,11,0.16)] cursor-auto"
           >
             {/* Minimal Header */}
             <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-white/10">

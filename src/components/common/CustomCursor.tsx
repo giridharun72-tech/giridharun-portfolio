@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useTheme } from '../../context/ThemeContext';
 
 const INTERACTIVE_SELECTOR =
@@ -146,6 +147,11 @@ export default function CustomCursor() {
       }
     };
 
+    const refreshHoverUnderPointer = () => {
+      if (!visible) return;
+      updateHoverFromTarget(document.elementFromPoint(pointer.x, pointer.y));
+    };
+
     const onPointerMove = (e: MouseEvent | PointerEvent) => {
       if ('pointerType' in e && e.pointerType === 'touch') return;
       pointer.x = e.clientX;
@@ -167,9 +173,12 @@ export default function CustomCursor() {
     };
 
     const onPressEnd = () => {
-      if (!isClicked) return;
-      isClicked = false;
-      applyReticleState();
+      if (isClicked) {
+        isClicked = false;
+        applyReticleState();
+      }
+      // Refresh hover after modal/DOM transitions settle on click release
+      requestAnimationFrame(refreshHoverUnderPointer);
     };
 
     const onMouseLeave = () => {
@@ -198,6 +207,7 @@ export default function CustomCursor() {
     if (usePointerEvents) {
       window.addEventListener('pointercancel', onPressEnd, { passive: true });
     }
+    window.addEventListener('scroll', refreshHoverUnderPointer, { passive: true });
     window.addEventListener('blur', onPressEnd);
     document.addEventListener('mouseleave', onMouseLeave);
 
@@ -211,6 +221,7 @@ export default function CustomCursor() {
       if (usePointerEvents) {
         window.removeEventListener('pointercancel', onPressEnd);
       }
+      window.removeEventListener('scroll', refreshHoverUnderPointer);
       window.removeEventListener('blur', onPressEnd);
       document.removeEventListener('mouseleave', onMouseLeave);
       // Clean up any in-flight ripple nodes
@@ -218,14 +229,14 @@ export default function CustomCursor() {
     };
   }, [enabled]);
 
-  if (!enabled) return null;
+  if (!enabled || typeof document === 'undefined') return null;
 
   const accentColor = isDark ? NIGHT_ACCENT : DAY_ACCENT;
 
-  return (
+  return createPortal(
     <div
       ref={overlayRef}
-      className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden select-none"
       aria-hidden="true"
     >
       {/* Precision PCB Probe Reticle */}
@@ -332,6 +343,7 @@ export default function CustomCursor() {
           />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

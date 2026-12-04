@@ -101,7 +101,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={handleBackdrop}
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6 overflow-y-auto cursor-pointer"
         >
           <motion.div
             key="project-modal-content"
@@ -109,7 +109,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0, y: 20 }}
             transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-            className={`relative max-w-3xl w-full my-auto rounded-2xl border overflow-hidden shadow-2xl transition-colors duration-300 ${
+            className={`relative max-w-3xl w-full my-auto rounded-2xl border overflow-hidden shadow-2xl transition-colors duration-300 cursor-auto ${
               isDark
                 ? 'bg-[#111113] border-white/10 text-zinc-100 shadow-[0_25px_70px_rgba(0,0,0,0.95)]'
                 : 'bg-white border-black/10 text-zinc-900 shadow-[0_25px_70px_rgba(0,0,0,0.18)]'
@@ -145,7 +145,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <button
                 onClick={onClose}
-                className={`p-1.5 rounded-lg border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
+                className={`p-1.5 rounded-lg border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                   isDark
                     ? 'border-white/10 text-zinc-400 hover:text-white hover:bg-white/5'
                     : 'border-black/10 text-zinc-600 hover:text-black hover:bg-black/5'
@@ -190,7 +190,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                               key={item.label}
                               type="button"
                               onClick={() => setActiveMediaIdx(idx)}
-                              className={`text-[11px] font-mono px-3 py-1 rounded-full border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
+                              className={`text-[11px] font-mono px-3 py-1 rounded-full border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                                 isActive
                                   ? isDark
                                     ? 'bg-[#F59E0B] text-[#16171A] border-[#F59E0B] font-semibold shadow-sm'
@@ -210,7 +210,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       <button
                         type="button"
                         onClick={() => setIsFullSize(true)}
-                        className={`inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-lg border transition-colors cursor-pointer focus-amber ${
                           isDark
                             ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25'
                             : 'border-black/10 bg-black/[0.03] text-zinc-600 hover:text-black hover:border-black/25'
@@ -328,7 +328,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                         role="tab"
                         aria-selected={selected}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                           selected
                             ? isDark
                               ? 'border-[#F59E0B] bg-[#F59E0B]/15 text-[#FBBF24] font-semibold'
@@ -627,7 +627,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                     isDark
                       ? 'border-white/15 bg-white/[0.05] text-zinc-200 hover:border-white/30 hover:bg-white/10 hover:text-white'
                       : 'border-black/15 bg-black/[0.03] text-zinc-800 hover:border-black/30 hover:bg-black/[0.06] hover:text-black'
@@ -643,7 +643,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${
+                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                       isDark
                         ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] shadow-sm'
                         : 'bg-[#C2410C] text-white hover:bg-[#9A3412] shadow-sm'
@@ -657,7 +657,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               <button
                 onClick={onClose}
-                className={`text-[12px] font-medium px-4 py-2 rounded-lg transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
+                className={`text-[12px] font-medium px-4 py-2 rounded-lg transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                   isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'
                 }`}
               >
@@ -678,13 +678,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   e.stopPropagation();
                   setIsFullSize(false);
                 }}
-                className="fixed inset-0 z-[10000] flex flex-col items-center justify-center bg-black/95 backdrop-blur-lg p-4 sm:p-8 cursor-zoom-out"
+                className="fixed inset-0 z-[9100] flex flex-col items-center justify-center bg-black/95 backdrop-blur-lg p-4 sm:p-8 cursor-zoom-out"
               >
                 <div className="absolute top-4 right-4 flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setIsFullSize(false)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:bg-white/20 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-mono text-zinc-200 hover:bg-white/20 transition-colors cursor-pointer focus-amber"
                   >
                     <Minimize2 className="h-3.5 w-3.5" />
                     <span>Exit Full Size</span>

@@ -88,12 +88,28 @@ export const ACHIEVEMENTS: Achievement[] = [
 export const PROJECTS: Project[] = [
   {
     id: 'mine-deformation',
-    title: 'NEURONEX — Autonomous Mine Deformation & Early Warning System',
+    title: 'NEURONEX — AI-Enabled Mine Subsidence Monitoring & Early Warning System',
     category: 'Hardware & IoT',
-    badge: 'SIH 2026 Shortlisted · PS ID: SIH26025',
+    badge: 'SIH 2026 Shortlisted · PS ID: SIH26025 · Team Neuronex',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
+      {
+        label: 'Pendulum Enclosure',
+        src: '/assets/projects/neuronex-pendulum-enclosure.jpg',
+        type: 'image' as const,
+        width: 729,
+        height: 690,
+        caption: '80 mm In-House Dual-Axis Gravity Pendulum: stainless steel arms, brass bobs, diametric magnets & 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy, zero thermal drift)',
+      },
+      {
+        label: 'LoRa & Edge-AI System',
+        src: '/assets/projects/neuronex-surface-lora-ai.jpg',
+        type: 'image' as const,
+        width: 765,
+        height: 1024,
+        caption: 'Surface & panel monitoring nodes above underground coal mine void transmitting displacement, tilt, vibration & crack data via LoRa to ESP32 AI/ML gateway (Normal / Warning / Critical)',
+      },
       {
         label: 'In-House Sensor Schematic',
         src: '/assets/projects/mine-architecture.jpg',
@@ -101,17 +117,115 @@ export const PROJECTS: Project[] = [
         width: 867,
         height: 445,
         blueprintInvert: true,
-        caption: 'Custom 80mm gravity-referenced dual-axis orthogonal pendulum inclinometer with 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy, zero silicon thermal drift)',
+        caption: 'Detailed orthogonal pendulum geometry showing 80 mm frame, diametric magnet coupling, and dual AS5048A boards',
+      },
+      {
+        label: 'Impact & Node Mesh',
+        src: '/assets/projects/neuronex-impact-overview.jpg',
+        type: 'image' as const,
+        width: 958,
+        height: 799,
+        caption: 'System impact overview: early subsidence warning, ~₹20k target cost node, large-area offline LoRa coverage, and real-time mine risk dashboard',
+      },
+      {
+        label: 'Team NEURONEX',
+        src: '/assets/projects/neuronex-badge.jpg',
+        type: 'image' as const,
+        width: 1200,
+        height: 562,
+        caption: 'Team NEURONEX — Ideas · Sensors · Impact (Smart India Hackathon 2026 · PS ID: SIH26025)',
       },
     ],
-    stack: ['LoRa Multi-Node Mesh', 'Dual-Axis Orthogonal Pendulum', 'MEMS Inclinometers', 'AS5048A 14-Bit Encoder'],
+    stack: ['ESP32', 'LoRa (5–15 km)', 'AS5048A 14-Bit Encoder', 'Dual-Axis Pendulum', 'Telescopic Joint Meter', 'Wire Extensometer', 'Edge AI Classification', 'Solar + Supercapacitor'],
     summary:
-      'Offline LoRa multi-node mesh telemetry network with dual-axis orthogonal pendulum and MEMS inclinometer sensor fusion for sub-millimeter rock displacement tracking and localized emergency alerts — Shortlisted at the MKCE Internal SIH 2026 Nomination Round (09–10 Sep 2026; primary hardware entry alongside two SIH 2026 portal submissions).',
+      'SIH 2026 shortlisted hardware architecture (PS ID: SIH26025, Team Neuronex): fixed solar + supercapacitor ESP32 nodes fusing a custom 0.01° dual-axis AS5048A pendulum, vibration sensing, and wire extensometer over offline LoRa (5–15 km) to an edge-AI mine risk dashboard (~₹20k target node cost).',
     highlights: [
-      'Dual-Axis Orthogonal Pendulum + MEMS Sensor Fusion: 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy, zero silicon thermal drift) for sub-millimeter rock displacement tracking',
-      'Offline LoRa Multi-Node Mesh & Localized Alerts: Real-time underground subsidence monitoring and emergency alarm triggers without cellular or internet coverage',
-      'Zero-Maintenance Solar Power: Battery-less solar + supercapacitor architecture engineered for Hardware Track Problem ID SIH26025',
+      'Custom 80 mm Dual-Axis Gravity Pendulum + AS5048A (14-bit): 0.01° resolution, ±0.05° accuracy, and zero silicon thermal drift paired with vibration sensing, telescopic joint meter & wire extensometer',
+      'Offline LoRa Telemetry (5–15 km) & Edge-AI Classification: ESP32 base station classifies Normal, Vehicle, Watch & Critical states on a live map view with siren, strobe & local alerts',
+      'Solar + Battery + Supercapacitor Stage (~₹20,000 target cost): Designed for autonomous continuous monitoring without internet/cellular dependency (proposed/prototype stage prior to full mine deployment)',
     ],
+    caseStudy: {
+      courseOrCode: 'SIH 2026 Shortlisted · PS ID: SIH26025 · Team Neuronex',
+      dimensionsOrSpec: 'Target Node Cost: ~₹20,000 · LoRa 5–15 km · Prototype / Pre-Mine Deployment',
+      patentTitle:
+        'Development of an AI-enabled Low Cost Real Time Mine Subsidence Monitoring, Prediction and Early Warning System for Underground Coal Mines in India',
+      architecture: [
+        {
+          stage: 'Surface & Panel Fixed Nodes',
+          detail: 'Fixed ESP32 nodes installed at set intervals above underground coal mine panels continuously sample displacement, tilt, vibration, temperature, moisture, and crack opening.',
+        },
+        {
+          stage: 'In-House Pendulum & Crack Sensors',
+          detail: '80 mm gravity-referenced dual-axis pendulum with stainless steel arms, brass bobs, and 14-bit AS5048A magnetic encoders (0.01° resolution, ±0.05° accuracy) fused with accelerometer/vibration sensor and telescopic joint meter / wire extensometer.',
+        },
+        {
+          stage: 'Offline LoRa Mesh & Base Station',
+          detail: 'Solar + battery + supercapacitor power stage sustains nodes in zero-internet zones, streaming multi-sensor telemetry over 5–15 km LoRa links to an ESP32 collector.',
+        },
+        {
+          stage: 'Edge-AI Gateway & 4-Tier Alerts',
+          detail: 'AI decision matrix fuses multi-sensor streams to classify Normal, Vehicle, Watch, and Critical events on a live spatial mine map dashboard, driving local displays, strobes, and sirens.',
+        },
+      ],
+      testResults: {
+        title: 'Validation Status & Literature Comparison (Prototype Design vs. Full Mine Deployment)',
+        columns: ['Benchmark / Scope', 'Measured / Spec', 'Engineering & Deployment Status'],
+        rows: [
+          {
+            condition: 'System Readiness (Current Stage)',
+            reading: 'Proposed + Prototype Hardware Design',
+            outcome: 'Custom pendulum geometry, ESP32/LoRa architecture & risk logic shortlisted at MKCE SIH 2026; live underground coal mine field deployment pending trials & datasets.',
+          },
+          {
+            condition: 'Paper 1 (Satellite InSAR Radar)',
+            reading: 'Periodic (6–12 Days)',
+            outcome: 'Large revisit blind spots between passes; NEURONEX provides continuous real-time surface/panel sensing.',
+          },
+          {
+            condition: 'Paper 2 & 3 (Scheduled / FBG Optical)',
+            reading: 'Scheduled / High CapEx Fiber',
+            outcome: 'Costly optical interrogators or intermittent scans; NEURONEX targets ~₹20k modular autonomous nodes.',
+          },
+          {
+            condition: 'Paper 4 (Deep Borehole Anchor)',
+            reading: 'Manual Logging (5–10 min)',
+            outcome: 'Requires risky manual underground checks; NEURONEX automates wireless telemetry & Normal/Vehicle/Watch/Critical alerting.',
+          },
+        ],
+      },
+      resources: {
+        totalCost: '~₹20,000 Target Node Cost',
+        items: [
+          { category: 'Node Controller & Radio', item: 'ESP32 MCU + Long-Range LoRa Module', specOrCost: '5–15 km offline link, zero internet required' },
+          { category: 'In-House Tilt Inclinometer', item: '80 mm Dual-Axis Gravity Pendulum + AS5048A', specOrCost: '14-bit magnetic encoder · 0.01° res · ±0.05° acc' },
+          { category: 'Crack & Vibration Fusion', item: 'Telescopic Joint Meter + Wire Extensometer + Vib/Temp/Moisture', specOrCost: 'Multi-parameter rock displacement & blast filtering' },
+          { category: 'Autonomous Power Stage', item: 'Solar Panel + Battery + Supercapacitor', specOrCost: 'Burst-capable energy storage for low maintenance' },
+          { category: 'Base Station & Alerts', item: 'ESP32 Gateway + Edge AI Risk Matrix + Map Dashboard + Siren/Strobe', specOrCost: 'Normal / Vehicle / Watch / Critical classification' },
+        ],
+      },
+      obstacles: [
+        {
+          stage: 'Blasting & Vehicle Vibration False Alarms',
+          detail: 'Heavy mine haulage, drilling, and scheduled blasting inject strong ground vibrations; multi-sensor AI fusion correlates vibration spikes against pendulum tilt and crack extensometers to separate Vehicle/blast transients from true subsidence.',
+        },
+        {
+          stage: 'Rock & Tunnel LoRa Signal Blockage',
+          detail: 'Overburden strata, moisture, and underground tunnel geometry attenuate wireless links; nodes are positioned above mine panels using long-range LoRa (5–15 km budget) and repeatable hops without depending on cellular towers.',
+        },
+        {
+          stage: 'Dust, Moisture & Harsh Environment Drift',
+          detail: 'Coal dust, humidity, and aging corrupt conventional MEMS inclinometers; contactless AS5048A magnetic encoding isolated inside an 80 mm sealed enclosure removes silicon thermal zero-drift.',
+        },
+        {
+          stage: 'Continuous Sensing Battery Drain',
+          detail: 'Constant polling and RF transmission exhaust field batteries quickly; solar charging paired with a battery + supercapacitor buffer and periodic duty-cycled telemetry reduces maintenance intervals.',
+        },
+        {
+          stage: 'Limited Real-Mine AI Training Data',
+          detail: 'Because full-scale active coal mine instrumentation has not yet been deployed, site-specific labeled failure data is scarce; models currently rely on prototype characterization and literature priors pending field logs.',
+        },
+      ],
+    },
     iconName: 'Radio',
   },
   {

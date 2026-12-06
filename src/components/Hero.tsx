@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Download, MapPin, Trophy } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
@@ -7,6 +7,12 @@ import ProfilePortrait from './common/ProfilePortrait';
 import { GithubIcon, LinkedinIcon } from './common/Icons';
 import { STUDIO_EASE } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
+
+const HERO_TYPEWRITER_LINES = [
+  'Engineering 100% analog closed-loop PWM circuits',
+  'Building offline LoRa mine-safety mesh networks',
+  'Shipping ESP32 & Java Spring Boot IoT platforms',
+] as const;
 
 interface ProofStat {
   id: string;
@@ -62,6 +68,43 @@ export default function Hero() {
   const { isDark } = useTheme();
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [phraseIdx, setPhraseIdx] = useState(0);
+  const [charCount, setCharCount] = useState<number>(HERO_TYPEWRITER_LINES[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const currentPhrase = HERO_TYPEWRITER_LINES[phraseIdx];
+    let delay = isDeleting ? 22 : 38;
+
+    if (!isDeleting && charCount === currentPhrase.length) {
+      delay = 1900;
+    } else if (isDeleting && charCount === 0) {
+      delay = 220;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!isDeleting) {
+        if (charCount < currentPhrase.length) {
+          setCharCount((c) => c + 1);
+        } else {
+          setIsDeleting(true);
+        }
+      } else if (charCount > 0) {
+        setCharCount((c) => c - 1);
+      } else {
+        setIsDeleting(false);
+        setPhraseIdx((idx) => (idx + 1) % HERO_TYPEWRITER_LINES.length);
+      }
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [charCount, isDeleting, phraseIdx, prefersReducedMotion]);
+
+  const typedLine = prefersReducedMotion
+    ? HERO_TYPEWRITER_LINES[0]
+    : HERO_TYPEWRITER_LINES[phraseIdx].slice(0, charCount);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -118,6 +161,27 @@ export default function Hero() {
             >
               {PERSONAL_INFO.name}
             </motion.h1>
+
+            {/* Non-layout-shifting domain-specific typewriter accent */}
+            <div
+              className={`min-h-[42px] sm:min-h-[24px] mb-3 flex items-start font-mono text-[12px] sm:text-[13px] tracking-wide ${
+                isDark ? 'text-[#FBBF24]/90' : 'text-[#C2410C]'
+              }`}
+              aria-live="off"
+            >
+              <span>
+                <span className="opacity-65 mr-1.5">&gt;</span>
+                {typedLine}
+                {!prefersReducedMotion && (
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block w-[7px] h-[13px] align-middle ml-1 animate-pulse ${
+                      isDark ? 'bg-[#F59E0B]' : 'bg-[#C2410C]'
+                    }`}
+                  />
+                )}
+              </span>
+            </div>
 
             {/* Concise Core ECE & IoT Bio */}
             <motion.p

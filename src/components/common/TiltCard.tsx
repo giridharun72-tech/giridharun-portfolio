@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { ReactNode, MouseEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, useReducedMotion } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 
 interface TiltCardProps {
@@ -12,6 +12,7 @@ interface TiltCardProps {
 export default function TiltCard({ children, className = '', onClick }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const { isDark } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
 
   // Normalized mouse coords (-0.5 to 0.5)
   const x = useMotionValue(0);
@@ -29,17 +30,17 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['7deg', '-7deg']);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-7deg', '7deg']);
 
-  // Smooth radial spotlight adapted for dark & light mode
+  // Warm PCB Amber / Terracotta radial spotlight adapted for dark & light mode
   const spotlightBg = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${
-    isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(0, 0, 0, 0.035)'
+    isDark ? 'rgba(245, 158, 11, 0.1)' : 'rgba(194, 65, 12, 0.05)'
   }, transparent 75%)`;
   
   const borderSpotlight = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, ${
-    isDark ? 'rgba(255, 255, 255, 0.24)' : 'rgba(0, 0, 0, 0.15)'
+    isDark ? 'rgba(251, 191, 36, 0.34)' : 'rgba(194, 65, 12, 0.24)'
   }, transparent 70%)`;
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || prefersReducedMotion) return;
     const rect = cardRef.current.getBoundingClientRect();
     const width = rect.width;
     const height = rect.height;
@@ -64,7 +65,7 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
       style={{ perspective: 1000 }}
       className={`h-full select-none ${
         onClick
-          ? 'tactile-press-card transition-transform duration-150 ease-out active:scale-[0.97] active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100'
+          ? 'tactile-press-card transition-transform duration-150 ease-out active:scale-[0.98] active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100'
           : ''
       }`}
     >
@@ -73,16 +74,20 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={onClick}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
+        style={
+          prefersReducedMotion
+            ? undefined
+            : {
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+              }
+        }
         className={`relative group rounded-xl border transition-all duration-300 select-none ${
           onClick ? 'cursor-pointer' : 'cursor-default'
         } ${
           isDark
-            ? 'border-white/[0.08] bg-[#111113]/85'
+            ? 'border-white/[0.08] bg-[#111113]/85 hover:border-[#F59E0B]/65 hover:shadow-[0_12px_32px_rgba(245,158,11,0.1)]'
             : 'border-[#16171A]/[0.12] bg-white shadow-[0_4px_25px_rgba(22,23,26,0.04)] hover:border-[#C2410C]/65 hover:shadow-[0_10px_28px_rgba(194,65,12,0.08)]'
         } ${className}`}
       >

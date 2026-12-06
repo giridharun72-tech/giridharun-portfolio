@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   X,
   ExternalLink,
@@ -27,6 +27,7 @@ type CaseStudyTab = 'architecture' | 'testing' | 'resources' | 'obstacles';
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { isDark } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
   const [activeMediaIdx, setActiveMediaIdx] = useState(0);
   const [failedIndices, setFailedIndices] = useState<Record<number, boolean>>({});
   const [isFullSize, setIsFullSize] = useState(false);
@@ -99,16 +100,16 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
           onClick={handleBackdrop}
           className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6 overflow-y-auto cursor-pointer"
         >
           <motion.div
             key="project-modal-content"
-            initial={{ scale: 0.94, opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { scale: 0.97, opacity: 0, y: 10 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.94, opacity: 0, y: 20 }}
-            transition={{ type: 'spring', damping: 26, stiffness: 300 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.97, opacity: 0, y: 8 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             className={`relative max-w-3xl w-full my-auto rounded-2xl border overflow-hidden shadow-2xl transition-colors duration-300 cursor-auto ${
               isDark
                 ? 'bg-[#111113] border-white/10 text-zinc-100 shadow-[0_25px_70px_rgba(0,0,0,0.95)]'

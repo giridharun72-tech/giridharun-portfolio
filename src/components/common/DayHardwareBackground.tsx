@@ -258,7 +258,7 @@ export default function DayHardwareBackground() {
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight + 160;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -277,8 +277,17 @@ export default function DayHardwareBackground() {
     };
 
     const loop = (now: number) => {
+      if (document.hidden) return;
       renderFrame(now, true);
       animId = requestAnimationFrame(loop);
+    };
+
+    const onVisibilityChange = () => {
+      cancelAnimationFrame(animId);
+      if (!document.hidden && !reducedMotion) {
+        lastNow = performance.now();
+        animId = requestAnimationFrame(loop);
+      }
     };
 
     const onMotionChange = (e: MediaQueryListEvent) => {
@@ -296,6 +305,7 @@ export default function DayHardwareBackground() {
     resize();
     window.addEventListener('resize', resize);
     window.addEventListener('scroll', onScroll, { passive: true });
+    document.addEventListener('visibilitychange', onVisibilityChange);
     motionQuery.addEventListener('change', onMotionChange);
 
     if (reducedMotion) {
@@ -309,6 +319,7 @@ export default function DayHardwareBackground() {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('scroll', onScroll);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       motionQuery.removeEventListener('change', onMotionChange);
     };
   }, [isDark]);

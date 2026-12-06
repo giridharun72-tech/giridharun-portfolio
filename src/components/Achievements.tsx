@@ -19,7 +19,7 @@ import CertificateModal from './common/CertificateModal';
 import AwardPhotoModal from './common/AwardPhotoModal';
 import PdfProofModal from './common/PdfProofModal';
 import TiltCard from './common/TiltCard';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 const ACHIEVEMENT_ICON_MAP: Record<string, { Icon: LucideIcon; tone: 'gold' | 'amber' }> = {
@@ -246,7 +246,7 @@ export default function Achievements() {
           variants={staggerContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={VIEWPORT_CONFIG}
           className="grid gap-5 md:grid-cols-2"
         >
           {ACHIEVEMENTS.map((a) => (

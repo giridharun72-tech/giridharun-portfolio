@@ -342,7 +342,7 @@ export default function PcbCircuitBackground() {
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.5 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -392,9 +392,19 @@ export default function PcbCircuitBackground() {
     motionQuery.addEventListener('change', onMotionChange);
 
     const loop = () => {
+      if (document.hidden) return;
       drawFrame(true);
       animId = requestAnimationFrame(loop);
     };
+
+    const onVisibilityChange = () => {
+      cancelAnimationFrame(animId);
+      if (!document.hidden && !reducedMotion) {
+        animId = requestAnimationFrame(loop);
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     if (reducedMotion) {
       drawFrame(false);
@@ -404,6 +414,7 @@ export default function PcbCircuitBackground() {
 
     return () => {
       cancelAnimationFrame(animId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseleave', onMouseLeave);

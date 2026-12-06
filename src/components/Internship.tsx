@@ -5,7 +5,7 @@ import { INTERNSHIP } from '../data/portfolioData';
 import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
 import { GithubIcon } from './common/Icons';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 export default function Internship() {
@@ -140,17 +140,17 @@ export default function Internship() {
                     variants={staggerContainerVariants}
                     initial="hidden"
                     whileInView="visible"
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={VIEWPORT_CONFIG}
                     className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
                   >
                     {INTERNSHIP.repos.map((repo) => (
                       <motion.div
                         key={repo.label}
                         variants={staggerItemVariants}
-                        className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-colors ${
+                        className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-all duration-200 ${
                           isDark
-                            ? 'bg-[#09090B]/60 border-white/10 hover:border-[#F59E0B]/70'
-                            : 'bg-[#FAFAFB] border-[#16171A]/12 hover:border-[#C2410C]/70 shadow-xs'
+                            ? 'bg-[#09090B]/60 border-white/10 hover:border-[#F59E0B]/70 hover:bg-[#09090B]/80 hover:shadow-[0_10px_28px_rgba(245,158,11,0.08)]'
+                            : 'bg-[#FAFAFB] border-[#16171A]/12 hover:border-[#C2410C]/70 hover:bg-white shadow-xs hover:shadow-[0_10px_24px_rgba(194,65,12,0.08)]'
                         }`}
                       >
                         {/* Header: Bold task label on left, subtle C++ badge on right */}
@@ -188,7 +188,7 @@ export default function Internship() {
                             href={repo.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${
+                            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                               isDark
                                 ? 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/30 hover:bg-white/[0.08] hover:text-white'
                                 : 'border-black/10 bg-black/[0.03] text-zinc-800 hover:border-black/30 hover:bg-black/[0.06] hover:text-black'
@@ -203,7 +203,7 @@ export default function Internship() {
                               href={repo.wokwiUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${
+                              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                                 isDark
                                   ? 'bg-[#F59E0B]/15 text-[#FBBF24] border-[#F59E0B]/40 hover:bg-[#F59E0B] hover:text-[#16171A]'
                                   : 'bg-[#C2410C]/10 text-[#C2410C] border-[#C2410C]/40 hover:bg-[#C2410C] hover:text-white'

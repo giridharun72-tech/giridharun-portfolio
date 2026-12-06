@@ -1,18 +1,20 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check, Copy, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
 import { useTheme } from '../context/ThemeContext';
+import { STUDIO_EASE, VIEWPORT_CONFIG } from './common/SectionTransition';
 
 export default function HireMeCta() {
   const { isDark } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
 
   const handleScrollToContact = () => {
     const el = document.getElementById('contact');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
     }
   };
 
@@ -42,10 +44,10 @@ export default function HireMeCta() {
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: 28, scale: 0.97 }}
+        initial={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.98 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.55, ease: 'easeOut' }}
+        viewport={VIEWPORT_CONFIG}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: STUDIO_EASE }}
         className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center"
       >
         {/* Top Availability Status Pill */}
@@ -93,10 +95,11 @@ export default function HireMeCta() {
           <div className="relative inline-flex items-center justify-center">
             <MagneticButton
               onClick={handleScrollToContact}
+              wrapperClassName="cta-lift"
               className={`rounded-full px-8 py-4 text-[14px] sm:text-[15px] font-bold transition-all duration-300 cursor-pointer ${
                 isDark
-                  ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24]'
-                  : 'bg-[#C2410C] text-white hover:bg-[#9A3412]'
+                  ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] hover:shadow-[0_0_36px_rgba(245,158,11,0.45)]'
+                  : 'bg-[#C2410C] text-white hover:bg-[#9A3412] hover:shadow-[0_8px_28px_rgba(194,65,12,0.35)]'
               }`}
             >
               <span className="relative z-10 flex items-center gap-2 tracking-wide">

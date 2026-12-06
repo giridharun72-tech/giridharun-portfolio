@@ -1,6 +1,6 @@
 import { useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Download, ExternalLink, X } from 'lucide-react';
 
 interface PdfProofModalProps {
@@ -20,6 +20,7 @@ export default function PdfProofModal({
   iframeTitle = 'SIH 2026 Nomination Proof',
   downloadName = 'MKCE_SIH2026_Nomination_NEURONEX.pdf',
 }: PdfProofModalProps) {
+  const prefersReducedMotion = useReducedMotion();
   const handleBackdrop = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
       if (e.target === e.currentTarget) {
@@ -58,7 +59,7 @@ export default function PdfProofModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
           onClick={handleBackdrop}
           role="dialog"
           aria-modal="true"
@@ -67,10 +68,10 @@ export default function PdfProofModal({
         >
           <motion.div
             key="pdf-proof-dialog"
-            initial={{ opacity: 0, scale: 0.94 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.94 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-4xl rounded-2xl border border-[var(--accent-amber)]/35 bg-[#16171A]/95 p-3 sm:p-5 shadow-[0_20px_60px_rgba(0,0,0,0.75),0_0_32px_rgba(245,158,11,0.16)] cursor-auto"
           >

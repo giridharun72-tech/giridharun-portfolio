@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { X, ZoomIn, ZoomOut, Download, ExternalLink, FileText } from 'lucide-react';
 
 interface Props {
@@ -20,6 +20,7 @@ export default function CertificateModal({
   verifyUrl,
   title,
 }: Props) {
+  const prefersReducedMotion = useReducedMotion();
   const [zoomed, setZoomed] = useState(false);
   const [isMobileDevice, setIsMobileDevice] = useState(false);
 
@@ -67,15 +68,16 @@ export default function CertificateModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.18 }}
           className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 cursor-pointer"
           onClick={handleBackdrop}
         >
           <motion.div
             key="cert-modal-content"
-            initial={{ scale: 0.94, opacity: 0 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { scale: 0.97, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.94, opacity: 0 }}
-            transition={{ type: 'spring', damping: 26, stiffness: 280 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { scale: 0.97, opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="relative max-w-4xl w-[92vw] max-h-[90vh] flex flex-col bg-[#111113] rounded-xl border border-white/10 overflow-hidden shadow-2xl cursor-auto"
             onClick={(e) => e.stopPropagation()}
           >

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import { ACADEMICS } from '../data/portfolioData';
 import TiltCard from './common/TiltCard';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 export default function Academics() {
@@ -31,7 +31,7 @@ export default function Academics() {
           variants={staggerContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={VIEWPORT_CONFIG}
           className="space-y-5"
         >
           {ACADEMICS.map((rec, idx) => (

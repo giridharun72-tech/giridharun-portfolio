@@ -5,7 +5,7 @@ import { CERTIFICATIONS } from '../data/portfolioData';
 import type { Certification } from '../types';
 import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 interface CertModalData {
@@ -164,7 +164,7 @@ export default function Certifications() {
           variants={staggerContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={VIEWPORT_CONFIG}
           className="grid gap-5 md:grid-cols-2"
         >
           {CERTIFICATIONS.map((c) => (

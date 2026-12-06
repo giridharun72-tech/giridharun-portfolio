@@ -295,7 +295,7 @@ button:disabled:active {
 }
 
 .tactile-press-card:active:not(:has(a:active, button:active, [role="button"]:active)) {
-  scale: 0.97;
+  scale: 0.98;
   transition-duration: 50ms;
   transition-timing-function: linear;
 }

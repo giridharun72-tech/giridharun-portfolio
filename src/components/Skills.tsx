@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import TiltCard from './common/TiltCard';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 const pillContainerVariants = {
@@ -49,7 +49,7 @@ export default function Skills() {
           variants={staggerContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={VIEWPORT_CONFIG}
           className="grid gap-5 md:grid-cols-2"
         >
           {SKILL_CATEGORIES.map((cat, idx) => (

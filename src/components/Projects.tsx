@@ -6,7 +6,7 @@ import { PROJECTS } from '../data/portfolioData';
 import type { Project } from '../types';
 import TiltCard from './common/TiltCard';
 import ProjectModal from './common/ProjectModal';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants } from './common/SectionTransition';
+import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
 const CATEGORIES = ['All', 'Hardware & IoT', 'Analog Electronics', 'Full-Stack & Cloud'] as const;
@@ -209,7 +209,7 @@ export default function Projects() {
           variants={staggerContainerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={VIEWPORT_CONFIG}
           className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
         >
           {filtered.map((p) => (

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { useTheme } from '../../context/ThemeContext';
@@ -27,8 +27,10 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
   const [mobileOpen, setMobileOpen] = useState(false);
 
   // Scroll progression bar along the frame
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 25 });
+  const smoothScaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 25 });
+  const scaleX = prefersReducedMotion ? scrollYProgress : smoothScaleX;
 
   useEffect(() => {
     const updateTime = () => {

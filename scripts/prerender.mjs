@@ -10,6 +10,7 @@ const ssrEntryPath = path.join(ssrDir, 'entry-server.js');
 
 function revealPrerenderedHtml(html) {
   return html
+    .replace(/<link rel="preload"[^>]*\/?>/gi, '')
     .replace(/opacity:0(?=[;"])/g, 'opacity:1')
     .replace(/;transform:translateY\([^)]+\)(?:\s*scale\([^)]+\))?(?=")/g, '');
 }

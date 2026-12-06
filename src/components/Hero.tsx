@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Download, MapPin, Trophy } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
@@ -62,49 +62,12 @@ export default function Hero() {
   const { isDark } = useTheme();
   const heroRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
-  const [statProgress, setStatProgress] = useState<number>(() => (prefersReducedMotion ? 1 : 0));
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
   const portraitLift = useTransform(scrollYProgress, [0, 1], [0, -48]);
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      setStatProgress(1);
-      return;
-    }
-
-    let alreadyBooted = false;
-    try {
-      alreadyBooted = window.sessionStorage.getItem('hasBooted') === '1';
-    } catch {
-      alreadyBooted = true;
-    }
-
-    const delayMs = alreadyBooted ? 180 : 1420;
-    const durationMs = 1200;
-    let rafId = 0;
-
-    const timerId = window.setTimeout(() => {
-      const startTime = performance.now();
-      const tick = (now: number) => {
-        const rawT = Math.min(1, (now - startTime) / durationMs);
-        const eased = 1 - Math.pow(1 - rawT, 3);
-        setStatProgress(eased);
-        if (rawT < 1) {
-          rafId = requestAnimationFrame(tick);
-        }
-      };
-      rafId = requestAnimationFrame(tick);
-    }, delayMs);
-
-    return () => {
-      window.clearTimeout(timerId);
-      cancelAnimationFrame(rafId);
-    };
-  }, [prefersReducedMotion]);
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -261,7 +224,7 @@ export default function Hero() {
                         : 'text-[#C2410C] group-hover:text-[#9A3412]'
                     }`}
                   >
-                    {stat.format(stat.targetValue * statProgress)}
+                    {stat.format(stat.targetValue)}
                   </span>
                   <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors">
                     {stat.label}

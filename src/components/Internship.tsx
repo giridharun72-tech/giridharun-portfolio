@@ -114,6 +114,7 @@ export default function Internship() {
               {/* Certificate button */}
               <div className="mb-6" style={{ transform: 'translateZ(22px)' }}>
                 <button
+                  type="button"
                   onClick={() => setShowCert(true)}
                   className={`inline-flex items-center gap-1.5 text-[13px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
                     isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'

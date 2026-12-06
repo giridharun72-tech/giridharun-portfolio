@@ -29,7 +29,7 @@ export interface CaseStudyResourceItem {
 export interface ProjectCaseStudy {
   courseOrCode?: string;
   dimensionsOrSpec?: string;
-  patentTitle?: string;
+  scopeTitle?: string;
   architecture?: CaseStudySpecItem[];
   testResults?: {
     title: string;

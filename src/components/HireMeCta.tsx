@@ -93,7 +93,7 @@ export default function HireMeCta() {
           <div className="relative inline-flex items-center justify-center">
             <MagneticButton
               onClick={handleScrollToContact}
-              className={`relative rounded-full px-8 py-4 text-[14px] sm:text-[15px] font-bold transition-all duration-300 cursor-pointer ${
+              className={`rounded-full px-8 py-4 text-[14px] sm:text-[15px] font-bold transition-all duration-300 cursor-pointer ${
                 isDark
                   ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24]'
                   : 'bg-[#C2410C] text-white hover:bg-[#9A3412]'

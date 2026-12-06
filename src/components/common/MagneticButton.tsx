@@ -56,7 +56,7 @@ export default function MagneticButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x: springX, y: springY }}
-      className={`relative inline-flex items-center justify-center transition-shadow duration-300 group overflow-hidden ${className}`}
+      className={`relative inline-flex items-center justify-center group overflow-hidden ${className}`}
     >
       {/* Subtle shine sweep on hover */}
       <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none" />
@@ -73,7 +73,7 @@ export default function MagneticButton({
         rel={rel}
         download={download}
         aria-label={ariaLabel}
-        className={`inline-flex rounded-full focus-amber transition-transform duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${wrapperClassName}`}
+        className={`inline-flex cursor-pointer rounded-full focus-amber transition-transform duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${wrapperClassName}`}
       >
         {content}
       </a>
@@ -85,7 +85,7 @@ export default function MagneticButton({
       type="button"
       onClick={onClick}
       aria-label={ariaLabel}
-      className={`inline-flex rounded-full bg-transparent p-0 border-0 focus-amber transition-transform duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${wrapperClassName}`}
+      className={`inline-flex cursor-pointer rounded-full bg-transparent p-0 border-0 focus-amber transition-transform duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 ${wrapperClassName}`}
     >
       {content}
     </button>

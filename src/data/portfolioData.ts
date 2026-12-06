@@ -147,7 +147,7 @@ export const PROJECTS: Project[] = [
     caseStudy: {
       courseOrCode: 'SIH 2026 Shortlisted · PS ID: SIH26025 · Team Neuronex',
       dimensionsOrSpec: 'Target Node Cost: ~₹20,000 · LoRa 5–15 km · Prototype / Pre-Mine Deployment',
-      patentTitle:
+      scopeTitle:
         'Development of an AI-enabled Low Cost Real Time Mine Subsidence Monitoring, Prediction and Early Warning System for Underground Coal Mines in India',
       architecture: [
         {
@@ -232,7 +232,7 @@ export const PROJECTS: Project[] = [
     id: 'milkscan-ai',
     title: 'Automated Portable Milk Quality & Adulteration Detection System (MilkScan AI)',
     category: 'Hardware & IoT',
-    badge: "1st Prize Winner · WHIZZHACK'26 (ESEC) · Form-2 Architecture",
+    badge: "1st Prize Winner · WHIZZHACK'26 (ESEC)",
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -286,9 +286,9 @@ export const PROJECTS: Project[] = [
       'Automated BTS7960 H-bridge 12V DC sample pump & active-LOW relay water-flush pump with 20×4 I2C LCD, GPIO27 buzzer, SIM800L GSM, and Blynk Cloud',
     ],
     caseStudy: {
-      courseOrCode: 'WHIZZHACK’26 · Form-2 Diagram Set',
+      courseOrCode: 'WHIZZHACK’26 · 1st Prize Hardware Track',
       dimensionsOrSpec: '40 cm (L) × 25 cm (W) × 20 cm (H) · Hard Board / MDF + Aluminium Foil Insulation',
-      patentTitle: 'An Automated Portable System and Method for Real-Time Analysis and Detection of Milk Quality and Adulteration',
+      scopeTitle: 'An Automated Portable System and Method for Real-Time Analysis and Detection of Milk Quality and Adulteration',
       architecture: [
         {
           stage: 'Mechanical & 3D Chassis',
@@ -308,7 +308,7 @@ export const PROJECTS: Project[] = [
         },
       ],
       testResults: {
-        title: 'System Verification & Functional Architecture Blocks (Form-2)',
+        title: 'System Verification & Functional Architecture Blocks',
         columns: ['Subsystem', 'Interface / Spec', 'Operational Role'],
         rows: [
           {
@@ -363,7 +363,7 @@ export const PROJECTS: Project[] = [
     id: 'seedvault-iot',
     title: 'Bio-Preservation System for Agricultural Seed Stocks (SeedVault)',
     category: 'Hardware & IoT',
-    badge: 'ECB1212 Design Thinking · IPO Form-2 · ₹2,830 BOM',
+    badge: 'ECB1212 Design Thinking · ₹2,830 BOM',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -407,27 +407,19 @@ export const PROJECTS: Project[] = [
         height: 301,
         caption: 'Paddy trial longevity screen: Est Life 3.15 mo vs Ref Life 12.0 mo, SDI 3.81, TF 1.92, MC Loss 11.0% under closed-loop USB mode',
       },
-      {
-        label: 'IPO Form-2 Spec',
-        src: '/assets/projects/seedvault-patent-form2.jpg',
-        type: 'image',
-        width: 746,
-        height: 795,
-        caption: 'Complete Patent Specification (The Patents Act, 1970 — Section 10; rule 13): Applicants Dr S Vimalnath, Giridharun S, Gowtham N K, Gopala Krishnan M, Gokul Prasath M',
-      },
     ],
     stack: ['ESP32', 'DHT11', 'MQ-135', 'Capacitive Moisture', 'Load Cell + HX711', 'Peltier + 12V Fan', '2-Channel Relay', '0.96" I2C OLED', 'Python Flask'],
     summary:
-      'Closed-loop ESP32 bio-preservation chamber (₹2,830 BOM, IPO Form-2 patent specification) monitoring temperature, humidity, MQ-135 gas, moisture, and weight to automate Peltier cooling and predict seed viability.',
+      'Closed-loop ESP32 bio-preservation chamber (₹2,830 BOM) monitoring temperature, humidity, MQ-135 gas, moisture, and weight to automate Peltier cooling and predict seed viability.',
     highlights: [
       'Paddy seed trial validated at 29.7°C chamber (18.0°C target), 67.6% RH, 304 raw MQ-135 gas, SDI 3.81, and 3.15 mo estimated storage life (12.0 mo reference)',
       'Multi-sensor ESP32 closed-loop control automatically engaging Peltier cooling and 12V circulation fan via a 2-channel relay (GPIO5 & GPIO17)',
-      'Drafted complete Indian Patent Office (IPO Form-2) specification with ₹2,830 total prototype BOM and live PythonAnywhere cloud telemetry',
+      'Built working ESP32 bio-preservation hardware unit with ₹2,830 total prototype BOM and live PythonAnywhere cloud telemetry dashboard',
     ],
     caseStudy: {
-      courseOrCode: 'ECB1212 — Design Thinking · IPO Form-2 Patent',
+      courseOrCode: 'ECB1212 — Design Thinking',
       dimensionsOrSpec: 'Prototype Cost: ₹2,830 · Peltier + ESP32 Closed-Loop Chamber',
-      patentTitle:
+      scopeTitle:
         'Adaptive Multi-Parameter Bio-Preservation Method for Agricultural Seed Stocks Using Predictive Viability Modeling and Closed-Loop Environmental Regulation',
       architecture: [
         {
@@ -482,7 +474,6 @@ export const PROJECTS: Project[] = [
           { category: 'Mass Sensing', item: 'Load Cell (₹200) + HX711 Module (₹100)', specOrCost: '₹300' },
           { category: 'Cooling & Relay', item: '2-Channel Relay (₹120) + Peltier Module (₹250) + 12V Fan (₹150)', specOrCost: '₹520' },
           { category: 'Power & Enclosure', item: 'Power Supply & Buck Converter (₹500) + Storage Box & Wiring (₹500)', specOrCost: '₹1,000' },
-          { category: 'Patent Filing (Form-2)', item: 'MKCE ECE Applicants (Section 10; rule 13)', specOrCost: 'Complete Specification Drafted' },
         ],
       },
       obstacles: [
@@ -624,34 +615,158 @@ export const PROJECTS: Project[] = [
     id: 'smartbus-transit',
     title: 'SmartBus – Real-Time Public Transit Tracking & Booking Platform',
     category: 'Full-Stack & Cloud',
-    badge: 'Production Cloud Deployment',
-    // Paste your exact GitHub repository URL below when published:
+    badge: 'EGB1201 Java Programming · Spring Boot & WebSockets',
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
       {
-        label: 'Live Web Platform',
+        label: 'Landing & Solution UI',
         src: '/assets/projects/smartbus-ui.jpg',
         type: 'image',
         width: 920,
         height: 909,
-        caption: 'Full-stack Java Spring Boot, MySQL, Leaflet.js & WebSockets public transit tracking, seat reservation, and BCU control portal',
+        caption: 'SmartBus landing interface with chronological time search, live BCU status counter, and commuter solution matrix',
+      },
+      {
+        label: 'System Architecture',
+        src: '/assets/projects/smartbus-architecture.jpg',
+        type: 'image',
+        width: 605,
+        height: 826,
+        caption: '4-tier Java architecture: Driver Smartphone Geolocation API -> Spring Boot REST/STOMP/Haversine Engine -> MySQL 8.0 -> Leaflet.js Commuter UI',
+      },
+      {
+        label: 'Passenger Dashboard',
+        src: '/assets/projects/smartbus-passenger.jpg',
+        type: 'image',
+        width: 1400,
+        height: 692,
+        caption: 'Commuter portal (Universal Passenger ID PB2026001001) showing active Bus 21A ticket, 1.8 km / 7 min live ETA, nearest stop, and PDF/QR actions',
+      },
+      {
+        label: 'BCU Control Center',
+        src: '/assets/projects/smartbus-bcu.jpg',
+        type: 'image',
+        width: 1400,
+        height: 623,
+        caption: 'Bus Control Unit (BCU) monitoring 10 buses, 5s GPS heartbeat checks (>30s timeout -> GPS_SIGNAL_LOST), manual mode trigger, and Forgot-Phone lookup',
+      },
+      {
+        label: 'Driver Console',
+        src: '/assets/projects/smartbus-driver.jpg',
+        type: 'image',
+        width: 1400,
+        height: 527,
+        caption: 'Driver smartphone console (Bus 21A) for HTML5 A-GPS sharing, QR/Ticket #/Passenger ID verification, delay/breakdown alerts, and manual override',
+      },
+      {
+        label: 'Admin & Revenue',
+        src: '/assets/projects/smartbus-admin.jpg',
+        type: 'image',
+        width: 1326,
+        height: 925,
+        caption: 'Administrator operations portal tracking daily revenue (Rs. 25.0), confirmed bookings, and live Running / Delay / Cancel Service overrides',
       },
     ],
-    stack: ['Java', 'Spring Boot', 'Thymeleaf', 'Haversine ETA Algorithm', 'Render Cloud'],
-    summary: 'Full-stack transit web application featuring dynamic Haversine-based arrival time estimation, seat booking, and passenger manifest verification.',
+    stack: ['Java 17/21', 'Spring Boot', 'Spring Data JPA', 'STOMP WebSockets', 'MySQL 8.0', 'Leaflet.js', 'HTML5 Geolocation'],
+    summary:
+      'Full-stack Java Spring Boot transit tracking and ticketing platform using driver smartphone A-GPS telemetry, Haversine ETA prediction, STOMP WebSockets, and BCU signal-loss fallback.',
     highlights: [
-      'High-performance backend engineered with enterprise Java and Spring Boot architecture',
-      'Geospatial Haversine spherical trigonometric calculation for accurate multi-stop arrival estimates',
-      'Session-managed passenger ticket reservation with seat availability maps and manifest generation',
+      'Eliminates external vehicle GPS boxes via HTML5 Geolocation (navigator.geolocation.watchPosition) streaming JSON to POST /api/v1/telemetry/mobile-update',
+      'Haversine spherical ETA engine in SpatialComputationUtil (EARTH_RADIUS_KM = 6371.0, 15.0 km/h traffic fallback) pushed sub-500ms over STOMP /ws-smartbus',
+      'Multi-role Passenger, Driver, BCU Control (>30s GPS heartbeat timeout & manual fallback), and Admin portal with QR/Ticket/Passenger ID verification',
     ],
+    caseStudy: {
+      courseOrCode: 'EGB1201 — Java Programming · Dept. of ECE, MKCE',
+      dimensionsOrSpec: 'Spring Boot + MySQL 8.0 + STOMP /ws-smartbus · Team: Giridharun S, Kaniskhar N, Kavin B',
+      scopeTitle: 'Real-Time Public Transport Arrival Prediction Using GPS and Data Analytics',
+      architecture: [
+        {
+          stage: 'Driver Mobile Telemetry (HTML5 Geolocation)',
+          detail:
+            'Driver smartphone runs navigator.geolocation.watchPosition (enableHighAccuracy: true, timeout: 5000 ms), converting speed from m/s to km/h and POSTing JSON (busId, driverId, latitude, longitude, speed, heading, timestamp) to /api/v1/telemetry/mobile-update.',
+        },
+        {
+          stage: 'Java Spring Boot Controller, Service & Spatial Engine',
+          detail:
+            'MobileTelemetryController delegates MobileTelemetryDTO to BusTrackingService (@Transactional with @Async thread-pool ingestion), invoking SpatialComputationUtil (EARTH_RADIUS_KM = 6371.0, MIN_SPEED_THRESHOLD_KMPH = 15.0) to compute spherical Haversine distance and dynamic stop ETA.',
+        },
+        {
+          stage: 'STOMP WebSockets & MySQL 8.0 Persistence',
+          detail:
+            'Spring Data JPA / Hibernate persists Bus, Route, BusStop, and TelemetryLog records in MySQL 8.0 while SimpMessagingTemplate broadcasts sub-500 ms coordinate and ETA frames from /ws-smartbus to /topic/bus-updates/{busId}.',
+        },
+        {
+          stage: 'Passenger, BCU, Driver & Admin Portals',
+          detail:
+            'Leaflet.js commuter UI supports visual seat selection and QR/Ticket #/Passenger ID verification (including forgot-phone BCU lookup); BCU scans heartbeats every 5s to flag >30s timeouts and authorize driver Manual Location Update; Admin controls Running, Delay, and Cancel Service states.',
+        },
+      ],
+      testResults: {
+        title: 'Module Verification & Java Viva Review Summary',
+        columns: ['Module / Java Concept', 'Implementation & Endpoint', 'Verified Behavior & Review Focus'],
+        rows: [
+          {
+            condition: 'Mobile Telemetry Ingestion',
+            reading: 'watchPosition -> POST /api/v1/telemetry/mobile-update',
+            outcome: 'Streams high-accuracy driver A-GPS frames without external IoT hardware',
+          },
+          {
+            condition: 'Haversine ETA Engine',
+            reading: 'SpatialComputationUtil (R = 6371.0 km, min 15.0 km/h)',
+            outcome: 'Calculates exact stop distances and prevents divide-by-zero / unrealistic ETAs in traffic',
+          },
+          {
+            condition: 'STOMP Real-Time Broker',
+            reading: 'WebSocketConfig /ws-smartbus -> /topic/bus-updates/{busId}',
+            outcome: 'Animates Leaflet.js fleet markers and stop ETAs with <500 ms push updates',
+          },
+          {
+            condition: 'BCU Heartbeat & Forgot-Phone',
+            reading: '5s scan · >30s timeout -> GPS_SIGNAL_LOST + Passenger ID',
+            outcome: 'Enables manual driver coordinate fallback and Passenger ID ticket verification',
+          },
+          {
+            condition: 'Admin & OOP / Threading Viva',
+            reading: 'DTO encapsulation, Collections/Streams, @Async, JPA @Transactional',
+            outcome: 'Separates Controller-Service-Repository layers with atomic MySQL logging & revenue tracking',
+          },
+        ],
+      },
+      resources: {
+        totalCost: '100% Software Telemetry (Zero Dedicated Vehicle Hardware)',
+        items: [
+          { category: 'Backend Runtime', item: 'JDK 17/21 + Spring Boot (Web, JPA/Hibernate, Validation)', specOrCost: 'Layered MVC + @Async' },
+          { category: 'Real-Time Messaging', item: 'Spring WebSocket + STOMP + SockJS (/ws-smartbus)', specOrCost: '<500 ms broadcast' },
+          { category: 'Relational Database', item: 'MySQL 8.0 + Spring Data JPA', specOrCost: 'Bus, Route, Stop & Logs' },
+          { category: 'Frontend & Geo', item: 'HTML5 Geolocation API + Leaflet.js + Thymeleaf UI', specOrCost: 'OpenStreetMap tiles' },
+        ],
+      },
+      obstacles: [
+        {
+          stage: 'Traffic Congestion Skewing Speed-Based ETAs',
+          detail: 'Stop-and-go city traffic drops instantaneous speed near 0 km/h; fixed by enforcing a 15.0 km/h fallback floor (MIN_SPEED_THRESHOLD_KMPH) inside SpatialComputationUtil.',
+        },
+        {
+          stage: 'Cellular Dead Zones & GPS Signal Drops',
+          detail: 'Traditional apps freeze silently on lost GPS; solved with a 5s BCU heartbeat monitor flagging >30s timeouts as GPS_SIGNAL_LOST and authorizing Manual Location Update mode.',
+        },
+        {
+          stage: 'Cost & Failure of External GPS Boxes',
+          detail: 'Eliminated dedicated vehicle trackers, SIM wiring, and battery drain by running HTML5 Geolocation inside the driver smartphone browser.',
+        },
+        {
+          stage: 'Passengers With Forgotten Phones',
+          detail: 'Added universal verification so drivers and BCU operators can validate bookings via QR code, Ticket #, or permanent Passenger ID (e.g., PB2026001001).',
+        },
+      ],
+    },
     iconName: 'Bus',
   },
   {
     id: 'olymbia-technologies',
     title: 'Olymbia Technologies – Enterprise IoT & Engineering Showcase',
     category: 'Full-Stack & Cloud',
-    badge: 'Production Web Platform',
-    // Paste your exact GitHub repository URL below when published:
+    badge: 'Evoriea Skills Program · Live Web Build',
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
       {
@@ -660,16 +775,84 @@ export const PROJECTS: Project[] = [
         type: 'image',
         width: 1024,
         height: 539,
-        caption: 'Olymbia Technologies enterprise IoT & embedded industrial solutions web platform with SeedVault integration',
+        caption: 'Olymbia Technologies campus visual & enterprise IoT showcase launched live at olympia.lovable.app during Day 3–4 of the Evoriea Skills program',
+      },
+      {
+        label: 'Evoriea Certificate',
+        src: '/assets/certificates/evoriea-communication.jpg',
+        type: 'image',
+        width: 1024,
+        height: 711,
+        caption: 'Certificate of Completion: Corporate Communication Mastery Program by Evoriea Skills (Bengaluru) awarded to Giridharun S (ECE B, MKCE)',
       },
     ],
-    stack: ['React', 'Tailwind CSS', 'Lovable AI Cloud'],
-    summary: 'Interactive web platform showcasing enterprise IoT prototypes and engineering workflows.',
+    stack: ['React', 'Tailwind CSS', 'Lovable AI Cloud', 'Corporate Brand Presentation'],
+    summary:
+      'Live dream-company web platform (olymbia.lovable.app) shipped instead of a static PPT during Day 3–4 of the 1-week Corporate Communication Mastery Program (Evoriea Skills, Bengaluru) at MKCE — ECE B.',
     highlights: [
-      'Responsive interface presenting hardware prototypes and hardware-to-cloud integration models',
-      'Dynamic interactive UI built with React and modern responsive Tailwind design systems',
+      'Went beyond a standard slide deck on Day 3–4 of Evoriea Skills by shipping a live interactive site (olymbia.lovable.app) with Lovable AI',
+      'Produced cohesive dream-company visual identity assets: leadership portrait, business casual dress code poster, and the Olymbia Technologies campus visual',
+      'Linked SeedVault live telemetry directly into the corporate showcase and completed the Evoriea Skills Corporate Communication Mastery Program',
     ],
     liveLink: 'https://olymbia.lovable.app',
+    caseStudy: {
+      courseOrCode: 'Corporate Communication Mastery Program · Evoriea Skills (Bengaluru)',
+      dimensionsOrSpec: 'MKCE ECE B · Day 3–4 Dream-Company Live Build · olympia.lovable.app',
+      scopeTitle: 'Dream-Company Brand Launch & Live Enterprise IoT Showcase Built With Lovable AI',
+      architecture: [
+        {
+          stage: 'Live Web Delivery vs. Static PPT (Day 3–4)',
+          detail:
+            'Challenged to pitch a dream engineering company during Days 3–4 of the 1-week Evoriea Skills workshop at MKCE (ECE B), our team shipped an interactive React & Tailwind website at olympia.lovable.app using Lovable AI.',
+        },
+        {
+          stage: 'Corporate Identity & Visual Collateral',
+          detail:
+            'Crafted consistent organizational assets supporting the pitch: executive leadership portrait, business casual dress code policy poster, and the Olymbia Technologies architectural campus hero visual.',
+        },
+        {
+          stage: 'Hardware Ecosystem Integration',
+          detail:
+            'Connected the Olymbia enterprise navigation directly to live SeedVault environmental telemetry and embedded monitoring workflows to ground the corporate pitch in real hardware.',
+        },
+      ],
+      testResults: {
+        title: 'Program Deliverables & Presentation Verification',
+        columns: ['Deliverable', 'Format & Tooling', 'Verified Outcome'],
+        rows: [
+          {
+            condition: 'Dream-Company Showcase',
+            reading: 'olymbia.lovable.app (React + Tailwind + Lovable AI)',
+            outcome: 'Demonstrated live interactive product pages & SeedVault link in classroom pitch',
+          },
+          {
+            condition: 'Brand & Policy Visuals',
+            reading: 'Leadership portrait, business casual poster & campus render',
+            outcome: 'Unified corporate tone across team presentation and digital portal',
+          },
+          {
+            condition: 'Program Credential',
+            reading: 'Evoriea Skills (Arun Sundar, Bengaluru) · MKCE ECE B',
+            outcome: 'Awarded Certificate of Completion for Corporate Communication Mastery Program',
+          },
+        ],
+      },
+      resources: {
+        totalCost: '1-Week Intensive · MKCE (ECE B) + Evoriea Skills',
+        items: [
+          { category: 'Web Platform', item: 'Lovable AI + React + Tailwind CSS', specOrCost: 'olymbia.lovable.app' },
+          { category: 'Visual Collateral', item: 'Campus visual, leadership portrait & dress code poster', specOrCost: 'Day 3–4 Pitch Deck Replacement' },
+          { category: 'Certification', item: 'Evoriea Skills (Arun Sundar, Bengaluru)', specOrCost: 'Verified Certificate' },
+        ],
+      },
+      obstacles: [
+        {
+          stage: 'Standing Out Beyond Slide Decks Under Workshop Time Limits',
+          detail:
+            'Rapidly iterated layout copy, enterprise solution pillars, and live SeedVault navigation links using Lovable AI so the team could demo a deployed URL rather than static slides during Day 3–4 review.',
+        },
+      ],
+    },
     iconName: 'Layers',
   },
 ];
@@ -807,6 +990,21 @@ export const CERTIFICATIONS: Certification[] = [
       { label: 'Format', value: 'Self-Paced (2 Hours)' },
       { label: 'Core Modules', value: 'Vectors & Matrices, Array Calculations, Plots, Data Import' },
       { label: 'Environment', value: 'MATLAB Desktop, Editor & Function Calls' },
+    ],
+  },
+  {
+    id: 'evoriea-corporate-communication',
+    title: 'Corporate Communication Mastery Program',
+    issuer: 'Evoriea Skills (Bengaluru) · Conducted at MKCE (ECE B)',
+    periodOrDate: '1-Week Intensive Workshop · Day 3–4 Dream Company Project',
+    scoreOrDetails: 'Completed with live Lovable AI corporate web build (olymbia.lovable.app)',
+    credentialId: 'GIRIDHARUN S · ECE B',
+    credentialLabel: 'Awardee',
+    certificateImage: '/assets/certificates/evoriea-communication.jpg',
+    breakdown: [
+      { label: 'Facilitator', value: 'Arun Sundar · Evoriea Skills (Bengaluru)' },
+      { label: 'Live Deliverable', value: 'Olymbia Technologies (olymbia.lovable.app)' },
+      { label: 'Cohort & Institution', value: 'ECE B · M. Kumarasamy College of Engineering' },
     ],
   },
 ];

@@ -25,7 +25,7 @@ function ProjectCard({
     <motion.div variants={staggerItemVariants} className="h-full">
       <TiltCard
         onClick={() => onSelect(project)}
-        className={`p-6 h-full flex flex-col justify-between cursor-pointer group transition-all duration-300 ${
+        className={`p-6 h-full flex flex-col justify-between ${
           isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'
         }`}
       >
@@ -83,7 +83,7 @@ function ProjectCard({
 
           {/* Title */}
           <h3
-            className={`text-[16px] font-semibold mb-2 leading-snug transition-colors group-hover:text-white ${
+            className={`text-[16px] font-semibold mb-2 leading-snug transition-colors ${
               isDark ? 'text-zinc-100 group-hover:text-white' : 'text-zinc-950 group-hover:text-black'
             }`}
             style={{ transform: 'translateZ(24px)' }}
@@ -186,6 +186,7 @@ export default function Projects() {
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
+              type="button"
               onClick={() => setActive(cat)}
               className={`text-[12px] font-medium rounded-lg px-3.5 py-1.5 border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                 active === cat

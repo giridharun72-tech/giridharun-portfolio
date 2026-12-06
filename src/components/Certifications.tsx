@@ -102,6 +102,7 @@ function CertCard({
               )}
               {cert.certificateImage || cert.pdfUrl ? (
                 <button
+                  type="button"
                   onClick={() =>
                     onView({
                       imageSrc: cert.certificateImage,

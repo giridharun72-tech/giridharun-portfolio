@@ -201,6 +201,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
 
               {/* Mobile Menu Button */}
               <button
+                type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
                 aria-label="Toggle Navigation"

@@ -144,6 +144,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               <button
+                type="button"
                 onClick={onClose}
                 className={`p-1.5 rounded-lg border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                   isDark
@@ -349,7 +350,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               {/* Tab Panel 1 (or default view when no caseStudy): Architecture, Specs & Highlights */}
               {(!caseStudy || activeTab === 'architecture') && (
                 <div role={caseStudy ? 'tabpanel' : undefined} className="space-y-6">
-                  {caseStudy && (caseStudy.courseOrCode || caseStudy.dimensionsOrSpec || caseStudy.patentTitle) && (
+                  {caseStudy && (caseStudy.courseOrCode || caseStudy.dimensionsOrSpec || caseStudy.scopeTitle) && (
                     <div
                       className={`rounded-xl border p-4 space-y-2 ${
                         isDark
@@ -369,7 +370,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                           </span>
                         )}
                       </div>
-                      {caseStudy.patentTitle && (
+                      {caseStudy.scopeTitle && (
                         <div className="flex items-start gap-2 pt-1 text-[12px] leading-relaxed">
                           <FileText
                             className={`h-4 w-4 shrink-0 mt-0.5 ${
@@ -378,10 +379,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                           />
                           <div>
                             <span className="font-mono text-[10px] uppercase tracking-wider block text-zinc-500">
-                              Patent Specification Title
+                              System Specification & Scope
                             </span>
                             <span className={isDark ? 'text-zinc-200 font-medium' : 'text-zinc-900 font-medium'}>
-                              “{caseStudy.patentTitle}”
+                              “{caseStudy.scopeTitle}”
                             </span>
                           </div>
                         </div>
@@ -656,6 +657,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               <button
+                type="button"
                 onClick={onClose}
                 className={`text-[12px] font-medium px-4 py-2 rounded-lg transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                   isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'

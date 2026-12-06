@@ -33,7 +33,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     awardPhoto: '/whizzhack-award.jpg',
     awardPhotoCaption: 'Official Recognition — Dept. of ECE, M. Kumarasamy College of Engineering, Karur',
     linkedInPostUrl: 'https://lnkd.in/p/d3SjDBAB',
-    certificateImage: '/assets/whizzhack.jpg',
+    certificateImage: '/certificates/whizzhack-2026.png',
     summary:
       "WHIZZHACK'26 National Level Mega Tech Hackathon (Erode Sengunthar Engineering College, Erode) — Built MilkScan AI alongside teammates N. Kanishkar & B. Kavin. Officially featured by MKCE Karur.",
   },
@@ -58,7 +58,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     organization: 'Dept. of Freshmen Engineering – Chemistry, M. Kumarasamy College of Engineering, Karur',
     date: '22 August 2026',
     badge: 'National Finalist',
-    certificateImage: '/assets/sparkathon.jpg',
+    certificateImage: '/certificates/science-sparkathon-2026.png',
     summary: 'Participated in the National Level Interdisciplinary Science Innovation Challenge exploring sustainable electro-chemical systems and sensor applications.',
   },
   {
@@ -69,7 +69,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     date: '28 February 2026',
     topic: 'Smart Wealth Device Early Detect',
     badge: 'Innovator Showcase',
-    certificateImage: '/assets/project-expo.jpg',
+    certificateImage: '/certificates/project-exhibition-2026.png',
     summary: 'Demonstrated hardware prototype for "Smart Wealth Device Early Detect" focused on preventative telemetry and early fault detection.',
   },
   {
@@ -79,7 +79,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     organization: 'Department of Electronics & Communication Engineering, MKCE, Karur',
     date: '2025 – Present',
     badge: 'Technical Leader',
-    certificateUrl: '/assets/certificates/gencraft26-organiser.jpg',
+    certificateImage: '/certificates/gencraft-2026-organiser.png',
     certificateTitle: "Certificate of Recognition — Student Organiser, Gencraft'26 (MAHTRIX Hackathon)",
     summary: "Served as a Student Organiser for Gencraft'26 (MAHTRIX Hackathon, Oct 2026) and assisted in organizing departmental technical symposiums, hands-on hardware workshops, and student engineering competitions within the ECE community.",
   },
@@ -779,10 +779,10 @@ export const PROJECTS: Project[] = [
       },
       {
         label: 'Evoriea Certificate',
-        src: '/assets/certificates/evoriea-communication.jpg',
+        src: '/certificates/evoriea-corporate-communication.png',
         type: 'image',
-        width: 1024,
-        height: 711,
+        width: 2924,
+        height: 2053,
         caption: 'Certificate of Completion: Corporate Communication Mastery Program by Evoriea Skills (Bengaluru) awarded to Giridharun S (ECE B, MKCE)',
       },
     ],
@@ -970,7 +970,7 @@ export const CERTIFICATIONS: Certification[] = [
     scoreOrDetails: 'Venue: IIT Madras Research Park, Chennai, Tamil Nadu',
     credentialId: 'TOP 2025 104',
     credentialLabel: 'Certificate No.',
-    certificateImage: '/assets/top-engineers.jpg',
+    certificateImage: '/certificates/top-engineers-ml-2025.png',
     breakdown: [
       { label: 'Workshop Venue', value: 'IIT Madras Research Park' },
       { label: 'Accreditation', value: 'ISO 9001:2015 / MSME' },
@@ -1000,7 +1000,7 @@ export const CERTIFICATIONS: Certification[] = [
     scoreOrDetails: 'Completed with live Lovable AI corporate web build (olymbia.lovable.app)',
     credentialId: 'GIRIDHARUN S · ECE B',
     credentialLabel: 'Awardee',
-    certificateImage: '/assets/certificates/evoriea-communication.jpg',
+    certificateImage: '/certificates/evoriea-corporate-communication.png',
     breakdown: [
       { label: 'Facilitator', value: 'Arun Sundar · Evoriea Skills (Bengaluru)' },
       { label: 'Live Deliverable', value: 'Olymbia Technologies (olymbia.lovable.app)' },

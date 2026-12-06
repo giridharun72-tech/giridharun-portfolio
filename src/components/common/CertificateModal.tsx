@@ -212,14 +212,12 @@ export default function CertificateModal({
                 <img
                   src={imageSrc}
                   alt={title}
-                  width={1024}
-                  height={738}
                   decoding="async"
                   onClick={() => setZoomed((z) => !z)}
                   className={
                     zoomed
                       ? 'min-w-[140%] sm:min-w-[125%] w-auto max-w-none h-auto mx-auto cursor-zoom-out rounded'
-                      : 'w-full h-full max-h-[78vh] object-contain mx-auto cursor-zoom-in rounded'
+                      : 'max-w-full max-h-[78vh] w-auto h-auto object-contain mx-auto cursor-zoom-in rounded'
                   }
                 />
               </div>

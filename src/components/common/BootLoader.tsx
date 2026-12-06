@@ -2,23 +2,23 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
 
-const SESSION_KEY = 'hasBooted';
-const BOOT_DURATION_MS = 280;
-const FLASH_HOLD_MS = 70;
-const EXIT_DURATION_S = 0.16;
+const BOOT_DURATION_MS = 520;
+const FLASH_HOLD_MS = 80;
+const EXIT_DURATION_S = 0.2;
+const REDUCED_HOLD_MS = 250;
 
 type BootStage = 'INIT_CLK' | 'CHECK_IO' | 'SYS_ONLINE';
 
 // 8 outward-radiating 45-degree PCB traces ending in ENIG via pads
 const PCB_TRACES = [
   { d: 'M 105 74 L 68 74 L 40 46 L 18 46', vx: 18, vy: 46, delay: 0.0 },
-  { d: 'M 105 92 L 58 92 L 34 68 L 16 68', vx: 16, vy: 68, delay: 0.02 },
-  { d: 'M 105 110 L 58 110 L 34 134 L 16 134', vx: 16, vy: 134, delay: 0.03 },
-  { d: 'M 105 126 L 68 126 L 40 154 L 18 154', vx: 18, vy: 154, delay: 0.01 },
-  { d: 'M 175 74 L 212 74 L 240 46 L 262 46', vx: 262, vy: 46, delay: 0.015 },
-  { d: 'M 175 92 L 222 92 L 246 68 L 264 68', vx: 264, vy: 68, delay: 0.03 },
-  { d: 'M 175 110 L 222 110 L 246 134 L 264 134', vx: 264, vy: 134, delay: 0.01 },
-  { d: 'M 175 126 L 212 126 L 240 154 L 262 154', vx: 262, vy: 154, delay: 0.04 },
+  { d: 'M 105 92 L 58 92 L 34 68 L 16 68', vx: 16, vy: 68, delay: 0.04 },
+  { d: 'M 105 110 L 58 110 L 34 134 L 16 134', vx: 16, vy: 134, delay: 0.07 },
+  { d: 'M 105 126 L 68 126 L 40 154 L 18 154', vx: 18, vy: 154, delay: 0.025 },
+  { d: 'M 175 74 L 212 74 L 240 46 L 262 46', vx: 262, vy: 46, delay: 0.03 },
+  { d: 'M 175 92 L 222 92 L 246 68 L 264 68', vx: 264, vy: 68, delay: 0.06 },
+  { d: 'M 175 110 L 222 110 L 246 134 L 264 134', vx: 264, vy: 134, delay: 0.02 },
+  { d: 'M 175 126 L 212 126 L 240 154 L 262 154', vx: 262, vy: 154, delay: 0.08 },
 ];
 
 // Copper pins arranged symmetrically around the central QFP IC package
@@ -41,37 +41,16 @@ const IC_PINS = [
   { x: 154, y: 136, w: 4, h: 9, order: 7 },
 ];
 
-function shouldSkipBoot(): boolean {
-  if (typeof window === 'undefined') return true;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
-  try {
-    return window.sessionStorage.getItem(SESSION_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
 export default function BootLoader() {
   const { isDark } = useTheme();
   const prefersReducedMotion = useReducedMotion();
-  const [mounted, setMounted] = useState<boolean>(() => !shouldSkipBoot());
+  const [mounted, setMounted] = useState<boolean>(() => typeof window !== 'undefined');
   const [progress, setProgress] = useState(0);
   const [coreFlash, setCoreFlash] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const markBooted = () => {
-      try {
-        window.sessionStorage.setItem(SESSION_KEY, '1');
-      } catch {
-        // Ignore storage errors in restricted environments
-      }
-    };
-
-    if (!mounted || prefersReducedMotion) {
-      if (prefersReducedMotion) markBooted();
-      return;
-    }
+    if (!mounted) return;
 
     let rafId = 0;
     let holdTimer = 0;
@@ -82,16 +61,26 @@ export default function BootLoader() {
     const triggerExit = () => {
       if (finished) return;
       finished = true;
-      markBooted();
       setExiting(true);
       exitFailsafe = window.setTimeout(() => setMounted(false), EXIT_DURATION_S * 1000 + 60);
     };
 
+    if (prefersReducedMotion) {
+      // Static brief splash (~250 ms) without animated trace pulses or flashing
+      holdTimer = window.setTimeout(() => {
+        setMounted(false);
+      }, REDUCED_HOLD_MS);
+
+      return () => {
+        window.clearTimeout(holdTimer);
+      };
+    }
+
     const tick = (now: number) => {
       const elapsed = now - startTime;
       const rawT = Math.min(1, elapsed / BOOT_DURATION_MS);
-      // Smooth ease-out curve for brisk IC clock lock ramp (~280ms)
-      const eased = 1 - Math.pow(1 - rawT, 2);
+      // Smooth ease-out curve for brisk IC clock lock ramp (~520ms)
+      const eased = 1 - Math.pow(1 - rawT, 2.1);
       const pct = Math.min(100, Math.round(eased * 100));
       setProgress(pct);
 
@@ -106,8 +95,11 @@ export default function BootLoader() {
 
     rafId = requestAnimationFrame(tick);
 
-    // Hard failsafe guarantee (~550ms total ceiling including fade)
-    const hardStop = window.setTimeout(() => setMounted(false), BOOT_DURATION_MS + FLASH_HOLD_MS + EXIT_DURATION_S * 1000 + 40);
+    // Hard failsafe guarantee (~850ms ceiling including fade-out)
+    const hardStop = window.setTimeout(
+      () => setMounted(false),
+      BOOT_DURATION_MS + FLASH_HOLD_MS + EXIT_DURATION_S * 1000 + 50
+    );
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -117,10 +109,13 @@ export default function BootLoader() {
     };
   }, [mounted, prefersReducedMotion]);
 
-  if (!mounted || prefersReducedMotion) return null;
+  if (!mounted) return null;
+
+  const displayProgress = prefersReducedMotion ? 100 : progress;
+  const displayFlash = prefersReducedMotion ? true : coreFlash;
 
   const stage: BootStage =
-    progress < 38 ? 'INIT_CLK' : progress < 82 ? 'CHECK_IO' : 'SYS_ONLINE';
+    displayProgress < 38 ? 'INIT_CLK' : displayProgress < 82 ? 'CHECK_IO' : 'SYS_ONLINE';
 
   const primaryStroke = isDark ? '#F59E0B' : '#C2410C';
   const peakStroke = isDark ? '#FBBF24' : '#9A3412';
@@ -191,30 +186,31 @@ export default function BootLoader() {
           ))}
 
           {/* Animated Energized Copper / Terracotta Signal Pulses Along Traces */}
-          {PCB_TRACES.map((trace, idx) => (
-            <motion.path
-              key={`pulse-${idx}`}
-              d={trace.d}
-              fill="none"
-              stroke={idx % 2 === 0 ? primaryStroke : peakStroke}
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter={isDark ? 'url(#copper-glow)' : undefined}
-              initial={{ pathLength: 0.2, pathOffset: 0.8 }}
-              animate={{ pathLength: [0.2, 0.32, 0], pathOffset: [0.8, 0.2, 0] }}
-              transition={{
-                duration: 0.26,
-                delay: trace.delay,
-                ease: 'easeInOut',
-              }}
-            />
-          ))}
+          {!prefersReducedMotion &&
+            PCB_TRACES.map((trace, idx) => (
+              <motion.path
+                key={`pulse-${idx}`}
+                d={trace.d}
+                fill="none"
+                stroke={idx % 2 === 0 ? primaryStroke : peakStroke}
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                filter={isDark ? 'url(#copper-glow)' : undefined}
+                initial={{ pathLength: 0.2, pathOffset: 0.8 }}
+                animate={{ pathLength: [0.2, 0.32, 0], pathOffset: [0.8, 0.2, 0] }}
+                transition={{
+                  duration: 0.45,
+                  delay: trace.delay,
+                  ease: 'easeInOut',
+                }}
+              />
+            ))}
 
           {/* Sequential Illuminated Copper Pins */}
           {IC_PINS.map((pin, idx) => {
             const threshold = (pin.order + 1) * 10;
-            const lit = progress >= threshold;
+            const lit = displayProgress >= threshold;
             return (
               <rect
                 key={`pin-${idx}`}
@@ -224,7 +220,7 @@ export default function BootLoader() {
                 height={pin.h}
                 rx="1"
                 fill={
-                  coreFlash
+                  displayFlash
                     ? peakStroke
                     : lit
                     ? primaryStroke
@@ -232,7 +228,7 @@ export default function BootLoader() {
                     ? 'rgba(185, 189, 195, 0.26)'
                     : 'rgba(22, 23, 26, 0.18)'
                 }
-                style={{ transition: 'fill 70ms ease-out' }}
+                style={{ transition: prefersReducedMotion ? undefined : 'fill 90ms ease-out' }}
               />
             );
           })}
@@ -245,10 +241,10 @@ export default function BootLoader() {
             height="72"
             rx="8"
             fill={isDark ? '#1D1F24' : '#FFFFFF'}
-            stroke={coreFlash ? peakStroke : primaryStroke}
-            strokeWidth={coreFlash ? '2' : '1.5'}
-            filter={isDark && coreFlash ? 'url(#copper-glow)' : undefined}
-            style={{ transition: 'stroke 80ms ease-out' }}
+            stroke={displayFlash ? peakStroke : primaryStroke}
+            strokeWidth={displayFlash ? '2' : '1.5'}
+            filter={isDark && displayFlash ? 'url(#copper-glow)' : undefined}
+            style={{ transition: prefersReducedMotion ? undefined : 'stroke 100ms ease-out' }}
           />
 
           {/* Inner Die Pad */}
@@ -259,7 +255,7 @@ export default function BootLoader() {
             height="48"
             rx="4"
             fill={
-              coreFlash
+              displayFlash
                 ? isDark
                   ? 'rgba(251, 191, 36, 0.22)'
                   : 'rgba(194, 65, 12, 0.14)'
@@ -267,9 +263,9 @@ export default function BootLoader() {
                 ? 'rgba(245, 158, 11, 0.06)'
                 : 'rgba(194, 65, 12, 0.05)'
             }
-            stroke={coreFlash ? peakStroke : isDark ? 'rgba(185, 189, 195, 0.22)' : 'rgba(22, 23, 26, 0.16)'}
+            stroke={displayFlash ? peakStroke : isDark ? 'rgba(185, 189, 195, 0.22)' : 'rgba(22, 23, 26, 0.16)'}
             strokeWidth="1"
-            style={{ transition: 'all 80ms ease-out' }}
+            style={{ transition: prefersReducedMotion ? undefined : 'all 100ms ease-out' }}
           />
 
           {/* Pin-1 Index Dot */}
@@ -277,7 +273,7 @@ export default function BootLoader() {
             cx="113"
             cy="72"
             r="2"
-            fill={coreFlash ? peakStroke : primaryStroke}
+            fill={displayFlash ? peakStroke : primaryStroke}
           />
 
           {/* Etched Core Silkscreen Label */}
@@ -285,7 +281,7 @@ export default function BootLoader() {
             x="140"
             y="104"
             textAnchor="middle"
-            fill={coreFlash ? peakStroke : isDark ? '#F4F4F5' : '#16171A'}
+            fill={displayFlash ? peakStroke : isDark ? '#F4F4F5' : '#16171A'}
             fontSize="12"
             fontWeight="700"
             fontFamily="JetBrains Mono, ui-monospace, monospace"
@@ -312,7 +308,7 @@ export default function BootLoader() {
               {stage}
             </span>
             <span className={`tabular-nums ${isDark ? 'text-[#F4F4F5]' : 'text-[#16171A]'}`}>
-              {String(progress).padStart(2, '0')}%
+              {String(displayProgress).padStart(2, '0')}%
             </span>
           </div>
 
@@ -328,7 +324,7 @@ export default function BootLoader() {
                   : 'bg-gradient-to-r from-[#C2410C] to-[#9A3412]'
               }`}
               style={{
-                transform: `scaleX(${progress / 100})`,
+                transform: `scaleX(${displayProgress / 100})`,
                 willChange: 'transform',
               }}
             />

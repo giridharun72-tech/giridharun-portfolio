@@ -615,7 +615,7 @@ export const PROJECTS: Project[] = [
     title: 'SmartBus – Real-Time Public Transit Tracking & Booking Platform',
     category: 'Full-Stack & Cloud',
     badge: 'EGB1201 Java Programming · Spring Boot & WebSockets',
-    githubUrl: 'https://github.com/giridharun72-tech',
+    githubUrl: 'https://github.com/giridharun72-tech/smartbus',
     media: [
       {
         label: 'Landing & Solution UI',

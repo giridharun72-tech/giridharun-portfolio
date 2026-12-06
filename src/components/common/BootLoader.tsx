@@ -161,7 +161,7 @@ export default function BootLoader() {
         initial={{ opacity: 1 }}
         animate={exiting ? { opacity: 0 } : { opacity: 1 }}
         transition={{ duration: EXIT_DURATION_S * 0.85, ease: 'easeOut' }}
-        className="absolute inset-0 flex flex-col items-center justify-center px-6"
+        className="absolute inset-0 flex flex-col items-center justify-center px-4 sm:px-6"
       >
         <div
           aria-hidden="true"
@@ -184,7 +184,7 @@ export default function BootLoader() {
               : { opacity: 1, scale: 1 }
           }
           transition={{ duration: EXIT_DURATION_S * 0.85, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 flex flex-col items-center text-center max-w-md w-full"
+          className="relative z-10 flex flex-col items-center text-center max-w-2xl w-full"
         >
           <svg
             viewBox="0 0 360 190"
@@ -368,7 +368,7 @@ export default function BootLoader() {
           </svg>
 
           {/* Analog PWM Waveform Trace Strip */}
-          <div className="mb-4 flex items-center justify-center">
+          <div className="mb-5 sm:mb-6 flex items-center justify-center">
             <svg viewBox="0 0 202 20" className="w-48 sm:w-56 h-5 overflow-visible" aria-hidden="true">
               <path
                 d={PWM_WAVEFORM_D}
@@ -406,7 +406,7 @@ export default function BootLoader() {
 
           {/* Identity Block: Name, Domain Role & Academic Badge */}
           <p
-            className={`text-2xl sm:text-3xl font-extrabold tracking-tight mb-1.5 ${
+            className={`text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-none mb-3 sm:mb-4 ${
               isDark ? 'text-[#F4F4F5]' : 'text-[#16171A]'
             }`}
           >
@@ -415,7 +415,7 @@ export default function BootLoader() {
           </p>
 
           <p
-            className={`font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase mb-3 ${
+            className={`font-mono text-[13px] sm:text-base md:text-lg tracking-[0.14em] sm:tracking-[0.2em] font-semibold uppercase mb-4 sm:mb-5 max-w-full ${
               isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'
             }`}
           >
@@ -423,7 +423,7 @@ export default function BootLoader() {
           </p>
 
           <span
-            className={`inline-flex items-center rounded-full border px-3.5 py-1 text-[11px] font-medium mb-4 ${
+            className={`inline-flex items-center justify-center rounded-full border px-4 py-2 text-xs sm:text-sm md:text-base font-medium leading-snug max-w-full mb-6 sm:mb-7 ${
               isDark
                 ? 'border-[#F59E0B]/35 bg-[#F59E0B]/10 text-[#FBBF24]'
                 : 'border-[#C2410C]/35 bg-[#C2410C]/8 text-[#C2410C]'

@@ -499,8 +499,7 @@ export const PROJECTS: Project[] = [
     title: 'Temperature-Controlled Automatic Fan Speed Regulator (Zero-MCU)',
     category: 'Analog Electronics',
     badge: 'ECB1204 Analog IC · 100% Hardware PWM · SDG 7 & 9',
-    // Paste your exact GitHub repository URL below when published:
-    githubUrl: 'https://github.com/giridharun72-tech',
+    githubUrl: 'https://github.com/giridharun72-tech/Analog-Fan-Speed-Regulator',
     media: [
       {
         label: 'Prototype Exterior',

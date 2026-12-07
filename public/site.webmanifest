@@ -1,12 +1,17 @@
 {
-  "name": "Giridharun S — ECE & Embedded Systems Portfolio",
+  "name": "Giridharun S",
   "short_name": "Giridharun S",
-  "description": "Portfolio of Giridharun S — B.E. Electronics & Communication Engineering student specializing in Embedded Systems, IoT, Analog Electronics, and Full-Stack Development.",
+  "description": "Giridharun S — ECE student at MKCE, Karur (8.18 CGPA). Building embedded systems, IoT prototypes, PCB designs, and full-stack web applications.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09090B",
+  "background_color": "#16171A",
   "theme_color": "#16171A",
   "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
     {
       "src": "/icon-192.png",
       "sizes": "192x192",

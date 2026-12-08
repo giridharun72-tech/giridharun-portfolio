@@ -98,29 +98,35 @@ section {
   animation: themeShockwave 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Keep dark translucent input look on Chrome/Edge/Safari autofill instead of solid black/white */
+/* Theme-scoped autofill styling: Dark (#111113) vs Day/Light (#f4f4f5) */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 textarea:-webkit-autofill,
 textarea:-webkit-autofill:hover,
-textarea:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0px 1000px rgba(9, 9, 11, 0.01) inset !important;
+textarea:-webkit-autofill:focus,
+html.dark input:-webkit-autofill,
+html.dark input:-webkit-autofill:hover,
+html.dark input:-webkit-autofill:focus,
+html.dark textarea:-webkit-autofill,
+html.dark textarea:-webkit-autofill:hover,
+html.dark textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #111113 inset !important;
   -webkit-text-fill-color: #f4f4f5 !important;
   caret-color: #f4f4f5 !important;
-  transition: background-color 99999s ease-in-out 0s, color 99999s ease-in-out 0s !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
-html.light input:-webkit-autofill,
-html.light input:-webkit-autofill:hover,
-html.light input:-webkit-autofill:focus,
-html.light textarea:-webkit-autofill,
-html.light textarea:-webkit-autofill:hover,
-html.light textarea:-webkit-autofill:focus {
-  -webkit-box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.01) inset !important;
-  -webkit-text-fill-color: #111827 !important;
-  caret-color: #111827 !important;
-  transition: background-color 99999s ease-in-out 0s, color 99999s ease-in-out 0s !important;
+html.light:not(.dark) input:-webkit-autofill,
+html.light:not(.dark) input:-webkit-autofill:hover,
+html.light:not(.dark) input:-webkit-autofill:focus,
+html.light:not(.dark) textarea:-webkit-autofill,
+html.light:not(.dark) textarea:-webkit-autofill:hover,
+html.light:not(.dark) textarea:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #f4f4f5 inset !important;
+  -webkit-text-fill-color: #18181b !important;
+  caret-color: #18181b !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 /* View transitions root animation support */

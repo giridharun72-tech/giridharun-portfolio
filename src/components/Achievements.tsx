@@ -19,6 +19,7 @@ import CertificateModal from './common/CertificateModal';
 import AwardPhotoModal from './common/AwardPhotoModal';
 import PdfProofModal from './common/PdfProofModal';
 import TiltCard from './common/TiltCard';
+import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
@@ -88,10 +89,8 @@ function AchievementCard({
               </span>
             ) : (
               <span
-                className={`inline-block text-[11px] font-medium rounded-md px-2 py-0.5 mb-2 border transition-colors ${
-                  isDark
-                    ? 'text-zinc-400 bg-white/[0.04] border-white/[0.06]'
-                    : 'text-[#3F3F46] bg-[#16171A]/[0.04] border-[#16171A]/12'
+                className={`real-glass-recessed inline-block text-[11px] font-medium rounded-md px-2 py-0.5 mb-2 transition-colors ${
+                  isDark ? 'text-zinc-300' : 'text-[#3F3F46]'
                 }`}
                 style={{ transform: 'translateZ(18px)' }}
               >
@@ -242,25 +241,28 @@ export default function Achievements() {
           </p>
         </div>
 
-        <motion.div
-          variants={staggerContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
-          className="grid gap-5 md:grid-cols-2"
-        >
-          {ACHIEVEMENTS.map((a) => (
-            <AchievementCard
-              key={a.id}
-              item={a}
-              onViewCert={(img, title) => setModal({ img, title })}
-              onViewAwardPhoto={(img, caption) => setAwardModal({ img, caption })}
-              onViewNomination={(url, title, downloadName) =>
-                setPdfModal({ url, title, downloadName })
-              }
-            />
-          ))}
-        </motion.div>
+        <div className="relative">
+          <SectionGlassBacklight />
+          <motion.div
+            variants={staggerContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
+            className="relative z-10 grid gap-5 md:grid-cols-2"
+          >
+            {ACHIEVEMENTS.map((a) => (
+              <AchievementCard
+                key={a.id}
+                item={a}
+                onViewCert={(img, title) => setModal({ img, title })}
+                onViewAwardPhoto={(img, caption) => setAwardModal({ img, caption })}
+                onViewNomination={(url, title, downloadName) =>
+                  setPdfModal({ url, title, downloadName })
+                }
+              />
+            ))}
+          </motion.div>
+        </div>
       </div>
 
       {modal && (

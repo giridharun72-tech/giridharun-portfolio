@@ -77,7 +77,7 @@ export default function Hero() {
   };
 
   return (
-    <section ref={heroRef} id="hero" className="relative min-h-[88vh] md:min-h-screen flex items-center">
+    <section ref={heroRef} id="hero" className="relative min-h-[640px] md:min-h-[760px] md:max-h-[960px] flex items-center">
       <div className="mx-auto w-full max-w-6xl px-6 pt-24 pb-16 md:pt-28 md:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
           {/* ─── Left Column: Split-Screen ECE Narrative & CTAs ─── */}
@@ -85,10 +85,8 @@ export default function Hero() {
             {/* Status Pill */}
             <motion.div {...fade(0.08)} className="mb-6">
               <div
-                className={`inline-flex items-center rounded-full border px-3.5 py-1.5 backdrop-blur-md transition-colors ${
-                  isDark
-                    ? 'border-[#F59E0B]/25 bg-[#16171A]/85 text-[#B9BDC3]'
-                    : 'border-[#16171A]/12 bg-white text-[#3F3F46] shadow-xs'
+                className={`real-glass-card inline-flex items-center rounded-full px-3.5 py-1.5 transition-colors ${
+                  isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'
                 }`}
               >
                 <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
@@ -172,10 +170,10 @@ export default function Hero() {
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`min-h-[44px] rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
+                className={`real-glass-card min-h-[44px] rounded-full px-5 py-3 text-[13px] font-medium transition-all duration-300 ${
                   isDark
-                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'border-[#16171A]/15 bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] shadow-xs'
+                    ? 'text-[#B9BDC3] hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
+                    : 'text-[#16171A] hover:text-[#C2410C]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -188,10 +186,10 @@ export default function Hero() {
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`min-h-[44px] rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
+                className={`real-glass-card min-h-[44px] rounded-full px-5 py-3 text-[13px] font-medium transition-all duration-300 ${
                   isDark
-                    ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'border-[#16171A]/15 bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] shadow-xs'
+                    ? 'text-[#B9BDC3] hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
+                    : 'text-[#16171A] hover:text-[#C2410C]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -239,10 +237,10 @@ export default function Hero() {
               className="flex flex-wrap items-center gap-3 text-[12px]"
             >
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 backdrop-blur-sm transition-colors ${
+                className={`real-glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 transition-colors ${
                   isDark
-                    ? 'border-[#F59E0B]/35 bg-[#16171A]/85 text-[#F4F4F5] shadow-[0_0_16px_rgba(217,119,6,0.12)]'
-                    : 'border-[#16171A]/12 bg-white text-[#16171A] shadow-xs'
+                    ? 'text-[#F4F4F5] shadow-[0_0_16px_rgba(217,119,6,0.12)]'
+                    : 'text-[#16171A]'
                 }`}
               >
                 <Trophy className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />

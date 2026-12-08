@@ -119,140 +119,154 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
           <span className="opacity-60">{PERSONAL_INFO.coordinates.split(' ')[0]}</span> ┘
         </div>
 
-        {/* ─── Cockpit Header Navbar ─── */}
-        <header
-          className={`sticky top-0 z-50 w-full rounded-t-2xl md:rounded-t-[28px] lg:rounded-t-[32px] border-b backdrop-blur-md transition-colors duration-400 ${
-            isDark
-              ? 'border-white/[0.08] bg-[#16171A]/90'
-              : 'border-[#16171A]/[0.12] bg-[#F4F4F5]/90'
-          }`}
-        >
-          <div className="mx-auto flex h-14 md:h-16 w-full max-w-6xl items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-3 px-6">
-            
-            {/* Left: Brand Identity */}
-            <div className="flex items-center gap-3 shrink-0 whitespace-nowrap xl:justify-self-start">
-              <a href="#" className="inline-flex h-9 items-center group rounded-md cursor-pointer focus-amber">
-                <span className={`text-[14px] font-bold tracking-tight transition-colors ${isDark ? 'text-zinc-100 group-hover:text-white' : 'text-[#16171A] group-hover:text-[#C2410C]'}`}>
-                  {PERSONAL_INFO.name}
+        {/* ─── Apple iOS Liquid Glass Floating Navbar ─── */}
+        <header className="liquid-glass-nav sticky top-3 z-50 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-5xl rounded-full px-4 sm:px-6 transition-all duration-400">
+          <div className="relative z-10 flex h-13 md:h-14 w-full items-center justify-between xl:grid xl:grid-cols-[1fr_auto_1fr] gap-2 sm:gap-3">
+              {/* Left: Brand Identity */}
+              <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 whitespace-nowrap xl:justify-self-start">
+                <a href="#" className="inline-flex h-9 items-center group rounded-full cursor-pointer focus-amber">
+                  <span className={`text-[13px] sm:text-[14px] font-bold tracking-tight transition-colors ${isDark ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] group-hover:text-[#FBBF24]' : 'text-[#16171A] group-hover:text-[#C2410C]'}`}>
+                    {PERSONAL_INFO.name}
+                  </span>
+                </a>
+                <span className={`hidden xl:inline-block text-[11px] font-mono border-l pl-3 ${isDark ? 'text-zinc-300/80 border-white/20' : 'text-[#3F3F46] border-[#16171A]/20'}`}>
+                  B.E. ECE
                 </span>
-              </a>
-              <span className={`hidden xl:inline-block text-[11px] font-mono border-l pl-3 ${isDark ? 'text-zinc-500 border-white/10' : 'text-[#3F3F46] border-[#16171A]/15'}`}>
-                B.E. ECE
-              </span>
-            </div>
+              </div>
 
-            {/* Center: Floating HUD Navigation */}
-            <nav className={`hidden md:flex h-9 items-center gap-1 rounded-full border px-1 backdrop-blur-md transition-colors xl:justify-self-center ${
-              isDark
-                ? 'border-white/[0.08] bg-white/[0.02]'
-                : 'border-[#16171A]/12 bg-white/80'
-            }`}>
-              {NAV_LINKS.map((link) => {
-                const isActive = activeSection === link.href.replace('/#', '');
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className={`relative whitespace-nowrap rounded-full px-2.5 lg:px-3 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
-                      isActive
-                        ? (isDark ? 'text-zinc-100' : 'text-[#C2410C] font-semibold')
-                        : (isDark ? 'text-zinc-400 hover:text-zinc-200' : 'text-[#3F3F46] hover:text-[#C2410C]')
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.div
-                        layoutId="cockpitActiveNav"
-                        className={`absolute inset-0 rounded-full border ${
-                          isDark
-                            ? 'bg-white/[0.1] border-white/[0.12]'
-                            : 'bg-[#C2410C]/[0.08] border-[#C2410C]/35'
-                        }`}
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                      />
-                    )}
-                    <span className="relative z-10">{link.label}</span>
-                  </a>
-                );
-              })}
-            </nav>
-
-            {/* Right: IST Live Clock -> Download Resume Pill -> Icon-Only Theme Button */}
-            <div className="flex items-center gap-3 shrink-0 xl:justify-self-end">
-              {time && (
-                <div className={`hidden xl:inline-flex h-9 items-center whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-500' : 'text-[#3F3F46]'}`}>
-                  {time}
-                </div>
-              )}
-
-              <a
-                href="/assets/giridharun_resume.pdf"
-                download="Giridharun_S_Resume.pdf"
-                aria-label="Download Resume PDF"
-                className={`hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber cta-lift ${
+              {/* Center: Liquid Glass Navigation Capsule */}
+              <nav
+                aria-label="Primary Navigation"
+                className={`hidden md:flex h-9 items-center gap-0.5 rounded-full border px-1 transition-colors xl:justify-self-center ${
                   isDark
-                    ? 'border-[#F59E0B]/50 bg-[#F59E0B]/10 text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#16171A] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
-                    : 'border-[#C2410C]/65 bg-[#C2410C]/8 text-[#C2410C] hover:bg-[#C2410C] hover:text-white hover:shadow-[0_4px_16px_rgba(194,65,12,0.25)]'
+                    ? 'border-white/14 bg-white/[0.04]'
+                    : 'border-[#16171A]/10 bg-white/45'
                 }`}
               >
-                <Download className="h-3.5 w-3.5 shrink-0" />
-                <span>Resume</span>
-              </a>
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeSection === link.href.replace('/#', '');
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      className={`relative whitespace-nowrap rounded-full px-2.5 lg:px-3 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                        isActive
+                          ? (isDark ? 'text-white font-semibold' : 'text-[#C2410C] font-semibold')
+                          : (isDark ? 'text-zinc-200/80 hover:text-white' : 'text-[#16171A]/80 hover:text-[#C2410C]')
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.div
+                          layoutId="cockpitActiveNav"
+                          className="liquid-glass-pill-active absolute inset-0 rounded-full"
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0 }
+                              : { duration: 0.36, ease: [0.22, 1, 0.36, 1] }
+                          }
+                        />
+                      )}
+                      <span className="relative z-10">{link.label}</span>
+                    </a>
+                  );
+                })}
+              </nav>
 
-              {/* Minimal Icon-Only Theme Toggle at Far Right */}
-              <ThemeToggle />
+              {/* Right: IST Live Clock -> Liquid Specular Resume Pill -> Icon-Only Theme Button */}
+              <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 xl:justify-self-end">
+                {time && (
+                  <div className={`hidden xl:inline-flex h-9 items-center whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-200/80' : 'text-[#3F3F46]'}`}>
+                    {time}
+                  </div>
+                )}
 
-              {/* Mobile Menu Button */}
-              <button
-                type="button"
-                onClick={() => setMobileOpen(!mobileOpen)}
-                className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-600 hover:text-black'}`}
-                aria-label="Toggle Navigation"
-              >
-                <div className="w-5 h-4 flex flex-col justify-between">
-                  <span className={`h-0.5 w-full transition-transform ${isDark ? 'bg-zinc-300' : 'bg-zinc-700'} ${mobileOpen ? 'rotate-45 translate-y-1.5' : ''}`} />
-                  <span className={`h-0.5 w-full transition-opacity ${isDark ? 'bg-zinc-300' : 'bg-zinc-700'} ${mobileOpen ? 'opacity-0' : ''}`} />
-                  <span className={`h-0.5 w-full transition-transform ${isDark ? 'bg-zinc-300' : 'bg-zinc-700'} ${mobileOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-                </div>
-              </button>
-            </div>
+                <a
+                  href="/assets/giridharun_resume.pdf"
+                  download="Giridharun_S_Resume.pdf"
+                  aria-label="Download Resume PDF"
+                  className={`hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber cta-lift ${
+                    isDark
+                      ? 'border-[#F59E0B]/60 bg-[#F59E0B]/16 text-[#FBBF24] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_4px_14px_rgba(245,158,11,0.18)] hover:bg-[#F59E0B] hover:text-[#16171A] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_0_24px_rgba(245,158,11,0.34)]'
+                      : 'border-[#C2410C]/65 bg-[#C2410C]/10 text-[#C2410C] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] hover:bg-[#C2410C] hover:text-white hover:shadow-[0_4px_16px_rgba(194,65,12,0.28)]'
+                  }`}
+                >
+                  <Download className="h-3.5 w-3.5 shrink-0" />
+                  <span>Resume</span>
+                </a>
+
+                {/* Minimal Icon-Only Theme Toggle at Far Right */}
+                <ThemeToggle />
+
+                {/* Mobile Menu Button */}
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(!mobileOpen)}
+                  className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                    isDark
+                      ? 'border-white/22 bg-white/[0.08] text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] hover:text-white hover:bg-white/[0.14]'
+                      : 'border-white/75 bg-white/70 text-zinc-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] hover:text-[#C2410C]'
+                  }`}
+                  aria-label="Toggle Navigation"
+                  aria-expanded={mobileOpen}
+                >
+                  <div className="w-4 h-3.5 flex flex-col justify-between">
+                    <span className={`h-0.5 w-full transition-transform ${isDark ? 'bg-zinc-200' : 'bg-zinc-700'} ${mobileOpen ? 'rotate-45 translate-y-[6px]' : ''}`} />
+                    <span className={`h-0.5 w-full transition-opacity ${isDark ? 'bg-zinc-200' : 'bg-zinc-700'} ${mobileOpen ? 'opacity-0' : ''}`} />
+                    <span className={`h-0.5 w-full transition-transform ${isDark ? 'bg-zinc-200' : 'bg-zinc-700'} ${mobileOpen ? '-rotate-45 -translate-y-[6px]' : ''}`} />
+                  </div>
+                </button>
+              </div>
           </div>
 
-          {/* Mobile Drawer */}
+          {/* Floating Liquid Glass Mobile Drawer */}
           {mobileOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className={`md:hidden border-t px-6 py-4 backdrop-blur-2xl ${
-                isDark
-                  ? 'border-white/10 bg-[#09090B]/95 text-zinc-300'
-                  : 'border-[#16171A]/12 bg-[#F4F4F5]/95 text-[#16171A]'
+              initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className={`liquid-glass-nav md:hidden absolute left-0 right-0 top-full mt-2.5 rounded-3xl px-5 py-4 ${
+                isDark ? 'text-zinc-200' : 'text-[#16171A]'
               }`}
             >
-              <div className="flex flex-col gap-2">
-                {NAV_LINKS.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`py-2 text-[14px] font-medium cursor-pointer focus-amber rounded-md ${isDark ? 'hover:text-white' : 'hover:text-[#C2410C]'}`}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-                <div className={`mt-2 flex items-center gap-3 border-t pt-3 ${isDark ? 'border-white/10' : 'border-[#16171A]/12'}`}>
+              <div className="relative z-10 flex flex-col gap-1.5">
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeSection === link.href.replace('/#', '');
+                  return (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`rounded-full px-3.5 py-2 text-[14px] font-medium cursor-pointer focus-amber transition-colors ${
+                        isActive
+                          ? `liquid-glass-pill-active ${isDark ? 'text-white' : 'text-[#C2410C]'} font-semibold`
+                          : isDark
+                          ? 'hover:text-white hover:bg-white/[0.06]'
+                          : 'hover:text-[#C2410C] hover:bg-black/[0.04]'
+                      }`}
+                    >
+                      {link.label}
+                    </a>
+                  );
+                })}
+                <div className={`mt-2 flex items-center justify-between gap-3 border-t pt-3 ${isDark ? 'border-white/15' : 'border-[#16171A]/12'}`}>
                   <a
                     href="/assets/giridharun_resume.pdf"
                     download="Giridharun_S_Resume.pdf"
                     onClick={() => setMobileOpen(false)}
                     className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                       isDark
-                        ? 'border-[#F59E0B]/60 bg-[#F59E0B]/10 text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#16171A]'
+                        ? 'border-[#F59E0B]/60 bg-[#F59E0B]/16 text-[#FBBF24] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[#F59E0B] hover:text-[#16171A]'
                         : 'border-[#C2410C]/70 bg-[#C2410C]/10 text-[#C2410C] hover:bg-[#C2410C] hover:text-white'
                     }`}
                   >
                     <Download className="h-4 w-4 shrink-0" />
                     <span>Resume</span>
                   </a>
+                  {time && (
+                    <span className={`font-mono text-[11px] ${isDark ? 'text-zinc-300/80' : 'text-[#3F3F46]'}`}>
+                      {time}
+                    </span>
+                  )}
                 </div>
               </div>
             </motion.div>

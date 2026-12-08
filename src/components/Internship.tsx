@@ -4,6 +4,7 @@ import { Briefcase, CheckCircle, FileText, Play } from 'lucide-react';
 import { INTERNSHIP } from '../data/portfolioData';
 import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
+import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import { GithubIcon } from './common/Icons';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
@@ -31,13 +32,13 @@ export default function Internship() {
           </p>
         </div>
 
-        <TiltCard className={`p-6 md:p-8 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
+        <div className="relative">
+          <SectionGlassBacklight />
+          <TiltCard className={`relative z-10 p-6 md:p-8 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
           <div className="flex items-start gap-4">
             <div
-              className={`shrink-0 mt-0.5 h-10 w-10 rounded-lg border flex items-center justify-center transition-colors ${
-                isDark
-                  ? 'bg-white/[0.04] border-white/[0.06] text-zinc-400'
-                  : 'bg-black/[0.04] border-black/[0.08] text-zinc-600'
+              className={`real-glass-recessed shrink-0 mt-0.5 h-10 w-10 rounded-lg flex items-center justify-center transition-colors ${
+                isDark ? 'text-zinc-300' : 'text-zinc-700'
               }`}
               style={{ transform: 'translateZ(20px)' }}
             >
@@ -90,10 +91,8 @@ export default function Internship() {
                 {INTERNSHIP.recognitions.map((r) => (
                   <span
                     key={r}
-                    className={`text-[11px] rounded px-2 py-0.5 border transition-colors ${
-                      isDark
-                        ? 'text-zinc-400 bg-white/[0.04] border-white/[0.06]'
-                        : 'text-zinc-700 bg-black/[0.04] border-black/[0.08]'
+                    className={`real-glass-recessed text-[11px] rounded px-2.5 py-0.5 transition-colors ${
+                      isDark ? 'text-zinc-300' : 'text-zinc-800'
                     }`}
                   >
                     {r}
@@ -147,10 +146,10 @@ export default function Internship() {
                       <motion.div
                         key={repo.label}
                         variants={staggerItemVariants}
-                        className={`rounded-xl border p-4 flex flex-col justify-between gap-3 transition-all duration-200 ${
+                        className={`real-glass-recessed rounded-xl p-4 flex flex-col justify-between gap-3 transition-all duration-200 ${
                           isDark
-                            ? 'bg-[#09090B]/60 border-white/10 hover:border-[#F59E0B]/70 hover:bg-[#09090B]/80 hover:shadow-[0_10px_28px_rgba(245,158,11,0.08)]'
-                            : 'bg-[#FAFAFB] border-[#16171A]/12 hover:border-[#C2410C]/70 hover:bg-white shadow-xs hover:shadow-[0_10px_24px_rgba(194,65,12,0.08)]'
+                            ? 'hover:border-[#E3101E]/55 hover:bg-white/[0.08] hover:shadow-[0_10px_28px_rgba(245,158,11,0.08)]'
+                            : 'hover:border-[#C2410C]/70 hover:bg-black/[0.06]'
                         }`}
                       >
                         {/* Header: Bold task label on left, subtle C++ badge on right */}
@@ -165,10 +164,8 @@ export default function Internship() {
                             </h4>
                             {repo.language && (
                               <span
-                                className={`shrink-0 font-mono text-[10px] px-2 py-0.5 rounded border ${
-                                  isDark
-                                    ? 'border-white/10 bg-white/[0.04] text-zinc-400'
-                                    : 'border-black/10 bg-black/[0.03] text-zinc-600'
+                                className={`real-glass-recessed shrink-0 font-mono text-[10px] px-2 py-0.5 rounded ${
+                                  isDark ? 'text-zinc-300' : 'text-zinc-700'
                                 }`}
                               >
                                 {repo.language}
@@ -188,10 +185,10 @@ export default function Internship() {
                             href={repo.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                            className={`real-glass-recessed inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                               isDark
-                                ? 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-white/30 hover:bg-white/[0.08] hover:text-white'
-                                : 'border-black/10 bg-black/[0.03] text-zinc-800 hover:border-black/30 hover:bg-black/[0.06] hover:text-black'
+                                ? 'text-zinc-300 hover:border-white/30 hover:bg-white/[0.09] hover:text-white'
+                                : 'text-zinc-800 hover:border-black/30 hover:bg-black/[0.06] hover:text-black'
                             }`}
                           >
                             <GithubIcon className="h-3.5 w-3.5 shrink-0" />
@@ -222,6 +219,7 @@ export default function Internship() {
             </div>
           </div>
         </TiltCard>
+        </div>
       </div>
 
       <CertificateModal

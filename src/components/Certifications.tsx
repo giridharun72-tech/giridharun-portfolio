@@ -5,6 +5,7 @@ import { CERTIFICATIONS } from '../data/portfolioData';
 import type { Certification } from '../types';
 import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
+import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
@@ -29,10 +30,8 @@ function CertCard({
       <TiltCard className={`p-6 h-full flex flex-col justify-between ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
         <div className="flex items-start gap-4">
           <div
-            className={`shrink-0 mt-0.5 h-10 w-10 rounded-lg border flex items-center justify-center transition-colors ${
-              isDark
-                ? 'bg-white/[0.04] border-white/[0.06] text-zinc-400'
-                : 'bg-black/[0.04] border-black/[0.08] text-zinc-700'
+            className={`real-glass-recessed shrink-0 mt-0.5 h-10 w-10 rounded-lg flex items-center justify-center transition-colors ${
+              isDark ? 'text-zinc-300' : 'text-zinc-700'
             }`}
             style={{ transform: 'translateZ(20px)' }}
           >
@@ -75,10 +74,8 @@ function CertCard({
                 {cert.breakdown.map((b, i) => (
                   <div
                     key={i}
-                    className={`text-[12px] rounded-lg border px-3 py-1.5 transition-colors ${
-                      isDark
-                        ? 'border-white/[0.05] text-zinc-400'
-                        : 'border-black/[0.07] text-zinc-600 bg-black/[0.02]'
+                    className={`real-glass-recessed text-[12px] rounded-lg px-3 py-1.5 transition-colors ${
+                      isDark ? 'text-zinc-300' : 'text-zinc-700'
                     }`}
                   >
                     <span className="text-zinc-500 mr-1.5">{b.label}:</span>
@@ -160,21 +157,24 @@ export default function Certifications() {
           </p>
         </div>
 
-        <motion.div
-          variants={staggerContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
-          className="grid gap-5 md:grid-cols-2"
-        >
-          {CERTIFICATIONS.map((c) => (
-            <CertCard
-              key={c.id}
-              cert={c}
-              onView={(data) => setModal(data)}
-            />
-          ))}
-        </motion.div>
+        <div className="relative">
+          <SectionGlassBacklight />
+          <motion.div
+            variants={staggerContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
+            className="relative z-10 grid gap-5 md:grid-cols-2"
+          >
+            {CERTIFICATIONS.map((c) => (
+              <CertCard
+                key={c.id}
+                cert={c}
+                onView={(data) => setModal(data)}
+              />
+            ))}
+          </motion.div>
+        </div>
       </div>
 
       {modal && (

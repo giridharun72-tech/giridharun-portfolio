@@ -3,6 +3,7 @@ import { GraduationCap } from 'lucide-react';
 import { ACADEMICS } from '../data/portfolioData';
 import TiltCard from './common/TiltCard';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
+import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import { useTheme } from '../context/ThemeContext';
 
 export default function Academics() {
@@ -27,22 +28,22 @@ export default function Academics() {
           </p>
         </div>
 
-        <motion.div
-          variants={staggerContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
-          className="space-y-5"
-        >
-          {ACADEMICS.map((rec, idx) => (
-            <motion.div key={idx} variants={staggerItemVariants}>
+        <div className="relative">
+          <SectionGlassBacklight />
+          <motion.div
+            variants={staggerContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
+            className="relative z-10 space-y-5"
+          >
+            {ACADEMICS.map((rec, idx) => (
+              <motion.div key={idx} variants={staggerItemVariants}>
               <TiltCard className={`p-6 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
                 <div className="flex items-start gap-4">
                   <div
-                    className={`shrink-0 mt-0.5 h-10 w-10 rounded-lg border flex items-center justify-center transition-colors ${
-                      isDark
-                        ? 'bg-white/[0.04] border-white/[0.06] text-zinc-400'
-                        : 'bg-black/[0.04] border-black/[0.08] text-zinc-700'
+                    className={`real-glass-recessed shrink-0 mt-0.5 h-10 w-10 rounded-lg flex items-center justify-center transition-colors ${
+                      isDark ? 'text-zinc-300' : 'text-zinc-700'
                     }`}
                     style={{ transform: 'translateZ(20px)' }}
                   >
@@ -74,14 +75,14 @@ export default function Academics() {
                       {rec.scores.map((s, si) => (
                         <div
                           key={si}
-                          className={`text-[12px] rounded-lg border px-3 py-1.5 transition-colors ${
+                          className={`real-glass-recessed text-[12px] rounded-lg px-3 py-1.5 transition-colors ${
                             s.highlight
                               ? isDark
-                                ? 'border-white/[0.14] bg-white/[0.05] text-zinc-200'
-                                : 'border-black/[0.14] bg-black/[0.05] text-zinc-950 font-semibold'
+                                ? 'border-[#E3101E]/45 text-zinc-100'
+                                : 'border-[#C2410C]/40 text-zinc-950 font-semibold'
                               : isDark
-                              ? 'border-white/[0.05] text-zinc-400'
-                              : 'border-black/[0.06] text-zinc-600'
+                              ? 'text-zinc-300'
+                              : 'text-zinc-700'
                           }`}
                         >
                           <span className="text-zinc-500 mr-1.5">{s.label}:</span>
@@ -110,7 +111,8 @@ export default function Academics() {
               </TiltCard>
             </motion.div>
           ))}
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </SectionTransition>
   );

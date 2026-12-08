@@ -52,10 +52,8 @@ export default function HireMeCta() {
       >
         {/* Top Availability Status Pill */}
         <div
-          className={`inline-flex items-center rounded-full px-4 py-1.5 mb-7 backdrop-blur-md ${
-            isDark
-              ? 'bg-[#16171A]/70 text-[#B9BDC3] ring-1 ring-[#F59E0B]/30'
-              : 'bg-white text-[#3F3F46] ring-1 ring-[#16171A]/12 shadow-xs'
+          className={`real-glass-card inline-flex items-center rounded-full px-4 py-1.5 mb-7 ${
+            isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'
           }`}
         >
           <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.14em] uppercase">
@@ -109,18 +107,18 @@ export default function HireMeCta() {
             </MagneticButton>
           </div>
 
-          {/* Secondary Borderless Glass Pill: Copy Email */}
+          {/* Secondary Glass Pill: Copy Email */}
           <button
             type="button"
             onClick={handleCopyEmail}
-            className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-medium backdrop-blur-md transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+            className={`real-glass-card inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[13px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
               copied
                 ? isDark
-                  ? 'bg-[#F59E0B]/15 text-[#FBBF24] ring-1 ring-[#FBBF24]/70 shadow-[0_0_24px_rgba(245,158,11,0.3)]'
-                  : 'bg-[#C2410C]/10 text-[#C2410C] ring-1 ring-[#C2410C]/70'
+                  ? '!border-[#E3101E]/65 text-[#FBBF24] shadow-[0_0_24px_rgba(227,16,30,0.28)]'
+                  : '!border-[#C2410C]/70 text-[#C2410C]'
                 : isDark
-                ? 'bg-white/[0.04] text-[#B9BDC3] ring-1 ring-white/10 hover:bg-white/[0.07] hover:text-[#F4F4F5] hover:ring-[#F59E0B]/70 hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
-                : 'bg-white text-[#16171A] ring-1 ring-[#16171A]/12 hover:text-[#C2410C] hover:ring-[#C2410C] shadow-xs'
+                ? 'text-[#B9BDC3] hover:text-[#F4F4F5] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
+                : 'text-[#16171A] hover:text-[#C2410C]'
             }`}
           >
             {copied ? (
@@ -136,14 +134,14 @@ export default function HireMeCta() {
             )}
           </button>
 
-          {/* Secondary Borderless Glass Pill: Download Resume */}
+          {/* Secondary Glass Pill: Download Resume */}
           <MagneticButton
             href="/assets/giridharun_resume.pdf"
             download="Giridharun_S_Resume.pdf"
-            className={`rounded-full px-5 py-3.5 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
+            className={`real-glass-card rounded-full px-5 py-3.5 text-[13px] font-medium transition-all duration-300 ${
               isDark
-                ? 'bg-white/[0.04] text-[#B9BDC3] ring-1 ring-white/10 hover:bg-white/[0.07] hover:text-[#F4F4F5] hover:ring-[#F59E0B]/70 hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
-                : 'bg-white text-[#16171A] ring-1 ring-[#16171A]/12 hover:text-[#C2410C] hover:ring-[#C2410C] shadow-xs'
+                ? 'text-[#B9BDC3] hover:text-[#F4F4F5] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
+                : 'text-[#16171A] hover:text-[#C2410C]'
             }`}
           >
             <span className="flex items-center gap-2">

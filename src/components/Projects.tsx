@@ -6,6 +6,7 @@ import { PROJECTS } from '../data/portfolioData';
 import type { Project } from '../types';
 import TiltCard from './common/TiltCard';
 import ProjectModal from './common/ProjectModal';
+import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
@@ -33,10 +34,8 @@ function ProjectCard({
           {/* Badge & Quick Links */}
           <div className="flex items-start justify-between gap-3 mb-4" style={{ transform: 'translateZ(20px)' }}>
             <span
-              className={`inline-block text-[11px] font-medium rounded-md px-2.5 py-1 leading-tight border transition-colors ${
-                isDark
-                  ? 'text-zinc-400 bg-white/[0.04] border-white/[0.06]'
-                  : 'text-zinc-700 bg-black/[0.04] border-black/[0.08]'
+              className={`real-glass-recessed inline-block text-[11px] font-medium rounded-md px-2.5 py-1 leading-tight transition-colors ${
+                isDark ? 'text-zinc-300' : 'text-zinc-800'
               }`}
             >
               {project.badge}
@@ -109,10 +108,10 @@ function ProjectCard({
             {project.stack.map((tech) => (
               <span
                 key={tech}
-                className={`text-[11px] rounded px-2 py-0.5 border transition-colors ${
+                className={`real-glass-recessed text-[11px] rounded px-2 py-0.5 transition-colors ${
                   isDark
-                    ? 'text-zinc-400 bg-white/[0.04] border-white/[0.06]'
-                    : 'text-zinc-700 bg-black/[0.04] border-black/[0.08]'
+                    ? 'text-zinc-300 group-hover:border-white/20'
+                    : 'text-zinc-800 group-hover:border-black/20'
                 }`}
               >
                 {tech}
@@ -191,11 +190,11 @@ export default function Projects() {
               className={`text-[12px] font-medium rounded-lg px-3.5 py-1.5 border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                 active === cat
                   ? isDark
-                    ? 'bg-[#F59E0B]/15 text-[#FBBF24] border-[#F59E0B]/45 hover:bg-[#F59E0B] hover:text-[#16171A] shadow-sm'
+                    ? 'real-glass-recessed-active text-white font-semibold'
                     : 'bg-[#C2410C] text-white border-[#C2410C] hover:bg-[#9A3412] shadow-xs'
                   : isDark
-                  ? 'text-zinc-300 border-white/10 hover:border-[#F59E0B]/55 hover:text-white'
-                  : 'text-[#3F3F46] bg-white border-[#16171A]/12 hover:border-[#C2410C] hover:text-[#C2410C]'
+                  ? 'real-glass-recessed text-zinc-300 hover:border-[#E3101E]/55 hover:text-white'
+                  : 'real-glass-card text-[#3F3F46] hover:border-[#C2410C] hover:text-[#C2410C]'
               }`}
             >
               {cat}
@@ -204,18 +203,21 @@ export default function Projects() {
         </div>
 
         {/* Grid with Staggered Reveal */}
-        <motion.div
-          key={active}
-          variants={staggerContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
-          className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {filtered.map((p) => (
-            <ProjectCard key={p.id} project={p} onSelect={setSelectedProject} />
-          ))}
-        </motion.div>
+        <div className="relative">
+          <SectionGlassBacklight />
+          <motion.div
+            key={active}
+            variants={staggerContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
+            className="relative z-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+          >
+            {filtered.map((p) => (
+              <ProjectCard key={p.id} project={p} onSelect={setSelectedProject} />
+            ))}
+          </motion.div>
+        </div>
       </div>
 
       {/* Interactive Project Detail Modal */}

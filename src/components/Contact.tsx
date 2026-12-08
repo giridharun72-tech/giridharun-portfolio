@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Mail, Phone, Copy, Check, ExternalLink, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon } from './common/Icons';
 import SectionTransition from './common/SectionTransition';
 import TiltCard from './common/TiltCard';
+import { DEFAULT_GLASS_VARS, handleGlassPointerMove } from './common/glassPrimitives';
+import { RealGlassLayers, SectionGlassBacklight } from './common/ModalHudOverlay';
 import { useTheme } from '../context/ThemeContext';
 
 function CopyField({
@@ -19,6 +22,8 @@ function CopyField({
 }) {
   const [copied, setCopied] = useState(false);
   const { isDark } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
+  const fieldRef = useRef<HTMLDivElement>(null);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(value).then(() => {
@@ -29,14 +34,14 @@ function CopyField({
 
   return (
     <div
-      className={`flex items-center gap-3 rounded-xl border px-4 py-3.5 transition-colors ${
-        isDark
-          ? 'border-white/[0.08] bg-[#111113]/80'
-          : 'border-[#16171A]/[0.12] bg-white shadow-xs'
-      }`}
+      ref={fieldRef}
+      style={DEFAULT_GLASS_VARS}
+      onMouseMove={(e) => handleGlassPointerMove(e, fieldRef, prefersReducedMotion)}
+      className="real-glass-card relative overflow-hidden flex items-center gap-3 rounded-xl px-4 py-3.5 transition-colors"
     >
-      <Icon className="h-4 w-4 text-[var(--text-muted)] shrink-0" />
-      <div className="flex-1 min-w-0">
+      <RealGlassLayers />
+      <Icon className="relative z-10 h-4 w-4 text-[var(--text-muted)] shrink-0" />
+      <div className="relative z-10 flex-1 min-w-0">
         <span className="text-[11px] text-[var(--text-muted)] block">{label}</span>
         <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-200' : 'text-[#16171A] font-medium'}`}>
           {value}
@@ -45,14 +50,14 @@ function CopyField({
       <button
         type="button"
         onClick={handleCopy}
-        className={`shrink-0 inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[11px] font-mono transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+        className={`relative z-10 shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-mono transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
           copied
             ? isDark
-              ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]'
-              : 'border-[#C2410C]/45 bg-[#C2410C]/10 text-[#C2410C]'
+              ? 'real-glass-recessed-active text-white'
+              : 'border border-[#C2410C]/45 bg-[#C2410C]/10 text-[#C2410C]'
             : isDark
-            ? 'border-white/10 bg-white/[0.03] text-zinc-400 hover:border-[#F59E0B]/60 hover:text-zinc-100'
-            : 'border-[#16171A]/12 bg-[#FAFAFB] text-[#3F3F46] hover:border-[#C2410C] hover:text-[#C2410C]'
+            ? 'real-glass-recessed text-zinc-300 hover:border-[#E3101E]/60 hover:text-white'
+            : 'real-glass-recessed text-[#3F3F46] hover:border-[#C2410C] hover:text-[#C2410C]'
         }`}
         aria-label={`Copy ${label}`}
       >
@@ -69,6 +74,43 @@ function CopyField({
         )}
       </button>
     </div>
+  );
+}
+
+function SocialGlassLink({
+  href,
+  label,
+  icon,
+}: {
+  href: string;
+  label: string;
+  icon?: React.ReactNode;
+}) {
+  const { isDark } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
+  const linkRef = useRef<HTMLAnchorElement>(null);
+
+  return (
+    <a
+      ref={linkRef}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={DEFAULT_GLASS_VARS}
+      onMouseMove={(e) => handleGlassPointerMove(e, linkRef, prefersReducedMotion)}
+      className={`real-glass-card relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-[13px] transition-all duration-200 focus-amber ${
+        isDark
+          ? 'text-zinc-200 hover:text-white'
+          : 'text-[#16171A] hover:text-[#C2410C] font-medium'
+      }`}
+    >
+      <RealGlassLayers />
+      <span className="relative z-10 inline-flex items-center gap-2">
+        {icon}
+        <span>{label}</span>
+        <ExternalLink className="h-3 w-3 text-[var(--text-muted)] shrink-0" />
+      </span>
+    </a>
   );
 }
 
@@ -143,7 +185,9 @@ export default function Contact() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="relative">
+          <SectionGlassBacklight />
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Column: Direct Contact Cards & Links */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-4 h-full">
             <div className="space-y-4">
@@ -152,52 +196,23 @@ export default function Contact() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <a
+              <SocialGlassLink
                 href={PERSONAL_INFO.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 focus-amber ${
-                  isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                    : 'border-[#16171A]/[0.12] bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] font-medium shadow-xs'
-                }`}
-              >
-                <GithubIcon className="h-4 w-4 shrink-0" />
-                <span>GitHub</span>
-                <ExternalLink className="h-3 w-3 text-[var(--text-muted)] shrink-0" />
-              </a>
-              <a
+                label="GitHub"
+                icon={<GithubIcon className="h-4 w-4 shrink-0" />}
+              />
+              <SocialGlassLink
                 href={PERSONAL_INFO.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 focus-amber ${
-                  isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                    : 'border-[#16171A]/[0.12] bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] font-medium shadow-xs'
-                }`}
-              >
-                {/* LinkedIn icon — inline SVG (lucide-react version has no Linkedin export) */}
-                <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                  <rect x="2" y="9" width="4" height="12"/>
-                  <circle cx="4" cy="4" r="2"/>
-                </svg>
-                <span>LinkedIn</span>
-                <ExternalLink className="h-3 w-3 text-[var(--text-muted)] shrink-0" />
-              </a>
-              <a
-                href={PERSONAL_INFO.iotHub}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-2 rounded-xl border px-4 py-3.5 text-[13px] transition-all duration-200 focus-amber ${
-                  isDark
-                    ? 'border-white/[0.08] bg-[#111113]/80 text-zinc-300 hover:border-[#F59E0B]/70 hover:text-white'
-                    : 'border-[#16171A]/[0.12] bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] font-medium shadow-xs'
-                }`}
-              >
-                <span>IoT Hub</span>
-                <ExternalLink className="h-3 w-3 text-[var(--text-muted)] shrink-0" />
-              </a>
+                label="LinkedIn"
+                icon={
+                  <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                }
+              />
+              <SocialGlassLink href={PERSONAL_INFO.iotHub} label="IoT Hub" />
             </div>
           </div>
 
@@ -241,10 +256,10 @@ export default function Contact() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
+                      className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
-                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                          : 'border-[#16171A]/15 bg-[#FAFAFB] text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
+                          ? 'text-zinc-100 placeholder:text-zinc-500 focus:border-[#E3101E]/65 focus:ring-1 focus:ring-[#E3101E]/30'
+                          : 'text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
                       }`}
                     />
                   </div>
@@ -265,10 +280,10 @@ export default function Contact() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
+                      className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
-                          ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                          : 'border-[#16171A]/15 bg-[#FAFAFB] text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
+                          ? 'text-zinc-100 placeholder:text-zinc-500 focus:border-[#E3101E]/65 focus:ring-1 focus:ring-[#E3101E]/30'
+                          : 'text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
                       }`}
                     />
                   </div>
@@ -291,10 +306,10 @@ export default function Contact() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share a project idea, internship opportunity, or hardware question..."
-                    className={`w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none resize-none transition-colors ${
+                    className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none resize-none transition-colors ${
                       isDark
-                        ? 'border-white/10 bg-[#09090B]/90 text-zinc-100 placeholder:text-zinc-600 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                        : 'border-[#16171A]/15 bg-[#FAFAFB] text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
+                        ? 'text-zinc-100 placeholder:text-zinc-500 focus:border-[#E3101E]/65 focus:ring-1 focus:ring-[#E3101E]/30'
+                        : 'text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
                     }`}
                   />
                 </div>
@@ -367,6 +382,7 @@ export default function Contact() {
               </form>
             </TiltCard>
           </div>
+        </div>
         </div>
       </div>
     </SectionTransition>

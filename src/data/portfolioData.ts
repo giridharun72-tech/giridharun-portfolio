@@ -2,6 +2,8 @@ import type { Project, Achievement, AcademicRecord, InternshipRecord, Certificat
 
 export const PERSONAL_INFO = {
   name: 'Giridharun S',
+  regNo: '927625BEC076',
+  languages: ['English', 'Tamil'],
   headline: 'B.E. Electronics & Communication Engineering | Embedded Systems, IoT & Full-Stack Developer',
   location: 'Karur, Tamil Nadu, India',
   coordinates: '10° 57′ 36″ N  78° 04′ 51″ E',
@@ -868,6 +870,7 @@ export const ACADEMICS: AcademicRecord[] = [
       { label: 'Cumulative CGPA', value: '8.18 CGPA', highlight: true },
     ],
     details: [
+      'Register No.: 927625BEC076 · Bilingual Proficiency: English & Tamil',
       'Affiliated to Anna University, Chennai | Accredited by NAAC with A Grade and NBA',
       'Specializing in Embedded Microcontrollers, Analog Electronics, Signal Processing, and IoT Systems',
       'Active participant in technical symposiums, hackathons, and departmental initiatives',

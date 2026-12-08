@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import TiltCard from './common/TiltCard';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
+import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import { useTheme } from '../context/ThemeContext';
 
 const pillContainerVariants = {
@@ -45,13 +46,15 @@ export default function Skills() {
           </p>
         </div>
 
-        <motion.div
-          variants={staggerContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_CONFIG}
-          className="grid gap-5 md:grid-cols-2"
-        >
+        <div className="relative">
+          <SectionGlassBacklight />
+          <motion.div
+            variants={staggerContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_CONFIG}
+            className="relative z-10 grid gap-5 md:grid-cols-2"
+          >
           {SKILL_CATEGORIES.map((cat, idx) => (
             <motion.div
               key={idx}
@@ -85,10 +88,10 @@ export default function Skills() {
                     <motion.span
                       key={s.name}
                       variants={pillItemVariants}
-                      className={`text-[11px] rounded px-2.5 py-1 select-none cursor-default border transition-colors ${
+                      className={`real-glass-recessed text-[11px] rounded px-2.5 py-1 select-none cursor-default transition-colors ${
                         isDark
-                          ? 'text-zinc-300 bg-white/[0.04] border-white/[0.06] hover:border-[#F59E0B]/50 hover:text-[#FBBF24]'
-                          : 'text-[#16171A] bg-[#FAFAFB] border-[#16171A]/12 hover:border-[#C2410C] hover:text-[#C2410C] font-medium'
+                          ? 'text-zinc-200 hover:border-[#E3101E]/60 hover:text-white'
+                          : 'text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] font-medium'
                       }`}
                     >
                       {s.name}
@@ -98,7 +101,8 @@ export default function Skills() {
               </TiltCard>
             </motion.div>
           ))}
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </SectionTransition>
   );

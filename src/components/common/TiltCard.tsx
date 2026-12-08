@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import type { ReactNode, MouseEvent } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, useReducedMotion } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
+import { DEFAULT_GLASS_VARS, handleGlassPointerMove } from './glassPrimitives';
+import { RealGlassLayers } from './ModalHudOverlay';
 
 interface TiltCardProps {
   children: ReactNode;
@@ -53,6 +55,7 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
 
     mouseX.set(currentX);
     mouseY.set(currentY);
+    handleGlassPointerMove(e, cardRef, prefersReducedMotion);
   };
 
   const handleMouseLeave = () => {
@@ -76,23 +79,26 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
         onClick={onClick}
         style={
           prefersReducedMotion
-            ? undefined
+            ? DEFAULT_GLASS_VARS
             : {
+                ...DEFAULT_GLASS_VARS,
                 rotateX,
                 rotateY,
                 transformStyle: 'preserve-3d',
               }
         }
-        className={`relative group rounded-xl border transition-all duration-300 select-none ${
+        className={`relative group rounded-xl transition-all duration-300 select-none ${
           onClick ? 'cursor-pointer' : 'cursor-default'
         } ${
           isDark
-            ? 'border-white/[0.08] bg-[#111113]/85 hover:border-[#F59E0B]/65 hover:shadow-[0_12px_32px_rgba(245,158,11,0.1)]'
-            : 'border-[#16171A]/[0.12] bg-white shadow-[0_4px_25px_rgba(22,23,26,0.04)] hover:border-[#C2410C]/65 hover:shadow-[0_10px_28px_rgba(194,65,12,0.08)]'
+            ? 'hover:shadow-[0_14px_36px_rgba(245,158,11,0.12)]'
+            : 'hover:shadow-[0_12px_30px_rgba(194,65,12,0.1)]'
         } ${className}`}
       >
-        {/* Inner backdrop blur layer kept separate from preserve-3d tilt plane so child pointer hit-testing stays crisp */}
-        <div className="pointer-events-none absolute inset-0 rounded-xl backdrop-blur-md" />
+        {/* Outer Real Glass optical shell kept separate from preserve-3d plane for crisp 3D child hit-testing */}
+        <div className="real-glass-card pointer-events-none absolute inset-0 rounded-xl overflow-hidden transition-[border-color] duration-300 group-hover:border-[#F59E0B]/55">
+          <RealGlassLayers />
+        </div>
         {/* Spotlight overlay inside card */}
         <motion.div
           className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"

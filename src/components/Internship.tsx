@@ -23,22 +23,22 @@ export default function Internship() {
             <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">INDUSTRY EXPERIENCE</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-[#16171A]'
+            isDark ? 'text-white' : 'text-[#111827]'
           }`}>
             Experience
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
             Professional internship experience in IoT engineering and embedded systems.
           </p>
         </div>
 
         <div className="relative">
           <SectionGlassBacklight />
-          <TiltCard className={`relative z-10 p-6 md:p-8 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
+          <TiltCard className={`relative z-10 p-6 md:p-8 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#DC2626]/70'}`}>
           <div className="flex items-start gap-4">
             <div
               className={`real-glass-recessed shrink-0 mt-0.5 h-10 w-10 rounded-lg flex items-center justify-center transition-colors ${
-                isDark ? 'text-zinc-300' : 'text-zinc-700'
+                isDark ? 'text-zinc-200' : 'text-[#111827]'
               }`}
               style={{ transform: 'translateZ(20px)' }}
             >
@@ -47,7 +47,7 @@ export default function Internship() {
             <div className="flex-1 min-w-0">
               <h3
                 className={`text-[17px] font-semibold mb-1 transition-colors ${
-                  isDark ? 'text-zinc-100' : 'text-zinc-950'
+                  isDark ? 'text-zinc-100' : 'text-[#111827]'
                 }`}
                 style={{ transform: 'translateZ(24px)' }}
               >
@@ -55,21 +55,21 @@ export default function Internship() {
               </h3>
               <p
                 className={`text-[14px] mb-1 font-medium transition-colors ${
-                  isDark ? 'text-zinc-400' : 'text-zinc-700'
+                  isDark ? 'text-zinc-300' : 'text-[#374151]'
                 }`}
                 style={{ transform: 'translateZ(18px)' }}
               >
                 {INTERNSHIP.organization}
               </p>
-              <p className="text-[13px] text-zinc-500 mb-4">
+              <p className={`text-[13px] mb-4 ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>
                 {INTERNSHIP.location} · <span className="font-mono">{INTERNSHIP.period}</span>
               </p>
 
               {/* Meta */}
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4 text-[13px]" style={{ transform: 'translateZ(16px)' }}>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-zinc-500">Intern ID:</span>
-                  <span className={`font-mono font-medium ${isDark ? 'text-zinc-300' : 'text-zinc-800'}`}>
+                  <span className={isDark ? 'text-zinc-400' : 'text-[#374151]'}>Intern ID:</span>
+                  <span className={`font-mono font-medium ${isDark ? 'text-zinc-200' : 'text-[#111827]'}`}>
                     {INTERNSHIP.internId}
                   </span>
                 </div>
@@ -78,10 +78,10 @@ export default function Internship() {
                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${
                     isDark
                       ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FBBF24]'
-                      : 'border-[#C2410C]/35 bg-[#C2410C]/10 text-[#C2410C]'
+                      : 'border-[#DC2626]/35 bg-[#DC2626]/10 text-[#DC2626]'
                   }`}
                 >
-                  <CheckCircle className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />
+                  <CheckCircle className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'}`} />
                   <span>{INTERNSHIP.status}</span>
                 </div>
               </div>
@@ -92,7 +92,7 @@ export default function Internship() {
                   <span
                     key={r}
                     className={`real-glass-recessed text-[11px] rounded px-2.5 py-0.5 transition-colors ${
-                      isDark ? 'text-zinc-300' : 'text-zinc-800'
+                      isDark ? 'text-zinc-200' : 'text-[#111827]'
                     }`}
                   >
                     {r}
@@ -103,7 +103,7 @@ export default function Internship() {
               {/* Remarks */}
               <p
                 className={`text-[13px] leading-relaxed mb-5 italic transition-colors ${
-                  isDark ? 'text-zinc-400' : 'text-zinc-600'
+                  isDark ? 'text-zinc-300' : 'text-[#374151]'
                 }`}
                 style={{ transform: 'translateZ(14px)' }}
               >
@@ -116,7 +116,7 @@ export default function Internship() {
                   type="button"
                   onClick={() => setShowCert(true)}
                   className={`inline-flex items-center gap-1.5 text-[13px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer ${
-                    isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
+                    isDark ? 'text-zinc-300 hover:text-[#FBBF24]' : 'text-[#111827] hover:text-[#DC2626] font-semibold'
                   }`}
                 >
                   <FileText className="h-3.5 w-3.5" />
@@ -132,7 +132,7 @@ export default function Internship() {
                   }`}
                   style={{ transform: 'translateZ(20px)' }}
                 >
-                  <span className="block font-mono text-[11px] tracking-widest text-zinc-500 uppercase mb-3">
+                  <span className={`block font-mono text-[11px] tracking-widest uppercase mb-3 ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
                     // INTERNSHIP CODE &amp; DELIVERABLES
                   </span>
                   <motion.div
@@ -148,8 +148,8 @@ export default function Internship() {
                         variants={staggerItemVariants}
                         className={`real-glass-recessed rounded-xl p-4 flex flex-col justify-between gap-3 transition-all duration-200 ${
                           isDark
-                            ? 'hover:border-[#E3101E]/55 hover:bg-white/[0.08] hover:shadow-[0_10px_28px_rgba(245,158,11,0.08)]'
-                            : 'hover:border-[#C2410C]/70 hover:bg-black/[0.06]'
+                            ? 'hover:border-[#F59E0B]/60 hover:bg-white/[0.08] hover:shadow-[0_10px_28px_rgba(245,158,11,0.08)]'
+                            : 'hover:border-[#DC2626]/70 hover:bg-black/[0.05]'
                         }`}
                       >
                         {/* Header: Bold task label on left, subtle C++ badge on right */}
@@ -157,7 +157,7 @@ export default function Internship() {
                           <div className="flex items-start justify-between gap-2">
                             <h4
                               className={`text-[13px] font-semibold leading-snug ${
-                                isDark ? 'text-zinc-100' : 'text-zinc-950'
+                                isDark ? 'text-zinc-100' : 'text-[#111827]'
                               }`}
                             >
                               {repo.label}
@@ -165,7 +165,7 @@ export default function Internship() {
                             {repo.language && (
                               <span
                                 className={`real-glass-recessed shrink-0 font-mono text-[10px] px-2 py-0.5 rounded ${
-                                  isDark ? 'text-zinc-300' : 'text-zinc-700'
+                                  isDark ? 'text-zinc-200' : 'text-[#111827]'
                                 }`}
                               >
                                 {repo.language}
@@ -174,7 +174,7 @@ export default function Internship() {
                           </div>
 
                           {/* Body: Concise description */}
-                          <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+                          <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
                             {repo.description}
                           </p>
                         </div>
@@ -187,8 +187,8 @@ export default function Internship() {
                             rel="noopener noreferrer"
                             className={`real-glass-recessed inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                               isDark
-                                ? 'text-zinc-300 hover:border-white/30 hover:bg-white/[0.09] hover:text-white'
-                                : 'text-zinc-800 hover:border-black/30 hover:bg-black/[0.06] hover:text-black'
+                                ? 'text-zinc-200 hover:border-[#F59E0B]/55 hover:bg-white/[0.09] hover:text-[#FBBF24]'
+                                : 'text-[#111827] hover:border-[#DC2626] hover:text-[#DC2626]'
                             }`}
                           >
                             <GithubIcon className="h-3.5 w-3.5 shrink-0" />
@@ -203,7 +203,7 @@ export default function Internship() {
                               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                                 isDark
                                   ? 'bg-[#F59E0B]/15 text-[#FBBF24] border-[#F59E0B]/40 hover:bg-[#F59E0B] hover:text-[#16171A]'
-                                  : 'bg-[#C2410C]/10 text-[#C2410C] border-[#C2410C]/40 hover:bg-[#C2410C] hover:text-white'
+                                  : 'bg-[#DC2626] text-white border-[#DC2626] hover:bg-[#B91C1C]'
                               }`}
                             >
                               <Play className="h-3 w-3 shrink-0 fill-current" />

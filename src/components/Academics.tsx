@@ -19,11 +19,11 @@ export default function Academics() {
             <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">ACADEMIC FOUNDATION</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-[#16171A]'
+            isDark ? 'text-white' : 'text-[#111827]'
           }`}>
             Education
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
             Academic background in Electronics &amp; Communication Engineering.
           </p>
         </div>
@@ -39,11 +39,11 @@ export default function Academics() {
           >
             {ACADEMICS.map((rec, idx) => (
               <motion.div key={idx} variants={staggerItemVariants}>
-              <TiltCard className={`p-6 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
+              <TiltCard className={`p-6 ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#DC2626]/70'}`}>
                 <div className="flex items-start gap-4">
                   <div
                     className={`real-glass-recessed shrink-0 mt-0.5 h-10 w-10 rounded-lg flex items-center justify-center transition-colors ${
-                      isDark ? 'text-zinc-300' : 'text-zinc-700'
+                      isDark ? 'text-zinc-200' : 'text-[#111827]'
                     }`}
                     style={{ transform: 'translateZ(20px)' }}
                   >
@@ -52,7 +52,7 @@ export default function Academics() {
                   <div className="flex-1 min-w-0">
                     <h3
                       className={`text-[16px] font-semibold mb-1 transition-colors ${
-                        isDark ? 'text-zinc-100' : 'text-zinc-950'
+                        isDark ? 'text-zinc-100' : 'text-[#111827]'
                       }`}
                       style={{ transform: 'translateZ(24px)' }}
                     >
@@ -60,13 +60,13 @@ export default function Academics() {
                     </h3>
                     <p
                       className={`text-[13px] mb-0.5 font-medium transition-colors ${
-                        isDark ? 'text-zinc-400' : 'text-zinc-700'
+                        isDark ? 'text-zinc-300' : 'text-[#374151]'
                       }`}
                       style={{ transform: 'translateZ(18px)' }}
                     >
                       {rec.institution}
                     </p>
-                    <p className="text-[12px] text-zinc-500 mb-4">
+                    <p className={`text-[12px] mb-4 ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>
                       {rec.location} · <span className="font-mono">{rec.durationOrStatus}</span>
                     </p>
 
@@ -78,14 +78,14 @@ export default function Academics() {
                           className={`real-glass-recessed text-[12px] rounded-lg px-3 py-1.5 transition-colors ${
                             s.highlight
                               ? isDark
-                                ? 'border-[#E3101E]/45 text-zinc-100'
-                                : 'border-[#C2410C]/40 text-zinc-950 font-semibold'
+                                ? 'border-[#F59E0B]/50 text-zinc-100'
+                                : 'border-[#DC2626]/45 text-[#111827] font-semibold'
                               : isDark
-                              ? 'text-zinc-300'
-                              : 'text-zinc-700'
+                              ? 'text-zinc-200'
+                              : 'text-[#374151]'
                           }`}
                         >
-                          <span className="text-zinc-500 mr-1.5">{s.label}:</span>
+                          <span className={`mr-1.5 ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>{s.label}:</span>
                           <span className="font-mono font-medium">{s.value}</span>
                         </div>
                       ))}
@@ -98,7 +98,7 @@ export default function Academics() {
                           <li
                             key={di}
                             className={`text-[12px] leading-relaxed transition-colors ${
-                              isDark ? 'text-zinc-500' : 'text-zinc-600'
+                              isDark ? 'text-zinc-300' : 'text-[#374151]'
                             }`}
                           >
                             {d}

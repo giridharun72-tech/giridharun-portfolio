@@ -142,7 +142,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <span className={`${MODAL_RECESSED_CLASSES} text-[11px] font-mono tracking-wider uppercase rounded-md px-2.5 py-1 text-zinc-200 font-semibold`}>
                   {project.category}
                 </span>
-                <span className="text-[11px] font-medium rounded-md px-2.5 py-1 border border-[#E3101E]/45 bg-[#E3101E]/12 text-[#FBBF24]">
+                <span className="text-[11px] font-medium rounded-md px-2.5 py-1 border border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]">
                   {project.badge}
                 </span>
               </div>
@@ -283,7 +283,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                   {/* Subtle Caption Bar */}
                   {activeMedia?.caption && !isMediaFailed && (
-                    <div className={`${MODAL_RECESSED_CLASSES} px-3 py-2 rounded-lg text-[12px] leading-snug text-zinc-300`}>
+                    <div className={`${MODAL_RECESSED_CLASSES} px-3 py-2 rounded-lg text-[12px] leading-snug text-zinc-200`}>
                       <span>{activeMedia.caption}</span>
                     </div>
                   )}
@@ -310,8 +310,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                         onClick={() => setActiveTab(tab.id)}
                         className={`relative inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-medium transition-colors duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                           selected
-                            ? 'border-transparent text-white font-semibold'
-                            : `${MODAL_RECESSED_CLASSES} text-zinc-400 hover:text-zinc-100 hover:border-white/25`
+                            ? 'border-transparent text-[#FBBF24] font-semibold'
+                            : `${MODAL_RECESSED_CLASSES} text-zinc-300 hover:text-white hover:border-[#F59E0B]/45`
                         }`}
                       >
                         {selected && (
@@ -323,7 +323,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                                 : { type: 'spring', stiffness: 420, damping: 32 }
                             }
                             aria-hidden="true"
-                            className="real-glass-recessed-active absolute inset-0 rounded-[7px] border border-[#E3101E]/60 -z-0"
+                            className="real-glass-recessed-active absolute inset-0 rounded-[7px] border border-[#F59E0B]/65 -z-0"
                           />
                         )}
                         <Icon className="relative z-10 h-3.5 w-3.5 shrink-0" />
@@ -356,14 +356,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                             <span className="text-[#FBBF24]">{caseStudy.courseOrCode}</span>
                           )}
                           {caseStudy.dimensionsOrSpec && (
-                            <span className="text-zinc-400">{caseStudy.dimensionsOrSpec}</span>
+                            <span className="text-zinc-300">{caseStudy.dimensionsOrSpec}</span>
                           )}
                         </div>
                         {caseStudy.scopeTitle && (
                           <div className="flex items-start gap-2 pt-1 text-[12px] leading-relaxed">
                             <FileText className="h-4 w-4 shrink-0 mt-0.5 text-[#F59E0B]" />
                             <div>
-                              <span className="font-mono text-[10px] uppercase tracking-wider block text-zinc-500">
+                              <span className="font-mono text-[10px] uppercase tracking-wider block text-zinc-400">
                                 System Specification & Scope
                               </span>
                               <span className="text-zinc-200 font-medium">
@@ -378,7 +378,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {caseStudy?.architecture && caseStudy.architecture.length > 0 && (
                       <div className="space-y-3">
                         <motion.div variants={itemVariants} className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] tracking-widest text-zinc-400 uppercase">
+                          <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
                             // SYSTEM ARCHITECTURE &amp; SIGNAL CHAIN
                           </span>
                           <span className="h-px flex-1 bg-[#B9BDC3]/12" />
@@ -388,12 +388,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                             <motion.div
                               key={block.stage}
                               variants={itemVariants}
-                              className={`${MODAL_RECESSED_CLASSES} rounded-xl p-3.5 space-y-1 transition-colors duration-200 hover:border-[#E3101E]/45 hover:bg-white/[0.08]`}
+                              className={`${MODAL_RECESSED_CLASSES} rounded-xl p-3.5 space-y-1 transition-colors duration-200 hover:border-[#F59E0B]/55 hover:bg-white/[0.08]`}
                             >
                               <div className="text-[11px] font-mono font-semibold uppercase tracking-wide text-[#FBBF24]">
                                 0{idx + 1}. {block.stage}
                               </div>
-                              <p className="text-[12.5px] leading-relaxed text-zinc-300">
+                              <p className="text-[12.5px] leading-relaxed text-zinc-200">
                                 {block.detail}
                               </p>
                             </motion.div>
@@ -405,7 +405,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {project.highlights && project.highlights.length > 0 && (
                       <div className="space-y-3">
                         <motion.div variants={itemVariants} className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] tracking-widest text-zinc-400 uppercase">
+                          <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
                             // TECHNICAL HIGHLIGHTS
                           </span>
                           <span className="h-px flex-1 bg-[#B9BDC3]/12" />
@@ -418,7 +418,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                               className="flex items-start gap-2.5 text-[13px] leading-relaxed"
                             >
                               <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#F59E0B]" />
-                              <span className="text-zinc-300">{highlight}</span>
+                              <span className="text-zinc-200">{highlight}</span>
                             </motion.li>
                           ))}
                         </ul>
@@ -428,7 +428,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {/* Full Tech Stack Component Badges */}
                     <div className="space-y-3">
                       <motion.div variants={itemVariants} className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] tracking-widest text-zinc-400 uppercase">
+                        <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
                           // HARDWARE, SENSORS &amp; SOFTWARE STACK
                         </span>
                         <span className="h-px flex-1 bg-[#B9BDC3]/12" />
@@ -438,7 +438,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                           <motion.span
                             key={tech}
                             variants={itemVariants}
-                            className={`modal-action-shimmer ${MODAL_RECESSED_CLASSES} font-mono text-[11px] rounded-lg px-2.5 py-1 text-zinc-200 transition-colors duration-200 hover:border-[#E3101E]/55 hover:bg-[#E3101E]/12 hover:text-white`}
+                            className={`modal-action-shimmer ${MODAL_RECESSED_CLASSES} font-mono text-[11px] rounded-lg px-2.5 py-1 text-zinc-200 transition-colors duration-200 hover:border-[#F59E0B]/55 hover:bg-[#F59E0B]/15 hover:text-[#FBBF24]`}
                           >
                             {tech}
                           </motion.span>
@@ -460,7 +460,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     className="space-y-3"
                   >
                     <motion.div variants={itemVariants} className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] tracking-widest text-zinc-400 uppercase">
+                      <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
                         // {caseStudy.testResults.title}
                       </span>
                       <span className="h-px flex-1 bg-[#B9BDC3]/12" />
@@ -473,7 +473,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-[12.5px]">
                           <thead>
-                            <tr className="border-b border-[#B9BDC3]/12 bg-white/[0.04] font-mono text-[11px] uppercase tracking-wider text-zinc-400">
+                            <tr className="border-b border-[#B9BDC3]/12 bg-white/[0.04] font-mono text-[11px] uppercase tracking-wider text-zinc-300">
                               <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[0]}</th>
                               <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[1]}</th>
                               <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[2]}</th>
@@ -492,7 +492,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                                 <td className="px-4 py-3 font-mono font-semibold text-[#FBBF24]">
                                   {row.reading}
                                 </td>
-                                <td className="px-4 py-3 leading-relaxed text-zinc-300">
+                                <td className="px-4 py-3 leading-relaxed text-zinc-200">
                                   {row.outcome}
                                 </td>
                               </motion.tr>
@@ -519,7 +519,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       variants={itemVariants}
                       className="flex flex-wrap items-center justify-between gap-2"
                     >
-                      <span className="font-mono text-[11px] tracking-widest text-zinc-400 uppercase">
+                      <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
                         // RESOURCES, COMPONENTS &amp; BILL OF MATERIALS
                       </span>
                       {caseStudy.resources.totalCost && (
@@ -537,7 +537,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                           className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5"
                         >
                           <div>
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500 block">
+                            <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block">
                               {res.category}
                             </span>
                             <span className="text-[13px] font-medium text-zinc-100">
@@ -565,7 +565,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     className="space-y-3"
                   >
                     <motion.div variants={itemVariants} className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] tracking-widest text-zinc-400 uppercase">
+                      <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
                         // OBSTACLES ADDRESSED &amp; ENGINEERING TRADE-OFFS
                       </span>
                       <span className="h-px flex-1 bg-[#B9BDC3]/12" />
@@ -576,12 +576,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                         <motion.div
                           key={item.stage}
                           variants={itemVariants}
-                          className={`${MODAL_RECESSED_CLASSES} rounded-xl p-4 space-y-1 transition-colors duration-200 hover:border-[#E3101E]/50 hover:bg-white/[0.08]`}
+                          className={`${MODAL_RECESSED_CLASSES} rounded-xl p-4 space-y-1 transition-colors duration-200 hover:border-[#F59E0B]/55 hover:bg-white/[0.08]`}
                         >
                           <div className="text-[13px] font-semibold text-[#FBBF24]">
                             {item.stage}
                           </div>
-                          <p className="text-[13px] leading-relaxed text-zinc-300">
+                          <p className="text-[13px] leading-relaxed text-zinc-200">
                             {item.detail}
                           </p>
                         </motion.div>
@@ -623,7 +623,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="modal-action-shimmer text-[12px] font-medium px-4 py-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.05] transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber"
+                className="modal-action-shimmer text-[12px] font-medium px-4 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber"
               >
                 Close
               </button>

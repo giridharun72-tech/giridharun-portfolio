@@ -154,7 +154,7 @@ export default function PdfProofModal({
                   href={pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${MODAL_SHIMMER_BTN_CLASSES} font-mono font-medium text-[#F59E0B] hover:text-[#FBBF24] hover:border-[#E3101E]/55 px-2.5 py-1`}
+                  className={`${MODAL_SHIMMER_BTN_CLASSES} font-mono font-medium text-[#F59E0B] hover:text-[#FBBF24] hover:border-[#F59E0B]/55 px-2.5 py-1`}
                 >
                   <span>Open PDF in New Tab</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />

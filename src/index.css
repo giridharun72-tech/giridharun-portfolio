@@ -9,9 +9,9 @@
     --accent-amber: #f59e0b;
     --accent-copper: #d97706;
     --accent-gold: #fbbf24;
-    --text-silver: #b9bdc3;
+    --text-silver: #d4d4d8;
     --text-primary: #f4f4f5;
-    --text-muted: #a1a1aa;
+    --text-muted: #d4d4d8;
     --divider-subtle: rgba(245, 158, 11, 0.22);
     --amber-glow-soft: 0 0 24px rgba(245, 158, 11, 0.28);
     --amber-glow-strong: 0 0 36px rgba(251, 191, 36, 0.52);
@@ -21,16 +21,16 @@
     --surface-carbon: #ffffff;
     --surface-subtle: #fafafb;
     --surface-base: #f4f4f5;
-    --border-crisp: rgba(22, 23, 26, 0.12);
-    --accent-amber: #c2410c;
-    --accent-copper: #9a3412;
-    --accent-gold: #c2410c;
-    --text-silver: #16171a;
-    --text-primary: #16171a;
-    --text-muted: #3f3f46;
-    --divider-subtle: rgba(22, 23, 26, 0.14);
-    --amber-glow-soft: 0 4px 18px rgba(194, 65, 12, 0.24);
-    --amber-glow-strong: 0 8px 28px rgba(194, 65, 12, 0.36);
+    --border-crisp: rgba(17, 24, 39, 0.12);
+    --accent-amber: #dc2626;
+    --accent-copper: #b91c1c;
+    --accent-gold: #e3101e;
+    --text-silver: #111827;
+    --text-primary: #111827;
+    --text-muted: #374151;
+    --divider-subtle: rgba(17, 24, 39, 0.14);
+    --amber-glow-soft: 0 4px 18px rgba(220, 38, 38, 0.22);
+    --amber-glow-strong: 0 8px 28px rgba(220, 38, 38, 0.34);
   }
 
   html {
@@ -48,7 +48,7 @@
 
   html.light body {
     background-color: #F4F4F5;
-    color: #16171A;
+    color: #111827;
   }
 
   code, pre, .font-mono {
@@ -61,8 +61,8 @@
   }
 
   html.light ::selection {
-    background: rgba(194, 65, 12, 0.16);
-    color: #16171A;
+    background: rgba(220, 38, 38, 0.16);
+    color: #111827;
   }
 }
 
@@ -219,11 +219,11 @@ html.light textarea:-webkit-autofill:focus {
 html.light .animate-enig-shimmer {
   background: linear-gradient(
     110deg,
-    #9a3412 8%,
-    #c2410c 34%,
-    #ea580c 50%,
-    #c2410c 68%,
-    #9a3412 96%
+    #b91c1c 8%,
+    #dc2626 34%,
+    #e3101e 50%,
+    #dc2626 68%,
+    #b91c1c 96%
   );
   background-size: 220% auto;
   -webkit-background-clip: text;
@@ -387,7 +387,7 @@ button:disabled:active {
     90deg,
     transparent 0%,
     rgba(255, 255, 255, 0.08) 45%,
-    rgba(227, 16, 30, 0.1) 55%,
+    rgba(245, 158, 11, 0.12) 55%,
     transparent 100%
   );
   will-change: transform, opacity;
@@ -399,7 +399,7 @@ button:disabled:active {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  border: 1px solid rgba(227, 16, 30, 0.38);
+  border: 1px solid rgba(245, 158, 11, 0.38);
   will-change: opacity;
   animation: modalFramePulse 3.8s ease-in-out infinite;
 }
@@ -451,22 +451,22 @@ button:disabled:active {
 }
 
 html.light .real-glass-card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.44) 100%);
-  border-color: rgba(255, 255, 255, 0.8);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+  border-color: rgba(17, 24, 39, 0.12);
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-    inset 1px 0 0 0 rgba(255, 255, 255, 0.65),
-    0 12px 32px rgba(22, 23, 26, 0.08);
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.7),
+    0 12px 32px rgba(17, 24, 39, 0.08);
 }
 
 .group:hover > .real-glass-card,
 .real-glass-card:hover {
-  border-color: rgba(245, 158, 11, 0.55);
+  border-color: rgba(245, 158, 11, 0.6);
 }
 
 html.light .group:hover > .real-glass-card,
 html.light .real-glass-card:hover {
-  border-color: rgba(194, 65, 12, 0.5);
+  border-color: rgba(220, 38, 38, 0.55);
 }
 
 .real-glass-modal {
@@ -577,11 +577,19 @@ html.light .real-glass-card .real-glass-recessed {
 }
 
 .real-glass-recessed-active {
-  background-color: rgba(227, 16, 30, 0.14);
-  border-color: rgba(227, 16, 30, 0.55);
+  background-color: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.65);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.24),
-    0 0 16px rgba(227, 16, 30, 0.16);
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 0 16px rgba(245, 158, 11, 0.22);
+}
+
+html.light .real-glass-recessed-active {
+  background-color: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.55);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.75),
+    0 0 16px rgba(220, 38, 38, 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -651,17 +659,17 @@ html.light .liquid-glass-nav {
 }
 
 .liquid-glass-pill-active {
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.45);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 0 16px rgba(255, 255, 255, 0.1);
+    0 0 16px rgba(245, 158, 11, 0.18);
 }
 
 html.light .liquid-glass-pill-active {
-  background: rgba(194, 65, 12, 0.12);
-  border-color: rgba(194, 65, 12, 0.35);
+  background: rgba(220, 38, 38, 0.12);
+  border-color: rgba(220, 38, 38, 0.42);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.82),
-    0 2px 10px rgba(194, 65, 12, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 2px 10px rgba(220, 38, 38, 0.14);
 }

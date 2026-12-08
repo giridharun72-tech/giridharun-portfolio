@@ -43,7 +43,7 @@ function CopyField({
       <Icon className="relative z-10 h-4 w-4 text-[var(--text-muted)] shrink-0" />
       <div className="relative z-10 flex-1 min-w-0">
         <span className="text-[11px] text-[var(--text-muted)] block">{label}</span>
-        <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-200' : 'text-[#16171A] font-medium'}`}>
+        <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-100' : 'text-[#111827] font-medium'}`}>
           {value}
         </span>
       </div>
@@ -53,17 +53,17 @@ function CopyField({
         className={`relative z-10 shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-mono transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
           copied
             ? isDark
-              ? 'real-glass-recessed-active text-white'
-              : 'border border-[#C2410C]/45 bg-[#C2410C]/10 text-[#C2410C]'
+              ? 'border border-[#F59E0B]/60 bg-[#F59E0B]/16 text-[#FBBF24]'
+              : 'border border-[#DC2626]/45 bg-[#DC2626]/10 text-[#DC2626]'
             : isDark
-            ? 'real-glass-recessed text-zinc-300 hover:border-[#E3101E]/60 hover:text-white'
-            : 'real-glass-recessed text-[#3F3F46] hover:border-[#C2410C] hover:text-[#C2410C]'
+            ? 'real-glass-recessed text-zinc-200 hover:border-[#F59E0B]/65 hover:text-[#FBBF24]'
+            : 'real-glass-recessed text-[#374151] hover:border-[#DC2626] hover:text-[#DC2626]'
         }`}
         aria-label={`Copy ${label}`}
       >
         {copied ? (
           <>
-            <Check className={`h-3.5 w-3.5 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />
+            <Check className={`h-3.5 w-3.5 ${isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'}`} />
             <span>Copied!</span>
           </>
         ) : (
@@ -100,8 +100,8 @@ function SocialGlassLink({
       onMouseMove={(e) => handleGlassPointerMove(e, linkRef, prefersReducedMotion)}
       className={`real-glass-card relative overflow-hidden inline-flex items-center justify-center gap-2 rounded-xl px-4 py-3.5 text-[13px] transition-all duration-200 focus-amber ${
         isDark
-          ? 'text-zinc-200 hover:text-white'
-          : 'text-[#16171A] hover:text-[#C2410C] font-medium'
+          ? 'text-zinc-200 hover:text-[#FBBF24]'
+          : 'text-[#111827] hover:text-[#DC2626] font-medium'
       }`}
     >
       <RealGlassLayers />
@@ -176,11 +176,11 @@ export default function Contact() {
             <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">TRANSMISSION &amp; COLLABORATION</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-[#16171A]'
+            isDark ? 'text-white' : 'text-[#111827]'
           }`}>
             Get in Touch
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
             Open to collaborations, internships, and conversations about embedded systems and engineering.
           </p>
         </div>
@@ -233,7 +233,7 @@ export default function Contact() {
                 />
 
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-mono text-[11px] tracking-widest text-zinc-500 uppercase">
+                  <span className={`font-mono text-[11px] tracking-widest uppercase ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
                     // DIRECT MESSAGE
                   </span>
                 </div>
@@ -243,7 +243,7 @@ export default function Contact() {
                     <label
                       htmlFor="contact-name"
                       className={`block text-[11px] font-mono uppercase tracking-wider mb-1.5 ${
-                        isDark ? 'text-zinc-400' : 'text-zinc-600'
+                        isDark ? 'text-zinc-300' : 'text-[#374151]'
                       }`}
                     >
                       Name
@@ -258,8 +258,8 @@ export default function Contact() {
                       placeholder="Your name"
                       className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
-                          ? 'text-zinc-100 placeholder:text-zinc-500 focus:border-[#E3101E]/65 focus:ring-1 focus:ring-[#E3101E]/30'
-                          : 'text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
+                          ? 'text-zinc-100 placeholder:text-zinc-400 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
+                          : 'text-[#111827] placeholder:text-zinc-500 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]/30'
                       }`}
                     />
                   </div>
@@ -267,7 +267,7 @@ export default function Contact() {
                     <label
                       htmlFor="contact-email"
                       className={`block text-[11px] font-mono uppercase tracking-wider mb-1.5 ${
-                        isDark ? 'text-zinc-400' : 'text-[#3F3F46]'
+                        isDark ? 'text-zinc-300' : 'text-[#374151]'
                       }`}
                     >
                       Email
@@ -282,8 +282,8 @@ export default function Contact() {
                       placeholder="you@example.com"
                       className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
                         isDark
-                          ? 'text-zinc-100 placeholder:text-zinc-500 focus:border-[#E3101E]/65 focus:ring-1 focus:ring-[#E3101E]/30'
-                          : 'text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
+                          ? 'text-zinc-100 placeholder:text-zinc-400 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
+                          : 'text-[#111827] placeholder:text-zinc-500 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]/30'
                       }`}
                     />
                   </div>
@@ -293,7 +293,7 @@ export default function Contact() {
                   <label
                     htmlFor="contact-message"
                     className={`block text-[11px] font-mono uppercase tracking-wider mb-1.5 ${
-                      isDark ? 'text-zinc-400' : 'text-[#3F3F46]'
+                      isDark ? 'text-zinc-300' : 'text-[#374151]'
                     }`}
                   >
                     Message
@@ -308,8 +308,8 @@ export default function Contact() {
                     placeholder="Share a project idea, internship opportunity, or hardware question..."
                     className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none resize-none transition-colors ${
                       isDark
-                        ? 'text-zinc-100 placeholder:text-zinc-500 focus:border-[#E3101E]/65 focus:ring-1 focus:ring-[#E3101E]/30'
-                        : 'text-[#16171A] placeholder:text-zinc-500 focus:border-[#C2410C] focus:ring-1 focus:ring-[#C2410C]/30'
+                        ? 'text-zinc-100 placeholder:text-zinc-400 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
+                        : 'text-[#111827] placeholder:text-zinc-500 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]/30'
                     }`}
                   />
                 </div>
@@ -320,8 +320,8 @@ export default function Contact() {
                     disabled={status === 'submitting'}
                     className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                       isDark
-                        ? 'bg-white text-zinc-950 hover:bg-zinc-200 shadow-sm'
-                        : 'bg-zinc-950 text-white hover:bg-zinc-800 shadow-sm'
+                        ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] shadow-[0_0_20px_rgba(245,158,11,0.28)]'
+                        : 'bg-[#DC2626] text-white hover:bg-[#B91C1C] shadow-sm'
                     }`}
                   >
                     {status === 'submitting' ? (

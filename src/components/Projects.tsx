@@ -27,7 +27,7 @@ function ProjectCard({
       <TiltCard
         onClick={() => onSelect(project)}
         className={`p-6 h-full flex flex-col justify-between ${
-          isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'
+          isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#DC2626]/70'
         }`}
       >
         <div>
@@ -35,7 +35,7 @@ function ProjectCard({
           <div className="flex items-start justify-between gap-3 mb-4" style={{ transform: 'translateZ(20px)' }}>
             <span
               className={`real-glass-recessed inline-block text-[11px] font-medium rounded-md px-2.5 py-1 leading-tight transition-colors ${
-                isDark ? 'text-zinc-300' : 'text-zinc-800'
+                isDark ? 'text-zinc-200' : 'text-[#111827]'
               }`}
             >
               {project.badge}
@@ -51,8 +51,8 @@ function ProjectCard({
                   onClick={(e) => e.stopPropagation()}
                   className={`p-1.5 rounded-md transition-colors cursor-pointer focus-amber ${
                     isDark
-                      ? 'text-zinc-400 hover:text-[#FBBF24] hover:bg-white/10'
-                      : 'text-zinc-600 hover:text-[#C2410C] hover:bg-black/5'
+                      ? 'text-zinc-300 hover:text-[#FBBF24] hover:bg-white/10'
+                      : 'text-[#374151] hover:text-[#DC2626] hover:bg-black/5'
                   }`}
                   aria-label="GitHub Repository"
                   title="GitHub Repository"
@@ -68,8 +68,8 @@ function ProjectCard({
                   onClick={(e) => e.stopPropagation()}
                   className={`p-1.5 rounded-md transition-colors cursor-pointer focus-amber ${
                     isDark
-                      ? 'text-zinc-400 hover:text-[#FBBF24] hover:bg-white/10'
-                      : 'text-zinc-600 hover:text-[#C2410C] hover:bg-black/5'
+                      ? 'text-zinc-300 hover:text-[#FBBF24] hover:bg-white/10'
+                      : 'text-[#374151] hover:text-[#DC2626] hover:bg-black/5'
                   }`}
                   aria-label="Live Demo"
                   title="Live Demo"
@@ -83,7 +83,7 @@ function ProjectCard({
           {/* Title */}
           <h3
             className={`text-[16px] font-semibold mb-2 leading-snug transition-colors ${
-              isDark ? 'text-zinc-100 group-hover:text-white' : 'text-zinc-950 group-hover:text-black'
+              isDark ? 'text-zinc-100 group-hover:text-white' : 'text-[#111827] group-hover:text-black'
             }`}
             style={{ transform: 'translateZ(24px)' }}
           >
@@ -93,7 +93,7 @@ function ProjectCard({
           {/* Summary */}
           <p
             className={`text-[13px] leading-relaxed mb-4 transition-colors ${
-              isDark ? 'text-zinc-400' : 'text-zinc-600'
+              isDark ? 'text-zinc-300' : 'text-[#374151]'
             }`}
             style={{ transform: 'translateZ(14px)' }}
           >
@@ -110,8 +110,8 @@ function ProjectCard({
                 key={tech}
                 className={`real-glass-recessed text-[11px] rounded px-2 py-0.5 transition-colors ${
                   isDark
-                    ? 'text-zinc-300 group-hover:border-white/20'
-                    : 'text-zinc-800 group-hover:border-black/20'
+                    ? 'text-zinc-200 group-hover:border-[#F59E0B]/35'
+                    : 'text-[#111827] group-hover:border-black/20'
                 }`}
               >
                 {tech}
@@ -122,11 +122,11 @@ function ProjectCard({
           {/* Subtle View Details Action Indicator */}
           <div
             className={`flex items-center justify-between pt-3 border-t text-[12px] font-mono transition-colors ${
-              isDark ? 'border-white/[0.06]' : 'border-black/[0.06]'
+              isDark ? 'border-white/[0.08]' : 'border-black/[0.08]'
             }`}
             style={{ transform: 'translateZ(18px)' }}
           >
-            <span className={isDark ? 'text-zinc-500' : 'text-zinc-400'}>
+            <span className={isDark ? 'text-zinc-400' : 'text-[#374151]'}>
               // ECE SPEC
             </span>
             <button
@@ -137,8 +137,8 @@ function ProjectCard({
               }}
               className={`inline-flex items-center gap-1.5 font-medium rounded-md px-1.5 py-0.5 transition-all duration-150 ease-out group-hover:translate-x-1 active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                 isDark
-                  ? 'text-zinc-300 group-hover:text-[#FBBF24] hover:text-[#FBBF24]'
-                  : 'text-zinc-700 group-hover:text-[#C2410C] hover:text-[#C2410C]'
+                  ? 'text-zinc-200 group-hover:text-[#FBBF24] hover:text-[#FBBF24]'
+                  : 'text-[#111827] group-hover:text-[#DC2626] hover:text-[#DC2626]'
               }`}
             >
               {project.caseStudy ? 'View Case Study' : 'View Details'}
@@ -171,11 +171,11 @@ export default function Projects() {
             <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">ENGINEERING SHOWCASE</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-[#16171A]'
+            isDark ? 'text-white' : 'text-[#111827]'
           }`}>
             Projects
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
             End-to-end engineering — from analog circuitry and embedded telemetry to full-stack cloud platforms.
           </p>
         </div>
@@ -190,11 +190,11 @@ export default function Projects() {
               className={`text-[12px] font-medium rounded-lg px-3.5 py-1.5 border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                 active === cat
                   ? isDark
-                    ? 'real-glass-recessed-active text-white font-semibold'
-                    : 'bg-[#C2410C] text-white border-[#C2410C] hover:bg-[#9A3412] shadow-xs'
+                    ? 'bg-[#F59E0B] text-[#16171A] border-[#F59E0B] font-semibold shadow-[0_0_20px_rgba(245,158,11,0.28)] hover:bg-[#FBBF24]'
+                    : 'bg-[#DC2626] text-white border-[#DC2626] font-semibold hover:bg-[#B91C1C] shadow-xs'
                   : isDark
-                  ? 'real-glass-recessed text-zinc-300 hover:border-[#E3101E]/55 hover:text-white'
-                  : 'real-glass-card text-[#3F3F46] hover:border-[#C2410C] hover:text-[#C2410C]'
+                  ? 'real-glass-recessed text-zinc-200 hover:border-[#F59E0B]/60 hover:text-[#FBBF24]'
+                  : 'real-glass-card text-[#374151] hover:border-[#DC2626] hover:text-[#DC2626]'
               }`}
             >
               {cat}

@@ -15,7 +15,7 @@ export const MODAL_HEADER_CLASSES =
 export const MODAL_RECESSED_CLASSES = 'real-glass-recessed';
 
 export const MODAL_CLOSE_BTN_CLASSES =
-  'real-glass-recessed p-1.5 rounded-lg text-zinc-300 hover:text-white hover:border-[#E3101E]/60 hover:bg-[#E3101E]/15 transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber';
+  'real-glass-recessed p-1.5 rounded-lg text-zinc-300 hover:text-[#FBBF24] hover:border-[#F59E0B]/60 hover:bg-[#F59E0B]/15 transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber';
 
 export const MODAL_SHIMMER_BTN_CLASSES =
   'modal-action-shimmer real-glass-recessed inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-medium text-zinc-200 hover:border-white/25 hover:bg-white/[0.1] hover:text-white transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber';

@@ -86,7 +86,7 @@ export default function Hero() {
             <motion.div {...fade(0.08)} className="mb-6">
               <div
                 className={`real-glass-card inline-flex items-center rounded-full px-3.5 py-1.5 transition-colors ${
-                  isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'
+                  isDark ? 'text-zinc-200' : 'text-[#374151]'
                 }`}
               >
                 <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
@@ -99,7 +99,7 @@ export default function Hero() {
             <motion.p
               {...fade(0.14)}
               className={`font-mono text-xs sm:text-sm tracking-[0.22em] uppercase font-semibold mb-2 transition-colors ${
-                isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'
+                isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'
               }`}
             >
               Hello, I&apos;m
@@ -111,7 +111,7 @@ export default function Hero() {
               className={`text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.03] mb-5 transition-colors ${
                 isDark
                   ? 'text-[#F59E0B] drop-shadow-[0_0_28px_rgba(245,158,11,0.38)]'
-                  : 'text-[#C2410C]'
+                  : 'text-[#DC2626]'
               }`}
             >
               {PERSONAL_INFO.name}
@@ -121,7 +121,7 @@ export default function Hero() {
             <motion.p
               {...fade(0.28)}
               className={`text-[15px] md:text-[16px] leading-relaxed mb-8 max-w-xl transition-colors ${
-                isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'
+                isDark ? 'text-zinc-200' : 'text-[#374151]'
               }`}
             >
               B.E. Electronics &amp; Communication Engineering student at MKCE, Karur (8.18 CGPA).
@@ -142,7 +142,7 @@ export default function Hero() {
                 className={`min-h-[44px] rounded-full px-6 py-3 text-[13px] font-bold transition-all duration-300 ${
                   isDark
                     ? 'bg-[#F59E0B] text-[#16171A] shadow-[0_0_28px_rgba(245,158,11,0.38)] hover:bg-[#FBBF24] hover:shadow-[0_0_38px_rgba(251,191,36,0.55)]'
-                    : 'bg-[#C2410C] text-white shadow-[0_4px_16px_rgba(194,65,12,0.25)] hover:bg-[#9A3412] hover:shadow-[0_8px_26px_rgba(194,65,12,0.38)]'
+                    : 'bg-[#DC2626] text-white shadow-[0_4px_16px_rgba(220,38,38,0.28)] hover:bg-[#B91C1C] hover:shadow-[0_8px_26px_rgba(220,38,38,0.38)]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -157,7 +157,7 @@ export default function Hero() {
                 className={`min-h-[44px] rounded-full border-2 px-6 py-3 text-[13px] font-semibold backdrop-blur-md transition-all duration-300 ${
                   isDark
                     ? 'border-[#F59E0B]/75 bg-transparent text-[#F59E0B] hover:border-[#FBBF24] hover:bg-[#F59E0B]/10 hover:text-[#FBBF24] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
-                    : 'border-[#C2410C] bg-transparent text-[#C2410C] hover:border-[#9A3412] hover:bg-[#C2410C]/8 hover:text-[#9A3412]'
+                    : 'border-[#DC2626] bg-transparent text-[#DC2626] hover:border-[#B91C1C] hover:bg-[#DC2626]/8 hover:text-[#B91C1C]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -172,8 +172,8 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className={`real-glass-card min-h-[44px] rounded-full px-5 py-3 text-[13px] font-medium transition-all duration-300 ${
                   isDark
-                    ? 'text-[#B9BDC3] hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'text-[#16171A] hover:text-[#C2410C]'
+                    ? 'text-zinc-200 hover:text-[#FBBF24] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
+                    : 'text-[#111827] hover:text-[#DC2626]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -188,8 +188,8 @@ export default function Hero() {
                 rel="noopener noreferrer"
                 className={`real-glass-card min-h-[44px] rounded-full px-5 py-3 text-[13px] font-medium transition-all duration-300 ${
                   isDark
-                    ? 'text-[#B9BDC3] hover:text-[#F4F4F5] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'text-[#16171A] hover:text-[#C2410C]'
+                    ? 'text-zinc-200 hover:text-[#FBBF24] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
+                    : 'text-[#111827] hover:text-[#DC2626]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -219,7 +219,7 @@ export default function Hero() {
                     className={`text-[28px] sm:text-[30px] font-extrabold tracking-tight leading-none mb-1.5 tabular-nums transition-colors ${
                       isDark
                         ? 'text-[#F59E0B] group-hover:text-[#FBBF24]'
-                        : 'text-[#C2410C] group-hover:text-[#9A3412]'
+                        : 'text-[#DC2626] group-hover:text-[#B91C1C]'
                     }`}
                   >
                     {stat.format(stat.targetValue)}
@@ -240,22 +240,22 @@ export default function Hero() {
                 className={`real-glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 transition-colors ${
                   isDark
                     ? 'text-[#F4F4F5] shadow-[0_0_16px_rgba(217,119,6,0.12)]'
-                    : 'text-[#16171A]'
+                    : 'text-[#111827]'
                 }`}
               >
-                <Trophy className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />
+                <Trophy className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'}`} />
                 <span className="font-semibold">WHIZZHACK&apos;26</span>
-                <span className={isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'}>
+                <span className={isDark ? 'text-zinc-200' : 'text-[#374151]'}>
                   · 1st Prize (Hardware)
                 </span>
               </div>
 
               <div
                 className={`inline-flex items-center gap-1.5 px-2 py-1 ${
-                  isDark ? 'text-[#B9BDC3]/80' : 'text-[#3F3F46]'
+                  isDark ? 'text-zinc-300' : 'text-[#374151]'
                 }`}
               >
-                <MapPin className={`h-3.5 w-3.5 ${isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'}`} />
+                <MapPin className={`h-3.5 w-3.5 ${isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'}`} />
                 <span>{PERSONAL_INFO.location}</span>
               </div>
             </motion.div>

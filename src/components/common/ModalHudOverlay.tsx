@@ -1,6 +1,6 @@
 const HUD_CORNERS = [
-  'top-2 left-2 border-t-[1.5px] border-l-[1.5px] border-[#E3101E]/65',
-  'top-2 right-2 border-t-[1.5px] border-r-[1.5px] border-[#E3101E]/65',
+  'top-2 left-2 border-t-[1.5px] border-l-[1.5px] border-[#F59E0B]/70',
+  'top-2 right-2 border-t-[1.5px] border-r-[1.5px] border-[#F59E0B]/70',
   'bottom-2 left-2 border-b-[1.5px] border-l-[1.5px] border-white/30',
   'bottom-2 right-2 border-b-[1.5px] border-r-[1.5px] border-white/30',
 ] as const;
@@ -29,11 +29,11 @@ export function ModalHudOverlay() {
       <RealGlassLayers />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-transparent via-[#E3101E] to-transparent opacity-90"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-transparent via-[#F59E0B] to-transparent opacity-90"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-10 top-0 z-10 h-14 bg-gradient-to-b from-[#E3101E]/12 to-transparent blur-xl"
+        className="pointer-events-none absolute inset-x-10 top-0 z-10 h-14 bg-gradient-to-b from-[#F59E0B]/14 to-transparent blur-xl"
       />
       {HUD_CORNERS.map((cornerClasses) => (
         <span

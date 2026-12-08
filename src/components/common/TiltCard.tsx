@@ -32,13 +32,13 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
   const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['7deg', '-7deg']);
   const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-7deg', '7deg']);
 
-  // Warm PCB Amber / Terracotta radial spotlight adapted for dark & light mode
+  // Warm PCB Amber (Night) / Racing Red (Day) radial spotlight
   const spotlightBg = useMotionTemplate`radial-gradient(380px circle at ${mouseX}px ${mouseY}px, ${
-    isDark ? 'rgba(245, 158, 11, 0.1)' : 'rgba(194, 65, 12, 0.05)'
+    isDark ? 'rgba(245, 158, 11, 0.1)' : 'rgba(220, 38, 38, 0.06)'
   }, transparent 75%)`;
   
   const borderSpotlight = useMotionTemplate`radial-gradient(280px circle at ${mouseX}px ${mouseY}px, ${
-    isDark ? 'rgba(251, 191, 36, 0.34)' : 'rgba(194, 65, 12, 0.24)'
+    isDark ? 'rgba(251, 191, 36, 0.34)' : 'rgba(220, 38, 38, 0.28)'
   }, transparent 70%)`;
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
@@ -92,7 +92,7 @@ export default function TiltCard({ children, className = '', onClick }: TiltCard
         } ${
           isDark
             ? 'hover:shadow-[0_14px_36px_rgba(245,158,11,0.12)]'
-            : 'hover:shadow-[0_12px_30px_rgba(194,65,12,0.1)]'
+            : 'hover:shadow-[0_12px_30px_rgba(220,38,38,0.1)]'
         } ${className}`}
       >
         {/* Outer Real Glass optical shell kept separate from preserve-3d plane for crisp 3D child hit-testing */}

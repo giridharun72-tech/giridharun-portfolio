@@ -5,8 +5,8 @@ import { useTheme } from '../../context/ThemeContext';
 const INTERACTIVE_SELECTOR =
   'a, button, [role="button"], input, textarea, select, label[for], .cursor-pointer, .interactive-hover';
 
-const NIGHT_ACCENT = '#F59E0B'; // PCB Copper
-const DAY_ACCENT = '#C2410C'; // Terracotta
+const NIGHT_ACCENT = '#F59E0B'; // Amber / Gold
+const DAY_ACCENT = '#DC2626'; // Racing Red
 const HOVER_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
 export default function CustomCursor() {

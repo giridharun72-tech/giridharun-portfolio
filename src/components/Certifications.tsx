@@ -27,11 +27,11 @@ function CertCard({
 
   return (
     <motion.div variants={staggerItemVariants} className="h-full">
-      <TiltCard className={`p-6 h-full flex flex-col justify-between ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
+      <TiltCard className={`p-6 h-full flex flex-col justify-between ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#DC2626]/70'}`}>
         <div className="flex items-start gap-4">
           <div
             className={`real-glass-recessed shrink-0 mt-0.5 h-10 w-10 rounded-lg flex items-center justify-center transition-colors ${
-              isDark ? 'text-zinc-300' : 'text-zinc-700'
+              isDark ? 'text-zinc-200' : 'text-[#111827]'
             }`}
             style={{ transform: 'translateZ(20px)' }}
           >
@@ -40,7 +40,7 @@ function CertCard({
           <div className="flex-1 min-w-0">
             <h3
               className={`text-[15px] font-semibold mb-1 leading-snug transition-colors ${
-                isDark ? 'text-zinc-100' : 'text-zinc-950'
+                isDark ? 'text-zinc-100' : 'text-[#111827]'
               }`}
               style={{ transform: 'translateZ(24px)' }}
             >
@@ -48,19 +48,19 @@ function CertCard({
             </h3>
             <p
               className={`text-[13px] mb-1 font-medium transition-colors ${
-                isDark ? 'text-zinc-400' : 'text-zinc-700'
+                isDark ? 'text-zinc-300' : 'text-[#374151]'
               }`}
               style={{ transform: 'translateZ(18px)' }}
             >
               {cert.issuer}
             </p>
-            <p className="text-[12px] text-zinc-500 mb-4 font-mono">{cert.periodOrDate}</p>
+            <p className={`text-[12px] mb-4 font-mono ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>{cert.periodOrDate}</p>
 
             {/* Score / detail */}
             {cert.scoreOrDetails && (
               <p
                 className={`text-[13px] mb-3 font-medium transition-colors ${
-                  isDark ? 'text-zinc-300' : 'text-zinc-800'
+                  isDark ? 'text-zinc-200' : 'text-[#111827]'
                 }`}
                 style={{ transform: 'translateZ(16px)' }}
               >
@@ -75,11 +75,11 @@ function CertCard({
                   <div
                     key={i}
                     className={`real-glass-recessed text-[12px] rounded-lg px-3 py-1.5 transition-colors ${
-                      isDark ? 'text-zinc-300' : 'text-zinc-700'
+                      isDark ? 'text-zinc-200' : 'text-[#374151]'
                     }`}
                   >
-                    <span className="text-zinc-500 mr-1.5">{b.label}:</span>
-                    <span className={`font-mono font-medium ${isDark ? 'text-zinc-300' : 'text-zinc-900'}`}>{b.value}</span>
+                    <span className={`mr-1.5 ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>{b.label}:</span>
+                    <span className={`font-mono font-medium ${isDark ? 'text-zinc-200' : 'text-[#111827]'}`}>{b.value}</span>
                   </div>
                 ))}
               </div>
@@ -91,8 +91,8 @@ function CertCard({
               style={{ transform: 'translateZ(20px)' }}
             >
               {cert.credentialId ? (
-                <span className="text-[11px] text-zinc-500">
-                  {cert.credentialLabel}: <span className={`font-mono ${isDark ? 'text-zinc-400' : 'text-zinc-700'}`}>{cert.credentialId}</span>
+                <span className={`text-[11px] ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>
+                  {cert.credentialLabel}: <span className={`font-mono ${isDark ? 'text-zinc-300' : 'text-[#111827]'}`}>{cert.credentialId}</span>
                 </span>
               ) : (
                 <span />
@@ -109,7 +109,7 @@ function CertCard({
                     })
                   }
                   className={`inline-flex items-center gap-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer shrink-0 ${
-                    isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
+                    isDark ? 'text-zinc-300 hover:text-[#FBBF24]' : 'text-[#111827] hover:text-[#DC2626] font-semibold'
                   }`}
                 >
                   <FileText className="h-3 w-3" /> View Certificate
@@ -120,7 +120,7 @@ function CertCard({
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 shrink-0 ${
-                    isDark ? 'text-zinc-400 hover:text-white' : 'text-zinc-700 hover:text-black font-semibold'
+                    isDark ? 'text-zinc-300 hover:text-[#FBBF24]' : 'text-[#111827] hover:text-[#DC2626] font-semibold'
                   }`}
                 >
                   <FileText className="h-3 w-3" /> View Certificate
@@ -148,11 +148,11 @@ export default function Certifications() {
             <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">VERIFIED CREDENTIALS</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-[#16171A]'
+            isDark ? 'text-white' : 'text-[#111827]'
           }`}>
             Certifications
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
             Verified credentials in electronic systems design, PCB CAD, machine learning, and MATLAB.
           </p>
         </div>

@@ -50,10 +50,10 @@ function AchievementCard({
     tone === 'gold'
       ? isDark
         ? 'bg-[#FBBF24]/12 border-[#FBBF24]/40 text-[#FBBF24]'
-        : 'bg-[#C2410C]/10 border-[#C2410C]/35 text-[#C2410C]'
+        : 'bg-[#DC2626]/10 border-[#DC2626]/35 text-[#DC2626]'
       : isDark
         ? 'bg-[#F59E0B]/10 border-[#F59E0B]/30 text-[#F59E0B]'
-        : 'bg-[#C2410C]/8 border-[#C2410C]/25 text-[#C2410C]';
+        : 'bg-[#DC2626]/8 border-[#DC2626]/25 text-[#DC2626]';
 
   return (
     <motion.div variants={staggerItemVariants} className="h-full">
@@ -62,10 +62,10 @@ function AchievementCard({
           isWinner
             ? isDark
               ? 'hover:border-[#FBBF24]/75'
-              : 'hover:border-[#C2410C]/75'
+              : 'hover:border-[#DC2626]/75'
             : isDark
               ? 'hover:border-[#F59E0B]/70'
-              : 'hover:border-[#C2410C]/70'
+              : 'hover:border-[#DC2626]/70'
         }`}
       >
         <div className="flex items-start gap-3">
@@ -81,7 +81,7 @@ function AchievementCard({
                 className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 mb-2.5 font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase transition-colors ${
                   isDark
                     ? 'border-[#FBBF24]/50 bg-[#FBBF24]/15 text-[#FBBF24]'
-                    : 'border-[#C2410C]/40 bg-[#C2410C]/10 text-[#C2410C]'
+                    : 'border-[#DC2626]/40 bg-[#DC2626]/10 text-[#DC2626]'
                 }`}
                 style={{ transform: 'translateZ(18px)' }}
               >
@@ -90,7 +90,7 @@ function AchievementCard({
             ) : (
               <span
                 className={`real-glass-recessed inline-block text-[11px] font-medium rounded-md px-2 py-0.5 mb-2 transition-colors ${
-                  isDark ? 'text-zinc-300' : 'text-[#3F3F46]'
+                  isDark ? 'text-zinc-200' : 'text-[#374151]'
                 }`}
                 style={{ transform: 'translateZ(18px)' }}
               >
@@ -99,25 +99,25 @@ function AchievementCard({
             )}
             <h3
               className={`text-[15px] font-semibold mb-1 leading-snug transition-colors ${
-                isDark ? 'text-zinc-100' : 'text-[#16171A]'
+                isDark ? 'text-zinc-100' : 'text-[#111827]'
               }`}
               style={{ transform: 'translateZ(24px)' }}
             >
               {item.title}
             </h3>
-            <p className="text-[12px] text-[var(--text-muted)] mb-2">
+            <p className={`text-[12px] mb-2 ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
               {item.organization}
             </p>
             <p
               className={`text-[13px] leading-relaxed mb-3.5 transition-colors ${
-                isDark ? 'text-[#B9BDC3]/90' : 'text-[#3F3F46]'
+                isDark ? 'text-zinc-300' : 'text-[#374151]'
               }`}
               style={{ transform: 'translateZ(14px)' }}
             >
               {item.summary}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1" style={{ transform: 'translateZ(18px)' }}>
-              <span className="font-mono text-[11px] text-[var(--text-muted)]">
+              <span className={`font-mono text-[11px] ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
                 {item.date}
               </span>
               {item.awardPhoto && (
@@ -132,7 +132,7 @@ function AchievementCard({
                   className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                     isDark
                       ? 'border-[#F59E0B]/55 bg-[#F59E0B]/10 text-[#FBBF24] hover:border-[#FBBF24] hover:bg-[#F59E0B]/20 hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
-                      : 'border-[#C2410C]/55 bg-[#C2410C]/10 text-[#C2410C] hover:border-[#9A3412] hover:bg-[#C2410C] hover:text-white'
+                      : 'border-[#DC2626] bg-[#DC2626] text-white hover:border-[#B91C1C] hover:bg-[#B91C1C]'
                   }`}
                 >
                   <ImageIcon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -153,7 +153,7 @@ function AchievementCard({
                     className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                       isDark
                         ? 'border-[#F59E0B]/55 bg-[#F59E0B]/10 text-[#FBBF24] hover:border-[#FBBF24] hover:bg-[#F59E0B]/20 hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
-                        : 'border-[#C2410C]/55 bg-[#C2410C]/10 text-[#C2410C] hover:border-[#9A3412] hover:bg-[#C2410C] hover:text-white'
+                        : 'border-[#DC2626] bg-[#DC2626] text-white hover:border-[#B91C1C] hover:bg-[#B91C1C]'
                     }`}
                   >
                     <FileText className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -164,8 +164,8 @@ function AchievementCard({
                     download={item.nominationDownloadName || 'MKCE_SIH2026_Nomination_NEURONEX.pdf'}
                     className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
                       isDark
-                        ? 'text-[var(--text-muted)] hover:text-[#FBBF24]'
-                        : 'text-[#3F3F46] hover:text-[#C2410C]'
+                        ? 'text-zinc-300 hover:text-[#FBBF24]'
+                        : 'text-[#374151] hover:text-[#DC2626]'
                     }`}
                   >
                     <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -183,7 +183,7 @@ function AchievementCard({
                     )
                   }
                   className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
-                    isDark ? 'text-zinc-400 hover:text-white' : 'text-[#3F3F46] hover:text-[#C2410C] font-semibold'
+                    isDark ? 'text-zinc-300 hover:text-[#FBBF24]' : 'text-[#111827] hover:text-[#DC2626] font-semibold'
                   }`}
                 >
                   <FileCheck2 className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} /> View Certificate
@@ -196,8 +196,8 @@ function AchievementCard({
                   rel="noopener noreferrer"
                   className={`inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
                     isDark
-                      ? 'text-[var(--text-muted)] hover:text-[#FBBF24]'
-                      : 'text-[#3F3F46] hover:text-[#C2410C]'
+                      ? 'text-zinc-300 hover:text-[#FBBF24]'
+                      : 'text-[#374151] hover:text-[#DC2626]'
                   }`}
                 >
                   <span>Official MKCE Post</span>
@@ -232,11 +232,11 @@ export default function Achievements() {
             <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">HONORS &amp; LEADERSHIP</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-[#16171A]'
+            isDark ? 'text-white' : 'text-[#111827]'
           }`}>
             Achievements
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
             Hackathons, national competitions, and leadership in electronics &amp; embedded systems.
           </p>
         </div>

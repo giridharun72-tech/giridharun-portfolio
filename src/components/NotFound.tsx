@@ -11,7 +11,7 @@ export default function NotFound() {
           className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 mb-6 font-mono text-[11px] uppercase tracking-[0.16em] ${
             isDark
               ? 'border-[#F59E0B]/30 bg-[#16171A]/85 text-[#FBBF24]'
-              : 'border-[#C2410C]/35 bg-white text-[#C2410C] shadow-xs'
+              : 'border-[#DC2626]/35 bg-white text-[#DC2626] shadow-xs'
           }`}
         >
           <Radio className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
@@ -20,7 +20,7 @@ export default function NotFound() {
 
         <h1
           className={`text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight mb-4 ${
-            isDark ? 'text-[#F59E0B]' : 'text-[#C2410C]'
+            isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'
           }`}
         >
           404 — Page Not Found
@@ -28,7 +28,7 @@ export default function NotFound() {
 
         <p
           className={`text-[15px] sm:text-[16px] leading-relaxed mb-8 max-w-xl mx-auto ${
-            isDark ? 'text-[#B9BDC3]' : 'text-[#3F3F46]'
+            isDark ? 'text-zinc-300' : 'text-[#374151]'
           }`}
         >
           The requested route could not be resolved on Giridharun S&apos;s engineering portfolio.
@@ -41,7 +41,7 @@ export default function NotFound() {
             className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-6 py-3 text-[13px] font-bold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber cta-lift ${
               isDark
                 ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24]'
-                : 'bg-[#C2410C] text-white hover:bg-[#9A3412]'
+                : 'bg-[#DC2626] text-white hover:bg-[#B91C1C]'
             }`}
           >
             <ArrowLeft className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -52,8 +52,8 @@ export default function NotFound() {
             href="/#projects"
             className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-3 text-[13px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
               isDark
-                ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5]'
-                : 'border-[#16171A]/15 bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C]'
+                ? 'border-white/15 bg-[#16171A]/80 text-zinc-200 hover:border-[#F59E0B]/75 hover:text-[#FBBF24]'
+                : 'border-[#111827]/15 bg-white text-[#111827] hover:border-[#DC2626] hover:text-[#DC2626]'
             }`}
           >
             <Compass className="h-4 w-4 shrink-0" strokeWidth={1.75} />
@@ -64,8 +64,8 @@ export default function NotFound() {
             href="/#contact"
             className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-5 py-3 text-[13px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 focus-amber ${
               isDark
-                ? 'border-white/15 bg-[#16171A]/80 text-[#B9BDC3] hover:border-[#F59E0B]/75 hover:text-[#F4F4F5]'
-                : 'border-[#16171A]/15 bg-white text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C]'
+                ? 'border-white/15 bg-[#16171A]/80 text-zinc-200 hover:border-[#F59E0B]/75 hover:text-[#FBBF24]'
+                : 'border-[#111827]/15 bg-white text-[#111827] hover:border-[#DC2626] hover:text-[#DC2626]'
             }`}
           >
             <span>Contact</span>

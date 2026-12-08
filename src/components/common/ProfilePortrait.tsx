@@ -51,7 +51,7 @@ export default function ProfilePortrait({ className = '' }: ProfilePortraitProps
           className={`relative aspect-[4/4.5] w-full rounded-2xl overflow-hidden border-2 transition-all duration-500 ${
             isDark
               ? 'border-[#F59E0B]/90 bg-[#16171A] shadow-xl group-hover:border-[#FBBF24]'
-              : 'border-[#C2410C]/90 bg-white shadow-lg group-hover:border-[#9A3412]'
+              : 'border-[#DC2626]/90 bg-white shadow-lg group-hover:border-[#B91C1C]'
           }`}
         >
           <img

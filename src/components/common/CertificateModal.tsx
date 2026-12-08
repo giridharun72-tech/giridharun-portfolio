@@ -218,8 +218,8 @@ export default function CertificateModal({
                         <div className={`${MODAL_RECESSED_CLASSES} h-12 w-12 rounded-xl flex items-center justify-center text-zinc-300 mb-1`}>
                           <FileText className="h-6 w-6" />
                         </div>
-                        <p className="text-sm font-medium text-zinc-200">{title}</p>
-                        <p className="text-xs text-zinc-400 max-w-xs">
+                        <p className="text-sm font-medium text-zinc-100">{title}</p>
+                        <p className="text-xs text-zinc-300 max-w-xs">
                           Tap below to view or download the full-clarity official PDF certificate.
                         </p>
                       </div>

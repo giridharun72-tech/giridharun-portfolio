@@ -37,11 +37,11 @@ export default function Skills() {
             <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">TECHNICAL ARSENAL</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
-            isDark ? 'text-white' : 'text-[#16171A]'
+            isDark ? 'text-white' : 'text-[#111827]'
           }`}>
             Technical Skills
           </h2>
-          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-400' : 'text-[#3F3F46]'}`}>
+          <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
             Core competencies across hardware, firmware, software, and cloud platforms.
           </p>
         </div>
@@ -61,18 +61,18 @@ export default function Skills() {
               variants={staggerItemVariants}
               className="h-full"
             >
-              <TiltCard className={`p-6 h-full flex flex-col justify-between ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#C2410C]/70'}`}>
+              <TiltCard className={`p-6 h-full flex flex-col justify-between ${isDark ? 'hover:border-[#F59E0B]/70' : 'hover:border-[#DC2626]/70'}`}>
                 <div>
                   <h3
                     className={`text-[15px] font-semibold mb-1 transition-colors ${
-                      isDark ? 'text-zinc-100' : 'text-[#16171A]'
+                      isDark ? 'text-zinc-100' : 'text-[#111827]'
                     }`}
                     style={{ transform: 'translateZ(24px)' }}
                   >
                     {cat.title}
                   </h3>
                   <p
-                    className="text-[12px] text-[var(--text-muted)] mb-4"
+                    className={`text-[12px] mb-4 ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}
                     style={{ transform: 'translateZ(14px)' }}
                   >
                     {cat.description}
@@ -90,8 +90,8 @@ export default function Skills() {
                       variants={pillItemVariants}
                       className={`real-glass-recessed text-[11px] rounded px-2.5 py-1 select-none cursor-default transition-colors ${
                         isDark
-                          ? 'text-zinc-200 hover:border-[#E3101E]/60 hover:text-white'
-                          : 'text-[#16171A] hover:border-[#C2410C] hover:text-[#C2410C] font-medium'
+                          ? 'text-zinc-200 hover:border-[#F59E0B]/60 hover:text-[#FBBF24]'
+                          : 'text-[#111827] hover:border-[#DC2626] hover:text-[#DC2626] font-medium'
                       }`}
                     >
                       {s.name}

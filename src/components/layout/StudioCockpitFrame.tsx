@@ -101,7 +101,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
           className={`fixed top-0 left-0 right-0 h-[2.5px] origin-left z-[60] pointer-events-none ${
             isDark
               ? 'bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FBBF24] shadow-[0_0_12px_rgba(245,158,11,0.85),0_1px_6px_rgba(217,119,6,0.5)]'
-              : 'bg-[#C2410C] shadow-[0_0_10px_rgba(194,65,12,0.45)]'
+              : 'bg-[#DC2626] shadow-[0_0_10px_rgba(220,38,38,0.45)]'
           }`}
         />
 
@@ -125,11 +125,11 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               {/* Left: Brand Identity */}
               <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 whitespace-nowrap xl:justify-self-start">
                 <a href="#" className="inline-flex h-9 items-center group rounded-full cursor-pointer focus-amber">
-                  <span className={`text-[13px] sm:text-[14px] font-bold tracking-tight transition-colors ${isDark ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] group-hover:text-[#FBBF24]' : 'text-[#16171A] group-hover:text-[#C2410C]'}`}>
+                  <span className={`text-[13px] sm:text-[14px] font-bold tracking-tight transition-colors ${isDark ? 'text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)] group-hover:text-[#FBBF24]' : 'text-[#111827] group-hover:text-[#DC2626]'}`}>
                     {PERSONAL_INFO.name}
                   </span>
                 </a>
-                <span className={`hidden xl:inline-block text-[11px] font-mono border-l pl-3 ${isDark ? 'text-zinc-300/80 border-white/20' : 'text-[#3F3F46] border-[#16171A]/20'}`}>
+                <span className={`hidden xl:inline-block text-[11px] font-mono border-l pl-3 ${isDark ? 'text-zinc-300 border-white/20' : 'text-[#374151] border-[#111827]/20'}`}>
                   B.E. ECE
                 </span>
               </div>
@@ -140,7 +140,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                 className={`hidden md:flex h-9 items-center gap-0.5 rounded-full border px-1 transition-colors xl:justify-self-center ${
                   isDark
                     ? 'border-white/14 bg-white/[0.04]'
-                    : 'border-[#16171A]/10 bg-white/45'
+                    : 'border-[#111827]/12 bg-white/55'
                 }`}
               >
                 {NAV_LINKS.map((link) => {
@@ -151,8 +151,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                       href={link.href}
                       className={`relative whitespace-nowrap rounded-full px-2.5 lg:px-3 py-1 text-[12px] font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                         isActive
-                          ? (isDark ? 'text-white font-semibold' : 'text-[#C2410C] font-semibold')
-                          : (isDark ? 'text-zinc-200/80 hover:text-white' : 'text-[#16171A]/80 hover:text-[#C2410C]')
+                          ? (isDark ? 'text-[#FBBF24] font-semibold' : 'text-[#DC2626] font-semibold')
+                          : (isDark ? 'text-zinc-200 hover:text-[#FBBF24]' : 'text-[#374151] hover:text-[#DC2626]')
                       }`}
                     >
                       {isActive && (
@@ -175,7 +175,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               {/* Right: IST Live Clock -> Liquid Specular Resume Pill -> Icon-Only Theme Button */}
               <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 xl:justify-self-end">
                 {time && (
-                  <div className={`hidden xl:inline-flex h-9 items-center whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-200/80' : 'text-[#3F3F46]'}`}>
+                  <div className={`hidden xl:inline-flex h-9 items-center whitespace-nowrap text-[11px] font-mono ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
                     {time}
                   </div>
                 )}
@@ -187,7 +187,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   className={`hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber cta-lift ${
                     isDark
                       ? 'border-[#F59E0B]/60 bg-[#F59E0B]/16 text-[#FBBF24] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_4px_14px_rgba(245,158,11,0.18)] hover:bg-[#F59E0B] hover:text-[#16171A] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_0_24px_rgba(245,158,11,0.34)]'
-                      : 'border-[#C2410C]/65 bg-[#C2410C]/10 text-[#C2410C] shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] hover:bg-[#C2410C] hover:text-white hover:shadow-[0_4px_16px_rgba(194,65,12,0.28)]'
+                      : 'border-[#DC2626] bg-[#DC2626] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_14px_rgba(220,38,38,0.22)] hover:bg-[#B91C1C] hover:border-[#B91C1C] hover:shadow-[0_6px_18px_rgba(220,38,38,0.32)]'
                   }`}
                 >
                   <Download className="h-3.5 w-3.5 shrink-0" />
@@ -203,16 +203,16 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   onClick={() => setMobileOpen(!mobileOpen)}
                   className={`md:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                     isDark
-                      ? 'border-white/22 bg-white/[0.08] text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] hover:text-white hover:bg-white/[0.14]'
-                      : 'border-white/75 bg-white/70 text-zinc-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] hover:text-[#C2410C]'
+                      ? 'border-white/22 bg-white/[0.08] text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.35)] hover:text-[#FBBF24] hover:bg-white/[0.14]'
+                      : 'border-white/75 bg-white/75 text-[#111827] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] hover:text-[#DC2626]'
                   }`}
                   aria-label="Toggle Navigation"
                   aria-expanded={mobileOpen}
                 >
                   <div className="w-4 h-3.5 flex flex-col justify-between">
-                    <span className={`h-0.5 w-full transition-transform ${isDark ? 'bg-zinc-200' : 'bg-zinc-700'} ${mobileOpen ? 'rotate-45 translate-y-[6px]' : ''}`} />
-                    <span className={`h-0.5 w-full transition-opacity ${isDark ? 'bg-zinc-200' : 'bg-zinc-700'} ${mobileOpen ? 'opacity-0' : ''}`} />
-                    <span className={`h-0.5 w-full transition-transform ${isDark ? 'bg-zinc-200' : 'bg-zinc-700'} ${mobileOpen ? '-rotate-45 -translate-y-[6px]' : ''}`} />
+                    <span className={`h-0.5 w-full transition-transform ${isDark ? 'bg-zinc-200' : 'bg-[#111827]'} ${mobileOpen ? 'rotate-45 translate-y-[6px]' : ''}`} />
+                    <span className={`h-0.5 w-full transition-opacity ${isDark ? 'bg-zinc-200' : 'bg-[#111827]'} ${mobileOpen ? 'opacity-0' : ''}`} />
+                    <span className={`h-0.5 w-full transition-transform ${isDark ? 'bg-zinc-200' : 'bg-[#111827]'} ${mobileOpen ? '-rotate-45 -translate-y-[6px]' : ''}`} />
                   </div>
                 </button>
               </div>
@@ -225,7 +225,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               className={`liquid-glass-nav md:hidden absolute left-0 right-0 top-full mt-2.5 rounded-3xl px-5 py-4 ${
-                isDark ? 'text-zinc-200' : 'text-[#16171A]'
+                isDark ? 'text-zinc-200' : 'text-[#111827]'
               }`}
             >
               <div className="relative z-10 flex flex-col gap-1.5">
@@ -238,17 +238,17 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                       onClick={() => setMobileOpen(false)}
                       className={`rounded-full px-3.5 py-2 text-[14px] font-medium cursor-pointer focus-amber transition-colors ${
                         isActive
-                          ? `liquid-glass-pill-active ${isDark ? 'text-white' : 'text-[#C2410C]'} font-semibold`
+                          ? `liquid-glass-pill-active ${isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'} font-semibold`
                           : isDark
-                          ? 'hover:text-white hover:bg-white/[0.06]'
-                          : 'hover:text-[#C2410C] hover:bg-black/[0.04]'
+                          ? 'hover:text-[#FBBF24] hover:bg-white/[0.06]'
+                          : 'hover:text-[#DC2626] hover:bg-black/[0.04]'
                       }`}
                     >
                       {link.label}
                     </a>
                   );
                 })}
-                <div className={`mt-2 flex items-center justify-between gap-3 border-t pt-3 ${isDark ? 'border-white/15' : 'border-[#16171A]/12'}`}>
+                <div className={`mt-2 flex items-center justify-between gap-3 border-t pt-3 ${isDark ? 'border-white/15' : 'border-[#111827]/12'}`}>
                   <a
                     href="/assets/giridharun_resume.pdf"
                     download="Giridharun_S_Resume.pdf"
@@ -256,14 +256,14 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                     className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                       isDark
                         ? 'border-[#F59E0B]/60 bg-[#F59E0B]/16 text-[#FBBF24] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[#F59E0B] hover:text-[#16171A]'
-                        : 'border-[#C2410C]/70 bg-[#C2410C]/10 text-[#C2410C] hover:bg-[#C2410C] hover:text-white'
+                        : 'border-[#DC2626] bg-[#DC2626] text-white hover:bg-[#B91C1C]'
                     }`}
                   >
                     <Download className="h-4 w-4 shrink-0" />
                     <span>Resume</span>
                   </a>
                   {time && (
-                    <span className={`font-mono text-[11px] ${isDark ? 'text-zinc-300/80' : 'text-[#3F3F46]'}`}>
+                    <span className={`font-mono text-[11px] ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
                       {time}
                     </span>
                   )}

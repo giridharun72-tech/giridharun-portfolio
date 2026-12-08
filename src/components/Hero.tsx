@@ -85,10 +85,24 @@ export default function Hero() {
             {/* Status Pill */}
             <motion.div {...fade(0.08)} className="mb-6">
               <div
-                className={`real-glass-card inline-flex items-center rounded-full px-3.5 py-1.5 transition-colors ${
+                className={`real-glass-card inline-flex items-center gap-2.5 rounded-full px-3.5 py-1.5 transition-colors ${
                   isDark ? 'text-zinc-200' : 'text-[#374151]'
                 }`}
               >
+                <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                  {!prefersReducedMotion && (
+                    <span
+                      className={`absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping motion-reduce:animate-none ${
+                        isDark ? 'bg-[#F59E0B]' : 'bg-[#DC2626]'
+                      }`}
+                    />
+                  )}
+                  <span
+                    className={`relative inline-flex h-2 w-2 rounded-full ${
+                      isDark ? 'bg-[#F59E0B]' : 'bg-[#DC2626]'
+                    }`}
+                  />
+                </span>
                 <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
                   Open to Internships · Embedded Systems · IoT · Core ECE
                 </span>

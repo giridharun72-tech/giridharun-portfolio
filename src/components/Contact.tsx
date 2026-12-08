@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { Mail, Phone, Copy, Check, ExternalLink, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon } from './common/Icons';
 import SectionTransition from './common/SectionTransition';
 import TiltCard from './common/TiltCard';
+import TransmissionStatusModal from './common/TransmissionStatusModal';
 import { DEFAULT_GLASS_VARS, handleGlassPointerMove } from './common/glassPrimitives';
 import { RealGlassLayers, SectionGlassBacklight } from './common/ModalHudOverlay';
 import { useTheme } from '../context/ThemeContext';
@@ -122,6 +123,11 @@ export default function Contact() {
   const [botcheck, setBotcheck] = useState(false);
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const handleCloseModal = useCallback(() => {
+    setModalOpen(false);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -150,6 +156,7 @@ export default function Contact() {
       const data = await response.json();
       if (response.ok && data.success) {
         setStatus('success');
+        setModalOpen(true);
         setName('');
         setEmail('');
         setMessage('');
@@ -159,10 +166,12 @@ export default function Contact() {
         setErrorMessage(
           data.message || 'Unable to deliver your message right now (service limit or server error).'
         );
+        setModalOpen(true);
       }
     } catch {
       setStatus('error');
       setErrorMessage('Network error while sending. Your message has been preserved.');
+      setModalOpen(true);
     }
   };
 
@@ -379,6 +388,14 @@ export default function Contact() {
         </div>
         </div>
       </div>
+
+      <TransmissionStatusModal
+        isOpen={modalOpen}
+        mode={status === 'error' ? 'error' : 'success'}
+        errorMessage={errorMessage}
+        contactEmail={PERSONAL_INFO.email}
+        onClose={handleCloseModal}
+      />
     </SectionTransition>
   );
 }

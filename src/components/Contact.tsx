@@ -166,6 +166,12 @@ export default function Contact() {
     }
   };
 
+  const fieldClasses = `w-full rounded-lg border px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
+    isDark
+      ? 'border-white/12 bg-[#09090B]/70 text-zinc-100 placeholder:text-zinc-400 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
+      : 'border-[#111827]/15 bg-white/80 text-[#111827] placeholder:text-zinc-500 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]/30'
+  }`;
+
   return (
     <SectionTransition id="contact" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
@@ -256,11 +262,7 @@ export default function Contact() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
-                        isDark
-                          ? 'text-zinc-100 placeholder:text-zinc-400 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                          : 'text-[#111827] placeholder:text-zinc-500 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]/30'
-                      }`}
+                      className={fieldClasses}
                     />
                   </div>
                   <div>
@@ -280,11 +282,7 @@ export default function Contact() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none transition-colors ${
-                        isDark
-                          ? 'text-zinc-100 placeholder:text-zinc-400 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                          : 'text-[#111827] placeholder:text-zinc-500 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]/30'
-                      }`}
+                      className={fieldClasses}
                     />
                   </div>
                 </div>
@@ -306,11 +304,7 @@ export default function Contact() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share a project idea, internship opportunity, or hardware question..."
-                    className={`real-glass-recessed w-full rounded-lg px-3.5 py-2.5 text-[13px] outline-none resize-none transition-colors ${
-                      isDark
-                        ? 'text-zinc-100 placeholder:text-zinc-400 focus:border-[#F59E0B]/70 focus:ring-1 focus:ring-[#F59E0B]/30'
-                        : 'text-[#111827] placeholder:text-zinc-500 focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]/30'
-                    }`}
+                    className={`${fieldClasses} resize-none`}
                   />
                 </div>
 

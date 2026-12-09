@@ -10,11 +10,11 @@ const NIGHT_ACCENT = '#F59E0B';
 const DAY_ACCENT = '#DC2626';
 const HUD_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
 
-const RETICLE_CORNERS = [
-  'top-0 left-0 border-t-[1.5px] border-l-[1.5px]',
-  'top-0 right-0 border-t-[1.5px] border-r-[1.5px]',
-  'bottom-0 left-0 border-b-[1.5px] border-l-[1.5px]',
-  'bottom-0 right-0 border-b-[1.5px] border-r-[1.5px]',
+const CROSSHAIR_TICKS = [
+  'top-0 left-1/2 -translate-x-1/2 w-[1.5px] h-[3px]',
+  'right-0 top-1/2 -translate-y-1/2 w-[3px] h-[1.5px]',
+  'bottom-0 left-1/2 -translate-x-1/2 w-[1.5px] h-[3px]',
+  'left-0 top-1/2 -translate-y-1/2 w-[3px] h-[1.5px]',
 ] as const;
 
 const SPARK_ANGLES = [45, 135, 225, 315] as const;
@@ -99,21 +99,16 @@ export default function CustomCursor() {
         return;
       }
 
-      dotEl.style.width = isPressed ? '3px' : '4px';
-      dotEl.style.height = isPressed ? '3px' : '4px';
+      dotEl.style.width = isPressed ? '3px' : '3.5px';
+      dotEl.style.height = isPressed ? '3px' : '3.5px';
       dotEl.style.borderRadius = '9999px';
 
-      const diameter = isPressed ? 22 : mode === 'interactive' ? 42 : 28;
+      const diameter = isPressed ? 18 : mode === 'interactive' ? 36 : 24;
       const rot = mode === 'interactive' ? '45deg' : '0deg';
       ringEl.style.opacity = '1';
       ringEl.style.width = `${diameter}px`;
       ringEl.style.height = `${diameter}px`;
-      ringEl.style.borderColor =
-        mode === 'interactive'
-          ? color
-          : isDarkRef.current
-          ? 'rgba(245, 158, 11, 0.55)'
-          : 'rgba(220, 38, 38, 0.55)';
+      ringEl.style.borderColor = color;
       ringEl.style.boxShadow = mode === 'interactive' ? softGlow : 'none';
       ringEl.style.transform = `rotate(${rot})`;
     };
@@ -317,7 +312,6 @@ export default function CustomCursor() {
   if (!enabled || typeof document === 'undefined') return null;
 
   const accentColor = isDark ? NIGHT_ACCENT : DAY_ACCENT;
-  const cornerAccent = isDark ? 'border-[#FBBF24]' : 'border-[#DC2626]';
 
   return createPortal(
     <div
@@ -342,8 +336,8 @@ export default function CustomCursor() {
           ref={dotInnerRef}
           style={{
             display: 'block',
-            width: '4px',
-            height: '4px',
+            width: '3.5px',
+            height: '3.5px',
             borderRadius: '9999px',
             backgroundColor: accentColor,
             transition: `width 150ms ${HUD_EASE}, height 150ms ${HUD_EASE}, border-radius 150ms ${HUD_EASE}`,
@@ -351,7 +345,7 @@ export default function CustomCursor() {
         />
       </div>
 
-      {/* Layer 2: Lagging Outer Telemetry Reticle Ring + 4 Corner HUD Brackets */}
+      {/* Layer 2: Circular Crosshair Outer Ring + 4 Inward Crosshair Ticks */}
       <div
         ref={outerWrapRef}
         style={{
@@ -368,17 +362,18 @@ export default function CustomCursor() {
           ref={ringRef}
           style={{
             position: 'relative',
-            width: 28,
-            height: 28,
+            width: 24,
+            height: 24,
             borderRadius: '9999px',
-            border: `1px solid ${isDark ? 'rgba(245, 158, 11, 0.55)' : 'rgba(220, 38, 38, 0.55)'}`,
-            transition: `width 200ms ${HUD_EASE}, height 200ms ${HUD_EASE}, transform 200ms ${HUD_EASE}, opacity 160ms ease, border-color 180ms ease, box-shadow 200ms ease`,
+            border: `1.5px solid ${accentColor}`,
+            transition: `width 180ms ${HUD_EASE}, height 180ms ${HUD_EASE}, transform 180ms ${HUD_EASE}, opacity 160ms ease, border-color 180ms ease, box-shadow 180ms ease`,
           }}
         >
-          {RETICLE_CORNERS.map((cornerClasses) => (
+          {CROSSHAIR_TICKS.map((tickClasses) => (
             <span
-              key={cornerClasses}
-              className={`pointer-events-none absolute h-1.5 w-1.5 ${cornerClasses} ${cornerAccent}`}
+              key={tickClasses}
+              style={{ backgroundColor: accentColor }}
+              className={`pointer-events-none absolute ${tickClasses}`}
             />
           ))}
         </div>

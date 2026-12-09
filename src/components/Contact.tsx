@@ -227,7 +227,7 @@ export default function Contact() {
                   </svg>
                 }
               />
-              <SocialGlassLink href={PERSONAL_INFO.iotHub} label="IoT Hub" />
+              <SocialGlassLink href={PERSONAL_INFO.iotHub} label="Olymbia" />
             </div>
           </div>
 

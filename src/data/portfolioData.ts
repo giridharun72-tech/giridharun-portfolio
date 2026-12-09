@@ -69,10 +69,10 @@ export const ACHIEVEMENTS: Achievement[] = [
     subtitle: 'National Science Day Celebration & Innovation Showcase',
     organization: 'M. Kumarasamy College of Engineering, Karur',
     date: '28 February 2026',
-    topic: 'Smart Wealth Device Early Detect',
+    topic: 'Smart Health Device Early Detect',
     badge: 'Innovator Showcase',
     certificateImage: '/certificates/project-exhibition-2026.png',
-    summary: 'Demonstrated hardware prototype for "Smart Wealth Device Early Detect" focused on preventative telemetry and early fault detection.',
+    summary: 'Demonstrated hardware prototype for "Smart Health Device Early Detect" focused on preventative telemetry and early fault detection.',
   },
   {
     id: 'eminence-association',

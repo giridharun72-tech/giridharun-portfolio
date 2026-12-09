@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowDown, Download, MapPin, Trophy } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, MapPin, Trophy } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
 import ProfilePortrait from './common/ProfilePortrait';
@@ -76,23 +76,55 @@ export default function Hero() {
     }
   };
 
+  const handleInternshipPillClick = () => {
+    scrollToSection('contact');
+    window.dispatchEvent(
+      new CustomEvent('portfolio:highlight-target', { detail: { id: 'direct-message' } })
+    );
+    window.setTimeout(
+      () => {
+        const input = document.getElementById('contact-name') as HTMLInputElement | null;
+        input?.focus({ preventScroll: true });
+      },
+      prefersReducedMotion ? 50 : 420
+    );
+  };
+
+  const handleWhizzhackPillClick = () => {
+    scrollToSection('achievements');
+    window.dispatchEvent(
+      new CustomEvent('portfolio:highlight-target', { detail: { id: 'whizzhack-26' } })
+    );
+  };
+
   return (
     <section ref={heroRef} id="hero" className="relative min-h-[640px] md:min-h-[760px] md:max-h-[960px] flex items-center">
       <div className="mx-auto w-full max-w-6xl px-6 pt-24 pb-16 md:pt-28 md:pb-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
           {/* ─── Left Column: Split-Screen ECE Narrative & CTAs ─── */}
           <div className="lg:col-span-7 relative z-10 text-left">
-            {/* Status Pill */}
+            {/* Interactive Internship Status Pill */}
             <motion.div {...fade(0.08)} className="mb-6">
-              <div
-                className={`real-glass-card inline-flex items-center rounded-full px-3.5 py-1.5 transition-colors ${
-                  isDark ? 'text-zinc-200' : 'text-[#374151]'
+              <button
+                type="button"
+                onClick={handleInternshipPillClick}
+                aria-label="Open to Internships — Jump to Direct Message form"
+                className={`group real-glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 cursor-pointer focus-amber transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:hover:translate-y-0 ${
+                  isDark
+                    ? 'text-zinc-200 hover:border-[#F59E0B]/65 hover:text-white hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
+                    : 'text-[#374151] hover:border-[#DC2626]/65 hover:text-[#111827] hover:shadow-[0_6px_20px_rgba(220,38,38,0.2)]'
                 }`}
               >
                 <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
                   Open to Internships · Embedded Systems · IoT · Core ECE
                 </span>
-              </div>
+                <ArrowRight
+                  className={`h-3.5 w-3.5 shrink-0 opacity-75 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 ${
+                    isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
             </motion.div>
 
             {/* Greeting */}
@@ -236,11 +268,14 @@ export default function Hero() {
               {...fade(0.44)}
               className="flex flex-wrap items-center gap-3 text-[12px]"
             >
-              <div
-                className={`real-glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 transition-colors ${
+              <button
+                type="button"
+                onClick={handleWhizzhackPillClick}
+                aria-label="WHIZZHACK'26 1st Prize — Jump to Achievements"
+                className={`group real-glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 cursor-pointer focus-amber transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:hover:translate-y-0 ${
                   isDark
-                    ? 'text-[#F4F4F5] shadow-[0_0_16px_rgba(217,119,6,0.12)]'
-                    : 'text-[#111827]'
+                    ? 'text-[#F4F4F5] shadow-[0_0_16px_rgba(217,119,6,0.12)] hover:border-[#F59E0B]/70 hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
+                    : 'text-[#111827] hover:border-[#DC2626]/65 hover:shadow-[0_6px_20px_rgba(220,38,38,0.2)]'
                 }`}
               >
                 <Trophy className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'}`} />
@@ -248,7 +283,7 @@ export default function Hero() {
                 <span className={isDark ? 'text-zinc-200' : 'text-[#374151]'}>
                   · 1st Prize (Hardware)
                 </span>
-              </div>
+              </button>
 
               <div
                 className={`inline-flex items-center gap-1.5 px-2 py-1 ${

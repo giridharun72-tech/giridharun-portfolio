@@ -3,27 +3,38 @@ import { createPortal } from 'react-dom';
 import { useTheme } from '../../context/ThemeContext';
 
 const INTERACTIVE_SELECTOR =
-  'a, button, [role="button"], input, textarea, select, label[for], .cursor-pointer, .interactive-hover';
+  'a, button, [role="button"], .tactile-press-card, .cursor-pointer, .interactive-hover';
+const TEXT_INPUT_SELECTOR = 'input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), textarea, select, [contenteditable="true"]';
 
-const NIGHT_ACCENT = '#F59E0B'; // Amber / Gold
-const DAY_ACCENT = '#DC2626'; // Racing Red
-const HOVER_EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const NIGHT_ACCENT = '#F59E0B';
+const DAY_ACCENT = '#DC2626';
+const HUD_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+const RETICLE_CORNERS = [
+  'top-0 left-0 border-t-[1.5px] border-l-[1.5px]',
+  'top-0 right-0 border-t-[1.5px] border-r-[1.5px]',
+  'bottom-0 left-0 border-b-[1.5px] border-l-[1.5px]',
+  'bottom-0 right-0 border-b-[1.5px] border-r-[1.5px]',
+] as const;
+
+const SPARK_ANGLES = [45, 135, 225, 315] as const;
 
 export default function CustomCursor() {
   const { isDark } = useTheme();
   const [enabled, setEnabled] = useState(false);
 
   const overlayRef = useRef<HTMLDivElement>(null);
-  const reticleRef = useRef<HTMLDivElement>(null);
+  const dotWrapRef = useRef<HTMLDivElement>(null);
+  const dotInnerRef = useRef<HTMLSpanElement>(null);
+  const outerWrapRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const ticksRef = useRef<HTMLDivElement>(null);
 
   const isDarkRef = useRef(isDark);
   useEffect(() => {
     isDarkRef.current = isDark;
   }, [isDark]);
 
-  // Enable only on fine-pointer desktop devices with hover and reduced-motion off
+  // Enable strictly on desktop fine-pointer devices with hover and reduced-motion off
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -61,137 +72,212 @@ export default function CustomCursor() {
     const overlayEl = overlayRef.current;
     let animId = 0;
     let visible = false;
-    let isHovered = false;
-    let isClicked = false;
-    let dirtyPosition = false;
+    let mode: 'default' | 'interactive' | 'text' = 'default';
+    let isPressed = false;
+    let hasMoved = false;
 
-    const pointer = { x: -100, y: -100 };
+    const pointer = { x: -120, y: -120 };
+    const lagged = { x: -120, y: -120 };
 
-    const applyReticleState = () => {
+    const applyVisualState = () => {
+      const dotEl = dotInnerRef.current;
       const ringEl = ringRef.current;
-      const ticksEl = ticksRef.current;
-      if (!ringEl || !ticksEl) return;
+      if (!dotEl || !ringEl) return;
 
-      const diameter = isClicked ? 18 : isHovered ? 36 : 24;
-      const timing = isClicked ? '120ms ease-out' : `180ms ${HOVER_EASING}`;
+      const color = isDarkRef.current ? NIGHT_ACCENT : DAY_ACCENT;
+      const softGlow = isDarkRef.current
+        ? '0 0 16px rgba(245, 158, 11, 0.32)'
+        : '0 0 14px rgba(220, 38, 38, 0.24)';
 
-      ringEl.style.transition = `width ${timing}, height ${timing}`;
+      if (mode === 'text') {
+        // Vertical subtle text beam, hide outer HUD reticle
+        dotEl.style.width = '2px';
+        dotEl.style.height = '18px';
+        dotEl.style.borderRadius = '2px';
+        ringEl.style.opacity = '0';
+        ringEl.style.transform = 'scale(0.6)';
+        return;
+      }
+
+      dotEl.style.width = isPressed ? '3px' : '4px';
+      dotEl.style.height = isPressed ? '3px' : '4px';
+      dotEl.style.borderRadius = '9999px';
+
+      const diameter = isPressed ? 22 : mode === 'interactive' ? 42 : 28;
+      const rot = mode === 'interactive' ? '45deg' : '0deg';
+      ringEl.style.opacity = '1';
       ringEl.style.width = `${diameter}px`;
       ringEl.style.height = `${diameter}px`;
-
-      ticksEl.style.transform = isHovered ? 'rotate(45deg)' : 'rotate(0deg)';
+      ringEl.style.borderColor =
+        mode === 'interactive'
+          ? color
+          : isDarkRef.current
+          ? 'rgba(245, 158, 11, 0.55)'
+          : 'rgba(220, 38, 38, 0.55)';
+      ringEl.style.boxShadow = mode === 'interactive' ? softGlow : 'none';
+      ringEl.style.transform = `rotate(${rot})`;
     };
 
     const setVisibility = (show: boolean) => {
       if (visible === show) return;
       visible = show;
-      if (reticleRef.current) {
-        reticleRef.current.style.opacity = show ? '1' : '0';
-      }
+      const opacity = show ? '1' : '0';
+      if (dotWrapRef.current) dotWrapRef.current.style.opacity = opacity;
+      if (outerWrapRef.current) outerWrapRef.current.style.opacity = opacity;
     };
 
-    const spawnClickRipple = (x: number, y: number) => {
+    const spawnSignalPulse = (x: number, y: number) => {
       if (!overlayEl) return;
 
       const color = isDarkRef.current ? NIGHT_ACCENT : DAY_ACCENT;
-      const ripple = document.createElement('div');
-      ripple.setAttribute('data-cursor-ripple', 'true');
-      ripple.style.position = 'fixed';
-      ripple.style.top = '0';
-      ripple.style.left = '0';
-      ripple.style.width = '18px';
-      ripple.style.height = '18px';
-      ripple.style.borderRadius = '9999px';
-      ripple.style.border = `1px solid ${color}`;
-      ripple.style.backgroundColor = 'transparent';
-      ripple.style.boxShadow = 'none';
-      ripple.style.pointerEvents = 'none';
-      ripple.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
-      ripple.style.willChange = 'width, height, opacity';
+      const burst = document.createElement('div');
+      burst.setAttribute('data-cursor-burst', 'true');
+      burst.style.position = 'fixed';
+      burst.style.top = '0';
+      burst.style.left = '0';
+      burst.style.pointerEvents = 'none';
+      burst.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
-      overlayEl.appendChild(ripple);
+      // 1. Expanding thin oscilloscope/sonar ring (scale: 0.4 -> 2.2)
+      const sonar = document.createElement('span');
+      sonar.style.position = 'absolute';
+      sonar.style.top = '0';
+      sonar.style.left = '0';
+      sonar.style.width = '26px';
+      sonar.style.height = '26px';
+      sonar.style.borderRadius = '9999px';
+      sonar.style.border = `1.5px solid ${color}`;
+      sonar.style.willChange = 'transform, opacity';
+      burst.appendChild(sonar);
 
-      const anim = ripple.animate(
+      const ringAnim = sonar.animate(
         [
-          { width: '18px', height: '18px', opacity: 0.9 },
-          { width: '42px', height: '42px', opacity: 0 },
+          { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0.85 },
+          { transform: 'translate(-50%, -50%) scale(2.2)', opacity: 0 },
         ],
-        {
-          duration: 220,
-          easing: HOVER_EASING,
-          fill: 'forwards',
-        }
+        { duration: 380, easing: HUD_EASE, fill: 'forwards' }
       );
 
+      // 2. Four radial micro-sparks along 45deg axes
+      SPARK_ANGLES.forEach((angle) => {
+        const spark = document.createElement('span');
+        spark.style.position = 'absolute';
+        spark.style.top = '0';
+        spark.style.left = '0';
+        spark.style.width = '6px';
+        spark.style.height = '1.5px';
+        spark.style.borderRadius = '9999px';
+        spark.style.backgroundColor = color;
+        spark.style.willChange = 'transform, opacity';
+        burst.appendChild(spark);
+
+        spark.animate(
+          [
+            {
+              transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(6px) scaleX(1)`,
+              opacity: 0.9,
+            },
+            {
+              transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(26px) scaleX(0.45)`,
+              opacity: 0,
+            },
+          ],
+          { duration: 380, easing: HUD_EASE, fill: 'forwards' }
+        );
+      });
+
+      overlayEl.appendChild(burst);
+
       let removed = false;
-      const removeRipple = () => {
+      const cleanup = () => {
         if (removed) return;
         removed = true;
         window.clearTimeout(fallbackTimer);
-        if (ripple.parentNode) {
-          ripple.remove();
-        }
+        if (burst.parentNode) burst.remove();
       };
 
-      const fallbackTimer = window.setTimeout(removeRipple, 260);
-      anim.onfinish = removeRipple;
-      anim.oncancel = removeRipple;
+      const fallbackTimer = window.setTimeout(cleanup, 420);
+      ringAnim.onfinish = cleanup;
+      ringAnim.oncancel = cleanup;
     };
 
-    const updateHoverFromTarget = (target: EventTarget | null) => {
+    const updateModeFromTarget = (target: EventTarget | null) => {
       const el = target instanceof Element ? target : null;
-      const nextHovered = Boolean(el?.closest(INTERACTIVE_SELECTOR));
-      if (nextHovered !== isHovered) {
-        isHovered = nextHovered;
-        applyReticleState();
+      const nextMode: typeof mode = el?.closest(TEXT_INPUT_SELECTOR)
+        ? 'text'
+        : el?.closest(INTERACTIVE_SELECTOR)
+        ? 'interactive'
+        : 'default';
+
+      if (nextMode !== mode) {
+        mode = nextMode;
+        applyVisualState();
       }
     };
 
-    const refreshHoverUnderPointer = () => {
+    const refreshModeUnderPointer = () => {
       if (!visible) return;
-      updateHoverFromTarget(document.elementFromPoint(pointer.x, pointer.y));
+      updateModeFromTarget(document.elementFromPoint(pointer.x, pointer.y));
     };
 
     const onPointerMove = (e: MouseEvent | PointerEvent) => {
       if ('pointerType' in e && e.pointerType === 'touch') return;
       pointer.x = e.clientX;
       pointer.y = e.clientY;
-      dirtyPosition = true;
+      if (!hasMoved) {
+        lagged.x = pointer.x;
+        lagged.y = pointer.y;
+        hasMoved = true;
+      }
+      if (dotWrapRef.current) {
+        dotWrapRef.current.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
+      }
       setVisibility(true);
-      updateHoverFromTarget(e.target);
+      updateModeFromTarget(e.target);
     };
 
     const onPressStart = (e: MouseEvent | PointerEvent) => {
       if ('pointerType' in e && e.pointerType === 'touch') return;
       pointer.x = e.clientX;
       pointer.y = e.clientY;
-      dirtyPosition = true;
+      if (!hasMoved) {
+        lagged.x = pointer.x;
+        lagged.y = pointer.y;
+        hasMoved = true;
+      }
+      if (dotWrapRef.current) {
+        dotWrapRef.current.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
+      }
       setVisibility(true);
-      isClicked = true;
-      applyReticleState();
-      spawnClickRipple(e.clientX, e.clientY);
+      isPressed = true;
+      applyVisualState();
+      spawnSignalPulse(e.clientX, e.clientY);
     };
 
     const onPressEnd = () => {
-      if (isClicked) {
-        isClicked = false;
-        applyReticleState();
+      if (isPressed) {
+        isPressed = false;
+        applyVisualState();
       }
-      // Refresh hover after modal/DOM transitions settle on click release
-      requestAnimationFrame(refreshHoverUnderPointer);
+      requestAnimationFrame(refreshModeUnderPointer);
     };
 
     const onMouseLeave = () => {
-      isClicked = false;
-      isHovered = false;
-      applyReticleState();
+      isPressed = false;
+      mode = 'default';
+      applyVisualState();
       setVisibility(false);
     };
 
     const tick = () => {
-      if (dirtyPosition && reticleRef.current) {
-        reticleRef.current.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0) translate(-50%, -50%)`;
-        dirtyPosition = false;
+      if (hasMoved && outerWrapRef.current) {
+        const dx = pointer.x - lagged.x;
+        const dy = pointer.y - lagged.y;
+        if (Math.abs(dx) > 0.08 || Math.abs(dy) > 0.08) {
+          lagged.x += dx * 0.2;
+          lagged.y += dy * 0.2;
+          outerWrapRef.current.style.transform = `translate3d(${lagged.x}px, ${lagged.y}px, 0) translate(-50%, -50%)`;
+        }
       }
       animId = requestAnimationFrame(tick);
     };
@@ -207,7 +293,7 @@ export default function CustomCursor() {
     if (usePointerEvents) {
       window.addEventListener('pointercancel', onPressEnd, { passive: true });
     }
-    window.addEventListener('scroll', refreshHoverUnderPointer, { passive: true });
+    window.addEventListener('scroll', refreshModeUnderPointer, { passive: true });
     window.addEventListener('blur', onPressEnd);
     document.addEventListener('mouseleave', onMouseLeave);
 
@@ -221,17 +307,17 @@ export default function CustomCursor() {
       if (usePointerEvents) {
         window.removeEventListener('pointercancel', onPressEnd);
       }
-      window.removeEventListener('scroll', refreshHoverUnderPointer);
+      window.removeEventListener('scroll', refreshModeUnderPointer);
       window.removeEventListener('blur', onPressEnd);
       document.removeEventListener('mouseleave', onMouseLeave);
-      // Clean up any in-flight ripple nodes
-      overlayEl?.querySelectorAll('[data-cursor-ripple]').forEach((node) => node.remove());
+      overlayEl?.querySelectorAll('[data-cursor-burst]').forEach((node) => node.remove());
     };
   }, [enabled]);
 
   if (!enabled || typeof document === 'undefined') return null;
 
   const accentColor = isDark ? NIGHT_ACCENT : DAY_ACCENT;
+  const cornerAccent = isDark ? 'border-[#FBBF24]' : 'border-[#DC2626]';
 
   return createPortal(
     <div
@@ -239,108 +325,62 @@ export default function CustomCursor() {
       className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden select-none"
       aria-hidden="true"
     >
-      {/* Precision PCB Probe Reticle */}
+      {/* Layer 1: Instant 4px Center Precision Dot / Text Beam */}
       <div
-        ref={reticleRef}
+        ref={dotWrapRef}
         style={{
           position: 'fixed',
           top: 0,
           left: 0,
           opacity: 0,
-          transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)',
+          transform: 'translate3d(-120px, -120px, 0) translate(-50%, -50%)',
+          willChange: 'transform',
+        }}
+        className="pointer-events-none transition-opacity duration-150"
+      >
+        <span
+          ref={dotInnerRef}
+          style={{
+            display: 'block',
+            width: '4px',
+            height: '4px',
+            borderRadius: '9999px',
+            backgroundColor: accentColor,
+            transition: `width 150ms ${HUD_EASE}, height 150ms ${HUD_EASE}, border-radius 150ms ${HUD_EASE}`,
+          }}
+        />
+      </div>
+
+      {/* Layer 2: Lagging Outer Telemetry Reticle Ring + 4 Corner HUD Brackets */}
+      <div
+        ref={outerWrapRef}
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          opacity: 0,
+          transform: 'translate3d(-120px, -120px, 0) translate(-50%, -50%)',
           willChange: 'transform',
         }}
         className="pointer-events-none flex items-center justify-center transition-opacity duration-150"
       >
-        {/* Outer ring (24px default -> 36px hover -> 18px click, 1.5px solid stroke, no glow) */}
         <div
           ref={ringRef}
           style={{
             position: 'relative',
-            width: 24,
-            height: 24,
+            width: 28,
+            height: 28,
             borderRadius: '9999px',
-            border: `1.5px solid ${accentColor}`,
-            backgroundColor: 'transparent',
-            boxShadow: 'none',
-            transition: `width 180ms ${HOVER_EASING}, height 180ms ${HOVER_EASING}`,
+            border: `1px solid ${isDark ? 'rgba(245, 158, 11, 0.55)' : 'rgba(220, 38, 38, 0.55)'}`,
+            transition: `width 200ms ${HUD_EASE}, height 200ms ${HUD_EASE}, transform 200ms ${HUD_EASE}, opacity 160ms ease, border-color 180ms ease, box-shadow 200ms ease`,
           }}
         >
-          {/* 4 inward crosshair ticks at 12, 3, 6, 9 o'clock (3px long, 1.5px stroke), rotating 45deg on hover */}
-          <div
-            ref={ticksRef}
-            style={{
-              position: 'absolute',
-              inset: 0,
-              borderRadius: '9999px',
-              transform: 'rotate(0deg)',
-              transition: `transform 180ms ${HOVER_EASING}`,
-            }}
-          >
-            {/* 12 o'clock */}
+          {RETICLE_CORNERS.map((cornerClasses) => (
             <span
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: '1.5px',
-                height: '3px',
-                backgroundColor: accentColor,
-              }}
+              key={cornerClasses}
+              className={`pointer-events-none absolute h-1.5 w-1.5 ${cornerClasses} ${cornerAccent}`}
             />
-            {/* 3 o'clock */}
-            <span
-              style={{
-                position: 'absolute',
-                right: 0,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: '3px',
-                height: '1.5px',
-                backgroundColor: accentColor,
-              }}
-            />
-            {/* 6 o'clock */}
-            <span
-              style={{
-                position: 'absolute',
-                bottom: 0,
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: '1.5px',
-                height: '3px',
-                backgroundColor: accentColor,
-              }}
-            />
-            {/* 9 o'clock */}
-            <span
-              style={{
-                position: 'absolute',
-                left: 0,
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: '3px',
-                height: '1.5px',
-                backgroundColor: accentColor,
-              }}
-            />
-          </div>
-
-          {/* Center probe point: 3.5px solid dot */}
-          <span
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              width: '3.5px',
-              height: '3.5px',
-              borderRadius: '9999px',
-              backgroundColor: accentColor,
-              boxShadow: 'none',
-            }}
-          />
+          ))}
         </div>
       </div>
     </div>,

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Activity,
@@ -44,7 +44,26 @@ function AchievementCard({
 }) {
   const isWinner = item.id === 'whizzhack-26';
   const { isDark } = useTheme();
+  const [pulseActive, setPulseActive] = useState(false);
   const { Icon, tone } = ACHIEVEMENT_ICON_MAP[item.id] ?? { Icon: Trophy, tone: 'amber' as const };
+
+  useEffect(() => {
+    if (!isWinner) return;
+    let timerId = 0;
+    const onHighlight = (e: Event) => {
+      const detail = (e as CustomEvent<{ id?: string }>).detail;
+      if (detail?.id === 'whizzhack-26') {
+        window.clearTimeout(timerId);
+        setPulseActive(true);
+        timerId = window.setTimeout(() => setPulseActive(false), 1200);
+      }
+    };
+    window.addEventListener('portfolio:highlight-target', onHighlight);
+    return () => {
+      window.clearTimeout(timerId);
+      window.removeEventListener('portfolio:highlight-target', onHighlight);
+    };
+  }, [isWinner]);
 
   const iconBoxStyle =
     tone === 'gold'
@@ -58,7 +77,13 @@ function AchievementCard({
   return (
     <motion.div variants={staggerItemVariants} className="h-full">
       <TiltCard
-        className={`p-5 h-full flex flex-col justify-between transition-colors ${
+        className={`p-5 h-full flex flex-col justify-between transition-all duration-300 ${
+          pulseActive
+            ? isDark
+              ? 'ring-2 ring-[#F59E0B] shadow-[0_0_32px_rgba(245,158,11,0.38)]'
+              : 'ring-2 ring-[#DC2626] shadow-[0_0_28px_rgba(220,38,38,0.28)]'
+            : ''
+        } ${
           isWinner
             ? isDark
               ? 'hover:border-[#FBBF24]/75'

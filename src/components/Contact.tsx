@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { Mail, Phone, Copy, Check, ExternalLink, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -124,6 +124,24 @@ export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
+  const [formPulse, setFormPulse] = useState(false);
+
+  useEffect(() => {
+    let timerId = 0;
+    const onHighlight = (e: Event) => {
+      const detail = (e as CustomEvent<{ id?: string }>).detail;
+      if (detail?.id === 'direct-message') {
+        window.clearTimeout(timerId);
+        setFormPulse(true);
+        timerId = window.setTimeout(() => setFormPulse(false), 1200);
+      }
+    };
+    window.addEventListener('portfolio:highlight-target', onHighlight);
+    return () => {
+      window.clearTimeout(timerId);
+      window.removeEventListener('portfolio:highlight-target', onHighlight);
+    };
+  }, []);
 
   const handleCloseModal = useCallback(() => {
     setModalOpen(false);
@@ -233,7 +251,15 @@ export default function Contact() {
 
           {/* Right Column: Compact Minimalist Direct Contact Form */}
           <div className="lg:col-span-7 h-full">
-            <TiltCard className="p-6 h-full">
+            <TiltCard
+              className={`p-6 h-full transition-all duration-300 ${
+                formPulse
+                  ? isDark
+                    ? 'ring-2 ring-[#F59E0B] shadow-[0_0_32px_rgba(245,158,11,0.35)]'
+                    : 'ring-2 ring-[#DC2626] shadow-[0_0_28px_rgba(220,38,38,0.28)]'
+                  : ''
+              }`}
+            >
               <form onSubmit={handleSubmit} className="space-y-4" style={{ transform: 'translateZ(18px)' }}>
                 {/* Hidden spam-bot honeypot checkbox */}
                 <input

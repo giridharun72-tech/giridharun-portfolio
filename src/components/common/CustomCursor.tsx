@@ -133,34 +133,36 @@ export default function CustomCursor() {
       burst.style.pointerEvents = 'none';
       burst.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
-      // 1. Expanding thin oscilloscope/sonar ring (scale: 0.4 -> 2.2)
+      const burstEasing = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+      // 1. Hairline expanding sonar ring (scale: 0.5 -> 1.55, opacity: 0.55 -> 0)
       const sonar = document.createElement('span');
       sonar.style.position = 'absolute';
       sonar.style.top = '0';
       sonar.style.left = '0';
-      sonar.style.width = '26px';
-      sonar.style.height = '26px';
+      sonar.style.width = '24px';
+      sonar.style.height = '24px';
       sonar.style.borderRadius = '9999px';
-      sonar.style.border = `1.5px solid ${color}`;
+      sonar.style.border = `1px solid ${color}`;
       sonar.style.willChange = 'transform, opacity';
       burst.appendChild(sonar);
 
       const ringAnim = sonar.animate(
         [
-          { transform: 'translate(-50%, -50%) scale(0.4)', opacity: 0.85 },
-          { transform: 'translate(-50%, -50%) scale(2.2)', opacity: 0 },
+          { transform: 'translate(-50%, -50%) scale(0.5)', opacity: 0.55 },
+          { transform: 'translate(-50%, -50%) scale(1.55)', opacity: 0 },
         ],
-        { duration: 380, easing: HUD_EASE, fill: 'forwards' }
+        { duration: 240, easing: burstEasing, fill: 'forwards' }
       );
 
-      // 2. Four radial micro-sparks along 45deg axes
+      // 2. Four tight radial micro-sparks along 45deg axes (opacity: 0.6 -> 0)
       SPARK_ANGLES.forEach((angle) => {
         const spark = document.createElement('span');
         spark.style.position = 'absolute';
         spark.style.top = '0';
         spark.style.left = '0';
-        spark.style.width = '6px';
-        spark.style.height = '1.5px';
+        spark.style.width = '3.5px';
+        spark.style.height = '1px';
         spark.style.borderRadius = '9999px';
         spark.style.backgroundColor = color;
         spark.style.willChange = 'transform, opacity';
@@ -169,15 +171,15 @@ export default function CustomCursor() {
         spark.animate(
           [
             {
-              transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(6px) scaleX(1)`,
-              opacity: 0.9,
+              transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(5px) scaleX(1)`,
+              opacity: 0.6,
             },
             {
-              transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(26px) scaleX(0.45)`,
+              transform: `translate(-50%, -50%) rotate(${angle}deg) translateX(16px) scaleX(0.5)`,
               opacity: 0,
             },
           ],
-          { duration: 380, easing: HUD_EASE, fill: 'forwards' }
+          { duration: 240, easing: burstEasing, fill: 'forwards' }
         );
       });
 
@@ -191,7 +193,7 @@ export default function CustomCursor() {
         if (burst.parentNode) burst.remove();
       };
 
-      const fallbackTimer = window.setTimeout(cleanup, 420);
+      const fallbackTimer = window.setTimeout(cleanup, 250);
       ringAnim.onfinish = cleanup;
       ringAnim.oncancel = cleanup;
     };

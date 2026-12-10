@@ -10,7 +10,7 @@ import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
 import { useTheme } from '../context/ThemeContext';
 
-const CATEGORIES = ['All', 'Hardware & IoT', 'Analog Electronics', 'Full-Stack & Cloud'] as const;
+const CATEGORIES = ['All', 'Hardware & IoT', 'Analog Electronics', 'IoT & Web Platforms'] as const;
 
 function ProjectCard({
   project,
@@ -176,7 +176,7 @@ export default function Projects() {
             Projects
           </h2>
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
-            End-to-end engineering — from analog circuitry and embedded telemetry to full-stack cloud platforms.
+            End-to-end engineering — from analog circuitry and embedded telemetry to connected IoT platforms.
           </p>
         </div>
 

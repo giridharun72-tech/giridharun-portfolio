@@ -8,7 +8,6 @@ export const PERSONAL_INFO = {
   location: 'Karur, Tamil Nadu, India',
   coordinates: '10° 57′ 36″ N  78° 04′ 51″ E',
   email: 'giridharun72@gmail.com',
-  phone: '+91 8508277981',
   github: 'https://github.com/giridharun72-tech',
   linkedin: 'https://www.linkedin.com/in/giridharun-s',
   iotHub: 'https://olymbia.lovable.app',
@@ -615,7 +614,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'smartbus-transit',
     title: 'SmartBus – Real-Time Public Transit Tracking & Booking Platform',
-    category: 'Full-Stack & Cloud',
+    category: 'IoT & Web Platforms',
     badge: 'EGB1201 Java Programming · Spring Boot & WebSockets',
     githubUrl: 'https://github.com/giridharun72-tech/smartbus',
     media: [
@@ -766,7 +765,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'olymbia-technologies',
     title: 'Olymbia Technologies – Enterprise IoT & Engineering Showcase',
-    category: 'Full-Stack & Cloud',
+    category: 'IoT & Web Platforms',
     badge: 'Evoriea Skills Program · Live Web Build',
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [

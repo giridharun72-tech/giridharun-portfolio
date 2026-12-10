@@ -46,7 +46,7 @@ export interface ProjectCaseStudy {
 export interface Project {
   id: string;
   title: string;
-  category: 'Hardware & IoT' | 'Analog Electronics' | 'Full-Stack & Cloud';
+  category: 'Hardware & IoT' | 'Analog Electronics' | 'IoT & Web Platforms';
   badge: string;
   stack: string[];
   summary: string;

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { Mail, Phone, Copy, Check, ExternalLink, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Mail, MapPin, Copy, Check, ExternalLink, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon } from './common/Icons';
 import SectionTransition from './common/SectionTransition';
@@ -78,6 +78,30 @@ function CopyField({
   );
 }
 
+function LocationGlassCard() {
+  const { isDark } = useTheme();
+  const prefersReducedMotion = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div
+      ref={cardRef}
+      style={DEFAULT_GLASS_VARS}
+      onMouseMove={(e) => handleGlassPointerMove(e, cardRef, prefersReducedMotion)}
+      className="real-glass-card relative overflow-hidden flex items-center gap-3 rounded-xl px-4 py-3.5 transition-colors"
+    >
+      <RealGlassLayers />
+      <MapPin className="relative z-10 h-4 w-4 text-[var(--text-muted)] shrink-0" />
+      <div className="relative z-10 flex-1 min-w-0">
+        <span className="text-[11px] text-[var(--text-muted)] block">Location &amp; Availability</span>
+        <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-100' : 'text-[#111827] font-medium'}`}>
+          Karur, Tamil Nadu · Open to Internships
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function SocialGlassLink({
   href,
   label,
@@ -125,6 +149,15 @@ export default function Contact() {
   const [errorMessage, setErrorMessage] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const [formPulse, setFormPulse] = useState(false);
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
+
+  useEffect(() => {
+    if (cooldownSeconds <= 0) return;
+    const id = window.setInterval(() => {
+      setCooldownSeconds((prev) => (prev > 1 ? prev - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [cooldownSeconds]);
 
   useEffect(() => {
     let timerId = 0;
@@ -149,6 +182,7 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (botcheck || cooldownSeconds > 0) return;
     if (!name.trim() || !email.trim() || !message.trim()) return;
 
     const accessKey =
@@ -179,6 +213,7 @@ export default function Contact() {
         setEmail('');
         setMessage('');
         setBotcheck(false);
+        setCooldownSeconds(10);
       } else {
         setStatus('error');
         setErrorMessage(
@@ -225,7 +260,7 @@ export default function Contact() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-4 h-full">
             <div className="space-y-4">
               <CopyField label="Email" value={PERSONAL_INFO.email} icon={Mail} showCopiedText />
-              <CopyField label="Phone" value={PERSONAL_INFO.phone} icon={Phone} />
+              <LocationGlassCard />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -294,6 +329,7 @@ export default function Contact() {
                       name="name"
                       type="text"
                       required
+                      maxLength={100}
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
@@ -314,6 +350,7 @@ export default function Contact() {
                       name="email"
                       type="email"
                       required
+                      maxLength={120}
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
@@ -336,6 +373,7 @@ export default function Contact() {
                     name="message"
                     rows={3}
                     required
+                    maxLength={2000}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share a project idea, internship opportunity, or hardware question..."
@@ -346,7 +384,7 @@ export default function Contact() {
                 <div className="pt-1 space-y-3">
                   <button
                     type="submit"
-                    disabled={status === 'submitting'}
+                    disabled={status === 'submitting' || cooldownSeconds > 0}
                     className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
                       isDark
                         ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] shadow-[0_0_20px_rgba(245,158,11,0.28)]'
@@ -357,6 +395,11 @@ export default function Contact() {
                       <>
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         <span>Sending...</span>
+                      </>
+                    ) : cooldownSeconds > 0 ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Sent ({cooldownSeconds}s)</span>
                       </>
                     ) : (
                       <>

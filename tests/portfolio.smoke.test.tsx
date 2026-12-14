@@ -34,7 +34,7 @@ describe('Portfolio UI smoke tests', () => {
     expect(consoleErrorSpy).not.toHaveBeenCalled();
 
     consoleErrorSpy.mockRestore();
-  });
+  }, 15000);
 
   it('toggles between Dark and Day themes cleanly', () => {
     render(

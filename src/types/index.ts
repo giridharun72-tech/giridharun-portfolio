@@ -7,6 +7,8 @@ export interface ProjectMediaItem {
   height?: number;
   /** When true, inverts the image for white-on-dark blueprint rendering inside #09090B container */
   blueprintInvert?: boolean;
+  /** Optional 90/-90 degree rotation inside compact landscape card evidence strip */
+  cardRotate?: 90 | -90;
 }
 
 export interface CaseStudySpecItem {

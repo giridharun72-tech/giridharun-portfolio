@@ -140,7 +140,7 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                 className={`hidden md:flex h-9 items-center gap-0.5 rounded-full border px-1 transition-colors xl:justify-self-center ${
                   isDark
                     ? 'border-white/14 bg-white/[0.04]'
-                    : 'border-[#111827]/12 bg-white/55'
+                    : 'border-[#111827]/14 bg-white/75'
                 }`}
               >
                 {NAV_LINKS.map((link) => {

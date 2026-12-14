@@ -13,6 +13,15 @@ import { useTheme } from '../context/useTheme';
 
 const CATEGORIES = ['All', 'Hardware & IoT', 'Analog Electronics', 'IoT & Web Platforms'] as const;
 
+function shouldContainEvidenceImage(item: NonNullable<Project['media']>[number]): boolean {
+  if (item.src.includes('/certificates/')) return true;
+  if (/certificate|architecture/i.test(item.label)) return true;
+  if (item.width && item.height) {
+    return item.width / item.height < 1.25;
+  }
+  return false;
+}
+
 function ProjectEvidenceStrip({
   media,
   projectTitle,
@@ -44,12 +53,15 @@ function ProjectEvidenceStrip({
 
   const activeIndex = tick % validMedia.length;
   const activeItem = validMedia[activeIndex];
+  const useContain = shouldContainEvidenceImage(activeItem);
 
   return (
     <div
       className={`relative h-28 sm:h-32 w-full rounded-lg overflow-hidden border mb-4 transition-colors ${
         isDark
-          ? 'border-white/12 bg-[#09090B]/80 group-hover:border-[#F59E0B]/40'
+          ? 'border-white/12 bg-[#09090B]/90 group-hover:border-[#F59E0B]/40'
+          : useContain
+          ? 'border-black/12 bg-zinc-900/90 group-hover:border-[#DC2626]/40'
           : 'border-black/10 bg-zinc-100/90 group-hover:border-[#DC2626]/40'
       }`}
       style={{ transform: 'translateZ(18px)' }}
@@ -68,9 +80,9 @@ function ProjectEvidenceStrip({
           onError={() =>
             setFailedSrcs((prev) => (prev[activeItem.src] ? prev : { ...prev, [activeItem.src]: true }))
           }
-          className={`absolute inset-0 h-full w-full object-cover ${
-            activeItem.blueprintInvert ? 'invert' : ''
-          }`}
+          className={`absolute inset-0 h-full w-full ${
+            useContain ? 'object-contain p-1.5' : 'object-cover'
+          } ${activeItem.blueprintInvert ? 'invert' : ''}`}
         />
       </AnimatePresence>
 

@@ -20,8 +20,9 @@ import AwardPhotoModal from './common/AwardPhotoModal';
 import PdfProofModal from './common/PdfProofModal';
 import TiltCard from './common/TiltCard';
 import { SectionGlassBacklight } from './common/ModalHudOverlay';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
-import { useTheme } from '../context/ThemeContext';
+import SectionTransition from './common/SectionTransition';
+import { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/sectionMotion';
+import { useTheme } from '../context/useTheme';
 
 const ACHIEVEMENT_ICON_MAP: Record<string, { Icon: LucideIcon; tone: 'gold' | 'amber' }> = {
   'whizzhack-26': { Icon: Trophy, tone: 'gold' },
@@ -251,10 +252,8 @@ export default function Achievements() {
     <SectionTransition id="achievements" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 03</span>
-            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">HONORS &amp; LEADERSHIP</span>
+          <div className="mb-2">
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">03 / ACHIEVEMENTS</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
             isDark ? 'text-white' : 'text-[#111827]'

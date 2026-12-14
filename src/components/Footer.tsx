@@ -1,6 +1,8 @@
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/useTheme';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './common/Icons';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
   const { isDark } = useTheme();
@@ -9,7 +11,7 @@ export default function Footer() {
     <footer className={`border-t py-8 pb-12 transition-colors ${isDark ? 'border-white/10' : 'border-[#16171A]/12'}`}>
       <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-[12px] text-[var(--text-muted)]">
-          © {new Date().getFullYear()} Giridharun S · Karur, Tamil Nadu, India
+          © {CURRENT_YEAR} Giridharun S / Karur, Tamil Nadu, India
         </p>
 
         <div className="flex items-center gap-4">

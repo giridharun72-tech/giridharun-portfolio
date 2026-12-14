@@ -1,5 +1,5 @@
 import { ArrowLeft, Compass, Radio } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/useTheme';
 
 export default function NotFound() {
   const { isDark } = useTheme();

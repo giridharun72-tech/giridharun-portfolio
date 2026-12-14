@@ -6,8 +6,9 @@ import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
 import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import { GithubIcon } from './common/Icons';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
-import { useTheme } from '../context/ThemeContext';
+import SectionTransition from './common/SectionTransition';
+import { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/sectionMotion';
+import { useTheme } from '../context/useTheme';
 
 export default function Internship() {
   const [showCert, setShowCert] = useState(false);
@@ -17,10 +18,8 @@ export default function Internship() {
     <SectionTransition id="experience" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 02</span>
-            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">INDUSTRY EXPERIENCE</span>
+          <div className="mb-2">
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">02 / EXPERIENCE</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
             isDark ? 'text-white' : 'text-[#111827]'
@@ -28,7 +27,7 @@ export default function Internship() {
             Experience
           </h2>
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
-            Professional internship experience in IoT engineering and embedded systems.
+            Internship experience in IoT engineering and embedded systems.
           </p>
         </div>
 
@@ -62,7 +61,7 @@ export default function Internship() {
                 {INTERNSHIP.organization}
               </p>
               <p className={`text-[13px] mb-4 ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>
-                {INTERNSHIP.location} · <span className="font-mono">{INTERNSHIP.period}</span>
+                {INTERNSHIP.location} / <span className="font-mono">{INTERNSHIP.period}</span>
               </p>
 
               {/* Meta */}
@@ -73,7 +72,7 @@ export default function Internship() {
                     {INTERNSHIP.internId}
                   </span>
                 </div>
-                <span className="text-zinc-400">·</span>
+                <span className="text-zinc-400">/</span>
                 <div
                   className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${
                     isDark

@@ -1,12 +1,12 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, Download, MapPin, Trophy } from 'lucide-react';
+import { Download, MapPin, Trophy } from 'lucide-react';
 import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
 import ProfilePortrait from './common/ProfilePortrait';
 import { GithubIcon, LinkedinIcon } from './common/Icons';
-import { STUDIO_EASE } from './common/SectionTransition';
-import { useTheme } from '../context/ThemeContext';
+import { STUDIO_EASE } from './common/sectionMotion';
+import { useTheme } from '../context/useTheme';
 
 interface ProofStat {
   id: string;
@@ -103,46 +103,28 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
           {/* ─── Left Column: Split-Screen ECE Narrative & CTAs ─── */}
           <div className="lg:col-span-7 relative z-10 text-left">
-            {/* Interactive Internship Status Pill */}
-            <motion.div {...fade(0.08)} className="mb-6">
+            {/* Unboxed Monospace Engineering Status Line */}
+            <motion.div {...fade(0.08)} className="mb-4">
               <button
                 type="button"
                 onClick={handleInternshipPillClick}
-                aria-label="Open to Internships — Jump to Direct Message form"
-                className={`group real-glass-card inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 cursor-pointer focus-amber transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] motion-reduce:hover:translate-y-0 ${
+                aria-label="Status: Open to Embedded & IoT Internships — Jump to Direct Message form"
+                className={`inline-flex items-center text-left font-mono text-[11px] sm:text-[12px] tracking-[0.14em] uppercase cursor-pointer focus-amber transition-colors duration-200 ${
                   isDark
-                    ? 'text-zinc-200 hover:border-[#F59E0B]/65 hover:text-white hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
-                    : 'text-[#374151] hover:border-[#DC2626]/65 hover:text-[#111827] hover:shadow-[0_6px_20px_rgba(220,38,38,0.2)]'
+                    ? 'text-[#F59E0B] hover:text-[#FBBF24]'
+                    : 'text-[#DC2626] hover:text-[#B91C1C]'
                 }`}
               >
-                <span className="text-[11px] sm:text-[12px] font-mono tracking-wide">
-                  Open to Internships · Embedded Systems · IoT · Core ECE
-                </span>
-                <ArrowRight
-                  className={`h-3.5 w-3.5 shrink-0 opacity-75 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 ${
-                    isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'
-                  }`}
-                  aria-hidden="true"
-                />
+                STATUS: OPEN TO EMBEDDED &amp; IOT INTERNSHIPS
               </button>
             </motion.div>
 
-            {/* Greeting */}
-            <motion.p
-              {...fade(0.14)}
-              className={`font-mono text-xs sm:text-sm tracking-[0.22em] uppercase font-semibold mb-2 transition-colors ${
-                isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'
-              }`}
-            >
-              Hello, I&apos;m
-            </motion.p>
-
             {/* Hero Display Name */}
             <motion.h1
-              {...fade(0.2)}
+              {...fade(0.16)}
               className={`text-4xl sm:text-5xl md:text-6xl lg:text-[68px] font-extrabold tracking-tight leading-[1.03] mb-5 transition-colors ${
                 isDark
-                  ? 'text-[#F59E0B] drop-shadow-[0_0_28px_rgba(245,158,11,0.38)]'
+                  ? 'text-[#F59E0B]'
                   : 'text-[#DC2626]'
               }`}
             >
@@ -151,15 +133,14 @@ export default function Hero() {
 
             {/* Concise Core ECE & IoT Bio */}
             <motion.p
-              {...fade(0.28)}
+              {...fade(0.24)}
               className={`text-[15px] md:text-[16px] leading-relaxed mb-8 max-w-xl transition-colors ${
                 isDark ? 'text-zinc-200' : 'text-[#374151]'
               }`}
             >
               B.E. Electronics &amp; Communication Engineering student at MKCE, Karur (8.18 CGPA).
-              Engineering end-to-end embedded and IoT systems—from 100% analog closed-loop PWM
-              circuits and offline LoRa mine-safety networks to intelligent sensor-driven hardware
-              platforms.
+              Building end-to-end embedded and IoT systems from analog closed-loop PWM circuits and
+              LoRa mine-safety networks to sensor-driven hardware.
             </motion.p>
 
             {/* Pill CTA Buttons */}
@@ -192,10 +173,7 @@ export default function Hero() {
                     : 'border-[#DC2626] bg-transparent text-[#DC2626] hover:border-[#B91C1C] hover:bg-[#DC2626]/8 hover:text-[#B91C1C]'
                 }`}
               >
-                <span className="flex items-center gap-2">
-                  See my work
-                  <ArrowDown className="h-4 w-4 shrink-0" />
-                </span>
+                <span>See my work</span>
               </MagneticButton>
 
               <MagneticButton
@@ -281,7 +259,7 @@ export default function Hero() {
                 <Trophy className={`h-3.5 w-3.5 shrink-0 ${isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'}`} />
                 <span className="font-semibold">WHIZZHACK&apos;26</span>
                 <span className={isDark ? 'text-zinc-200' : 'text-[#374151]'}>
-                  · 1st Prize (Hardware)
+                  / 1st Prize (Hardware)
                 </span>
               </button>
 

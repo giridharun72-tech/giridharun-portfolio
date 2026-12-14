@@ -3,8 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Check, Copy, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
-import { useTheme } from '../context/ThemeContext';
-import { STUDIO_EASE, VIEWPORT_CONFIG } from './common/SectionTransition';
+import { useTheme } from '../context/useTheme';
+import { STUDIO_EASE, VIEWPORT_CONFIG } from './common/sectionMotion';
 
 export default function HireMeCta() {
   const { isDark } = useTheme();
@@ -83,7 +83,7 @@ export default function HireMeCta() {
             isDark ? 'text-zinc-300' : 'text-[#374151]'
           }`}
         >
-          Embedded Systems · IoT · Analog &amp; PCB Design — Open to internships, R&amp;D
+          Embedded Systems / IoT / Analog &amp; PCB Design. Open to internships, R&amp;D
           collaborations, and hardware roles.
         </p>
 

@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import TiltCard from './common/TiltCard';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
+import SectionTransition from './common/SectionTransition';
+import { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/sectionMotion';
 import { SectionGlassBacklight } from './common/ModalHudOverlay';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/useTheme';
 
 const pillContainerVariants = {
   hidden: { opacity: 0 },
@@ -31,10 +32,8 @@ export default function Skills() {
     <SectionTransition id="skills" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 06</span>
-            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">TECHNICAL ARSENAL</span>
+          <div className="mb-2">
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">06 / SKILLS</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
             isDark ? 'text-white' : 'text-[#111827]'
@@ -42,7 +41,7 @@ export default function Skills() {
             Technical Skills
           </h2>
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
-            Core competencies across hardware, firmware, software, and cloud platforms.
+            Hardware, sensors, embedded protocols, and simulation tools.
           </p>
         </div>
 

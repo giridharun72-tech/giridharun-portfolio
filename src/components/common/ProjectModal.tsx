@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import type { Project } from '../../types';
-import { STUDIO_EASE } from './SectionTransition';
+import { STUDIO_EASE } from './sectionMotion';
 import {
   DEFAULT_GLASS_VARS,
   MODAL_BACKDROP_CLASSES,
@@ -46,14 +46,17 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [failedIndices, setFailedIndices] = useState<Record<number, boolean>>({});
   const [isFullSize, setIsFullSize] = useState(false);
   const [activeTab, setActiveTab] = useState<CaseStudyTab>('architecture');
+  const currentProjectId = project?.id ?? null;
+  const [prevProjectId, setPrevProjectId] = useState<string | null>(currentProjectId);
 
   // Reset media index, error state, active tab, and full-size zoom whenever project changes
-  useEffect(() => {
+  if (prevProjectId !== currentProjectId) {
+    setPrevProjectId(currentProjectId);
     setActiveMediaIdx(0);
     setFailedIndices({});
     setIsFullSize(false);
     setActiveTab('architecture');
-  }, [project]);
+  }
 
   // Handle ESC key press & body scroll locking
   useEffect(() => {

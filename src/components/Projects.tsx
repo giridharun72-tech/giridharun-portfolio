@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 import { GithubIcon } from './common/Icons';
 import { PROJECTS } from '../data/portfolioData';
@@ -7,10 +7,89 @@ import type { Project } from '../types';
 import TiltCard from './common/TiltCard';
 import ProjectModal from './common/ProjectModal';
 import { SectionGlassBacklight } from './common/ModalHudOverlay';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
-import { useTheme } from '../context/ThemeContext';
+import SectionTransition from './common/SectionTransition';
+import { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/sectionMotion';
+import { useTheme } from '../context/useTheme';
 
 const CATEGORIES = ['All', 'Hardware & IoT', 'Analog Electronics', 'IoT & Web Platforms'] as const;
+
+function ProjectEvidenceStrip({
+  media,
+  projectTitle,
+  isCardHovered,
+  isDark,
+}: {
+  media?: Project['media'];
+  projectTitle: string;
+  isCardHovered: boolean;
+  isDark: boolean;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+  const [tick, setTick] = useState(0);
+  const [failedSrcs, setFailedSrcs] = useState<Record<string, boolean>>({});
+
+  const validMedia = (media ?? []).filter(
+    (item) => item.type === 'image' && Boolean(item.src) && !failedSrcs[item.src]
+  );
+
+  useEffect(() => {
+    if (validMedia.length <= 1 || isCardHovered || prefersReducedMotion) return;
+    const id = window.setInterval(() => {
+      setTick((prev) => prev + 1);
+    }, 2800);
+    return () => window.clearInterval(id);
+  }, [validMedia.length, isCardHovered, prefersReducedMotion]);
+
+  if (validMedia.length === 0) return null;
+
+  const activeIndex = tick % validMedia.length;
+  const activeItem = validMedia[activeIndex];
+
+  return (
+    <div
+      className={`relative h-28 sm:h-32 w-full rounded-lg overflow-hidden border mb-4 transition-colors ${
+        isDark
+          ? 'border-white/12 bg-[#09090B]/80 group-hover:border-[#F59E0B]/40'
+          : 'border-black/10 bg-zinc-100/90 group-hover:border-[#DC2626]/40'
+      }`}
+      style={{ transform: 'translateZ(18px)' }}
+    >
+      <AnimatePresence mode="sync" initial={false}>
+        <motion.img
+          key={activeItem.src}
+          src={activeItem.src}
+          alt={`${projectTitle} - ${activeItem.label}`}
+          loading="lazy"
+          decoding="async"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: 'easeInOut' }}
+          onError={() =>
+            setFailedSrcs((prev) => (prev[activeItem.src] ? prev : { ...prev, [activeItem.src]: true }))
+          }
+          className={`absolute inset-0 h-full w-full object-cover ${
+            activeItem.blueprintInvert ? 'invert' : ''
+          }`}
+        />
+      </AnimatePresence>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
+      />
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 px-2.5 py-1.5 text-[10px] font-mono text-zinc-100">
+        <span className="truncate">{activeItem.label}</span>
+        {validMedia.length > 1 && (
+          <span className="shrink-0 tabular-nums text-zinc-300">
+            {activeIndex + 1}/{validMedia.length}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function ProjectCard({
   project,
@@ -20,10 +99,16 @@ function ProjectCard({
   onSelect: (p: Project) => void;
 }) {
   const { isDark } = useTheme();
+  const [isCardHovered, setIsCardHovered] = useState(false);
   const githubHref = project.githubUrl || project.githubLink;
 
   return (
-    <motion.div variants={staggerItemVariants} className="h-full">
+    <motion.div
+      variants={staggerItemVariants}
+      className="h-full"
+      onMouseEnter={() => setIsCardHovered(true)}
+      onMouseLeave={() => setIsCardHovered(false)}
+    >
       <TiltCard
         onClick={() => onSelect(project)}
         className={`p-6 h-full flex flex-col justify-between ${
@@ -82,13 +167,21 @@ function ProjectCard({
 
           {/* Title */}
           <h3
-            className={`text-[16px] font-semibold mb-2 leading-snug transition-colors ${
+            className={`text-[16px] font-semibold mb-3 leading-snug transition-colors ${
               isDark ? 'text-zinc-100 group-hover:text-white' : 'text-[#111827] group-hover:text-black'
             }`}
             style={{ transform: 'translateZ(24px)' }}
           >
             {project.title}
           </h3>
+
+          {/* Compact Auto-Cycling Evidence Strip */}
+          <ProjectEvidenceStrip
+            media={project.media}
+            projectTitle={project.title}
+            isCardHovered={isCardHovered}
+            isDark={isDark}
+          />
 
           {/* Summary */}
           <p
@@ -165,10 +258,8 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl px-6">
         {/* Header */}
         <div className="mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 01</span>
-            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">ENGINEERING SHOWCASE</span>
+          <div className="mb-2">
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">01 / PROJECTS</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
             isDark ? 'text-white' : 'text-[#111827]'
@@ -176,7 +267,7 @@ export default function Projects() {
             Projects
           </h2>
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
-            End-to-end engineering — from analog circuitry and embedded telemetry to connected IoT platforms.
+            Hardware, firmware, and connected IoT systems built from circuit design to telemetry.
           </p>
         </div>
 

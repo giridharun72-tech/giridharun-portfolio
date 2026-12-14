@@ -34,7 +34,8 @@ export default function AwardPhotoModal({
 }: AwardPhotoModalProps) {
   const prefersReducedMotion = useReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
-  const [imgError, setImgError] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const imgError = isOpen && failedSrc === imageSrc;
 
   const handleBackdrop = useCallback(
     (e: React.MouseEvent<HTMLDivElement>) => {
@@ -44,10 +45,6 @@ export default function AwardPhotoModal({
     },
     [onClose]
   );
-
-  useEffect(() => {
-    setImgError(false);
-  }, [isOpen, imageSrc]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -131,7 +128,7 @@ export default function AwardPhotoModal({
                     src={imageSrc}
                     alt={alt}
                     decoding="async"
-                    onError={() => setImgError(true)}
+                    onError={() => setFailedSrc(imageSrc)}
                     className="relative z-10 w-full max-h-[76vh] object-contain rounded-lg"
                   />
                 ) : (

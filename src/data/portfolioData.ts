@@ -13,7 +13,7 @@ export const PERSONAL_INFO = {
   iotHub: 'https://olymbia.lovable.app',
   profileImage: '/assets/profile-nobg.png',
   profileImageRaw: '/assets/profile.jpg',
-  pitch: 'Engineering end-to-end hardware-to-cloud systems—from 100% analog closed-loop PWM circuits and offline LoRa mine-safety networks to predictive IoT platforms and Java Spring Boot applications.',
+  pitch: 'Building end-to-end embedded and IoT systems from analog closed-loop PWM circuits and LoRa mine-safety networks to sensor-driven hardware and telemetry platforms.',
   quickStats: [
     { label: "WHIZZHACK'26", value: '1st Prize (Hardware Track)', highlight: true, icon: 'Trophy' },
     { label: 'Cumulative CGPA', value: '8.18 (Sem 1 & 2)', highlight: true, icon: 'GraduationCap' },

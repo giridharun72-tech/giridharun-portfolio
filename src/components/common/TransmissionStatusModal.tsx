@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { DEFAULT_GLASS_VARS, MODAL_EASE, handleGlassPointerMove } from './glassPrimitives';
 import { RealGlassLayers } from './ModalHudOverlay';
 

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
 import { Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import ThemeToggle from '../common/ThemeToggle';
 import DayHardwareBackground from '../common/DayHardwareBackground';
 import PcbCircuitBackground from '../PcbCircuitBackground';

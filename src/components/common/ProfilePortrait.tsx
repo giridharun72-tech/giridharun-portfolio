@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 
 interface ProfilePortraitProps {
   className?: string;
@@ -46,12 +46,12 @@ export default function ProfilePortrait({ className = '' }: ProfilePortraitProps
         transition={{ type: 'spring', stiffness: 260, damping: 22 }}
         className="relative group w-[280px] sm:w-[340px] lg:w-[365px] xl:w-[390px] mx-auto"
       >
-        {/* Rounded-2xl Portrait Card with Theme-Aware Subtle Edge Blending */}
+        {/* Rounded-2xl Portrait Card with Crisp 1px Technical Border */}
         <div
-          className={`relative aspect-[4/4.5] w-full rounded-2xl overflow-hidden border transition-all duration-500 ${
+          className={`relative aspect-[4/4.5] w-full rounded-2xl overflow-hidden border transition-colors duration-300 ${
             isDark
-              ? 'border-[#F59E0B]/70 bg-[#16171A] shadow-[0_0_36px_rgba(245,158,11,0.14)] group-hover:border-[#FBBF24]'
-              : 'border-[#DC2626]/35 bg-white shadow-[0_16px_36px_rgba(17,24,39,0.12)] group-hover:border-[#DC2626]/65'
+              ? 'border-[#F59E0B]/60 bg-[#16171A] group-hover:border-[#FBBF24]'
+              : 'border-[#DC2626]/45 bg-white shadow-sm group-hover:border-[#DC2626]/75'
           }`}
         >
           <img

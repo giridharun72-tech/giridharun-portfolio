@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import type { ReactNode, MouseEvent } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate, useReducedMotion } from 'framer-motion';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../context/useTheme';
 import { DEFAULT_GLASS_VARS, handleGlassPointerMove } from './glassPrimitives';
 import { RealGlassLayers } from './ModalHudOverlay';
 

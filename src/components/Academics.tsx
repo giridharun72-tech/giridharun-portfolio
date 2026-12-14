@@ -2,9 +2,10 @@ import { motion } from 'framer-motion';
 import { GraduationCap } from 'lucide-react';
 import { ACADEMICS } from '../data/portfolioData';
 import TiltCard from './common/TiltCard';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
+import SectionTransition from './common/SectionTransition';
+import { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/sectionMotion';
 import { SectionGlassBacklight } from './common/ModalHudOverlay';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/useTheme';
 
 export default function Academics() {
   const { isDark } = useTheme();
@@ -13,10 +14,8 @@ export default function Academics() {
     <SectionTransition id="academics" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 04</span>
-            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">ACADEMIC FOUNDATION</span>
+          <div className="mb-2">
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">04 / EDUCATION</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
             isDark ? 'text-white' : 'text-[#111827]'
@@ -67,7 +66,7 @@ export default function Academics() {
                       {rec.institution}
                     </p>
                     <p className={`text-[12px] mb-4 ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>
-                      {rec.location} · <span className="font-mono">{rec.durationOrStatus}</span>
+                      {rec.location} / <span className="font-mono">{rec.durationOrStatus}</span>
                     </p>
 
                     {/* Scores */}

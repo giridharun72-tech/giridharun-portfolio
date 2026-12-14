@@ -1,4 +1,10 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useState, useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+
+const emptySubscribe = () => () => {};
+const getIsMobileClient = () =>
+  typeof navigator !== 'undefined' &&
+  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+const getIsMobileServer = () => false;
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { X, ZoomIn, ZoomOut, Download, ExternalLink, FileText } from 'lucide-react';
@@ -37,8 +43,10 @@ export default function CertificateModal({
 }: Props) {
   const prefersReducedMotion = useReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
-  const [zoomed, setZoomed] = useState(false);
-  const [isMobileDevice, setIsMobileDevice] = useState(false);
+  const [zoomKey, setZoomKey] = useState<string | null>(null);
+  const currentZoomKey = `${isOpen}-${imageSrc ?? ''}-${pdfUrl ?? ''}`;
+  const zoomed = zoomKey === currentZoomKey;
+  const isMobileDevice = useSyncExternalStore(emptySubscribe, getIsMobileClient, getIsMobileServer);
 
   const handleBackdrop = useCallback(
     (e: React.MouseEvent) => {
@@ -46,20 +54,6 @@ export default function CertificateModal({
     },
     [onClose]
   );
-
-  useEffect(() => {
-    setZoomed(false);
-  }, [isOpen, imageSrc, pdfUrl]);
-
-  useEffect(() => {
-    if (typeof navigator !== 'undefined') {
-      setIsMobileDevice(
-        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-          navigator.userAgent
-        )
-      );
-    }
-  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -113,7 +107,7 @@ export default function CertificateModal({
                 {!hasPdf && imageSrc && (
                   <button
                     type="button"
-                    onClick={() => setZoomed((z) => !z)}
+                    onClick={() => setZoomKey(zoomed ? null : currentZoomKey)}
                     className={`${MODAL_SHIMMER_BTN_CLASSES} px-2 py-1.5`}
                     aria-label={zoomed ? 'Fit to Screen' : 'Zoom in'}
                     title={zoomed ? 'Fit to Screen' : 'Zoom in'}
@@ -250,7 +244,7 @@ export default function CertificateModal({
                     src={imageSrc}
                     alt={title}
                     decoding="async"
-                    onClick={() => setZoomed((z) => !z)}
+                    onClick={() => setZoomKey(zoomed ? null : currentZoomKey)}
                     className={
                       zoomed
                         ? 'relative z-10 min-w-[140%] sm:min-w-[125%] w-auto max-w-none h-auto mx-auto cursor-zoom-out rounded'

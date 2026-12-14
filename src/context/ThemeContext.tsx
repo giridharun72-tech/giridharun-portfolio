@@ -1,30 +1,39 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import { ThemeContext, type Theme } from './useTheme';
 
-type Theme = 'dark' | 'light';
+const THEME_STORAGE_KEY = 'giridharun_portfolio_theme';
+const themeListeners = new Set<() => void>();
 
-interface ThemeContextType {
-  theme: Theme;
-  isDark: boolean;
-  toggleTheme: (e?: React.MouseEvent) => void;
+function subscribeTheme(callback: () => void) {
+  themeListeners.add(callback);
+  return () => {
+    themeListeners.delete(callback);
+  };
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+function getThemeSnapshot(): Theme {
+  if (typeof window === 'undefined') return 'dark';
+  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  return saved === 'light' || saved === 'dark' ? saved : 'dark';
+}
+
+function getServerThemeSnapshot(): Theme {
+  return 'dark';
+}
+
+function setStoredTheme(nextTheme: Theme) {
+  localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  themeListeners.forEach((listener) => listener());
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
   const [shockwave, setShockwave] = useState<{ x: number; y: number; key: number; isDark: boolean } | null>(null);
 
   useEffect(() => {
-    const saved = localStorage.getItem('giridharun_portfolio_theme') as Theme | null;
-    if (saved === 'light' || saved === 'dark') {
-      setTheme(saved);
-      document.documentElement.classList.toggle('light', saved === 'light');
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-    } else {
-      document.documentElement.classList.add('dark');
-      document.documentElement.classList.remove('light');
-    }
-  }, []);
+    document.documentElement.classList.toggle('light', theme === 'light');
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+  }, [theme]);
 
   const toggleTheme = (e?: React.MouseEvent) => {
     const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
@@ -35,7 +44,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setShockwave({ x, y, key: Date.now(), isDark: nextTheme === 'dark' });
 
     // Modern View Transitions API with circular clip-path reveal if supported
-    const doc = document as any;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
     if (doc.startViewTransition) {
       const endRadius = Math.hypot(
         Math.max(x, window.innerWidth - x),
@@ -43,8 +54,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       );
 
       const transition = doc.startViewTransition(() => {
-        setTheme(nextTheme);
-        localStorage.setItem('giridharun_portfolio_theme', nextTheme);
+        setStoredTheme(nextTheme);
         document.documentElement.classList.toggle('light', nextTheme === 'light');
         document.documentElement.classList.toggle('dark', nextTheme === 'dark');
       });
@@ -65,8 +75,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         );
       });
     } else {
-      setTheme(nextTheme);
-      localStorage.setItem('giridharun_portfolio_theme', nextTheme);
+      setStoredTheme(nextTheme);
       document.documentElement.classList.toggle('light', nextTheme === 'light');
       document.documentElement.classList.toggle('dark', nextTheme === 'dark');
     }
@@ -90,12 +99,4 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       )}
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
 }

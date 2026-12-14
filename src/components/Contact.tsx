@@ -8,7 +8,7 @@ import TiltCard from './common/TiltCard';
 import TransmissionStatusModal from './common/TransmissionStatusModal';
 import { DEFAULT_GLASS_VARS, handleGlassPointerMove } from './common/glassPrimitives';
 import { RealGlassLayers, SectionGlassBacklight } from './common/ModalHudOverlay';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../context/useTheme';
 
 function CopyField({
   label,
@@ -95,7 +95,7 @@ function LocationGlassCard() {
       <div className="relative z-10 flex-1 min-w-0">
         <span className="text-[11px] text-[var(--text-muted)] block">Location &amp; Availability</span>
         <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-100' : 'text-[#111827] font-medium'}`}>
-          Karur, Tamil Nadu · Open to Internships
+          Karur, Tamil Nadu / Open to Internships
         </span>
       </div>
     </div>
@@ -238,10 +238,8 @@ export default function Contact() {
     <SectionTransition id="contact" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 07</span>
-            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">TRANSMISSION &amp; COLLABORATION</span>
+          <div className="mb-2">
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">07 / CONTACT</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
             isDark ? 'text-white' : 'text-[#111827]'

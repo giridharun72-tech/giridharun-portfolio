@@ -6,8 +6,9 @@ import type { Certification } from '../types';
 import CertificateModal from './common/CertificateModal';
 import TiltCard from './common/TiltCard';
 import { SectionGlassBacklight } from './common/ModalHudOverlay';
-import SectionTransition, { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/SectionTransition';
-import { useTheme } from '../context/ThemeContext';
+import SectionTransition from './common/SectionTransition';
+import { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/sectionMotion';
+import { useTheme } from '../context/useTheme';
 
 interface CertModalData {
   imageSrc?: string;
@@ -142,10 +143,8 @@ export default function Certifications() {
     <SectionTransition id="certifications" className="py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">// 05</span>
-            <span className="h-px w-6 bg-[var(--accent-amber)]/40" />
-            <span className="font-mono text-[11px] tracking-widest text-[var(--text-muted)] uppercase">VERIFIED CREDENTIALS</span>
+          <div className="mb-2">
+            <span className="font-mono text-[11px] tracking-widest text-[var(--accent-amber)] uppercase">05 / CERTIFICATIONS</span>
           </div>
           <h2 className={`text-3xl md:text-4xl font-extrabold tracking-tight mb-3 transition-colors ${
             isDark ? 'text-white' : 'text-[#111827]'
@@ -153,7 +152,7 @@ export default function Certifications() {
             Certifications
           </h2>
           <p className={`text-[15px] max-w-xl transition-colors ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
-            Verified credentials in electronic systems design, PCB CAD, machine learning, and MATLAB.
+            Credentials in electronic systems design, PCB CAD, machine learning, and MATLAB.
           </p>
         </div>
 

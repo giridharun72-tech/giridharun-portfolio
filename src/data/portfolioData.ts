@@ -514,9 +514,8 @@ export const PROJECTS: Project[] = [
         label: 'Soldered Dot-PCB',
         src: '/assets/projects/analog-fan-pcb.jpg',
         type: 'image',
-        width: 153,
-        height: 470,
-        cardRotate: -90,
+        width: 470,
+        height: 153,
         caption: 'Pure analog LM35 + LM358 + NE555 PWM + IRFZ44N MOSFET stage hand-soldered on dot-PCB with 1N4007 flyback diode',
       },
       {

@@ -14,7 +14,6 @@ import { useTheme } from '../context/useTheme';
 const CATEGORIES = ['All', 'Hardware & IoT', 'Analog Electronics', 'IoT & Web Platforms'] as const;
 
 function shouldContainEvidenceImage(item: NonNullable<Project['media']>[number]): boolean {
-  if (item.cardRotate) return false;
   if (item.src.includes('/certificates/')) return true;
   if (/certificate|architecture/i.test(item.label)) return true;
   if (item.width && item.height) {
@@ -55,8 +54,6 @@ function ProjectEvidenceStrip({
   const activeIndex = tick % validMedia.length;
   const activeItem = validMedia[activeIndex];
   const useContain = shouldContainEvidenceImage(activeItem);
-  const rotateDeg = activeItem.cardRotate ?? 0;
-  const isRotated = rotateDeg !== 0;
 
   return (
     <div
@@ -67,7 +64,7 @@ function ProjectEvidenceStrip({
           ? 'border-black/12 bg-zinc-900/90 group-hover:border-[#DC2626]/40'
           : 'border-black/10 bg-zinc-100/90 group-hover:border-[#DC2626]/40'
       }`}
-      style={{ transform: 'translateZ(18px)', containerType: 'size' }}
+      style={{ transform: 'translateZ(18px)' }}
     >
       <AnimatePresence mode="sync" initial={false}>
         <motion.img
@@ -76,28 +73,15 @@ function ProjectEvidenceStrip({
           alt={`${projectTitle} - ${activeItem.label}`}
           loading="lazy"
           decoding="async"
-          initial={
-            isRotated
-              ? { opacity: 0, x: '-50%', y: '-50%', rotate: rotateDeg }
-              : { opacity: 0 }
-          }
-          animate={
-            isRotated
-              ? { opacity: 1, x: '-50%', y: '-50%', rotate: rotateDeg }
-              : { opacity: 1 }
-          }
-          exit={
-            isRotated
-              ? { opacity: 0, x: '-50%', y: '-50%', rotate: rotateDeg }
-              : { opacity: 0 }
-          }
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: 'easeInOut' }}
           onError={() =>
             setFailedSrcs((prev) => (prev[activeItem.src] ? prev : { ...prev, [activeItem.src]: true }))
           }
-          style={isRotated ? { width: '100cqh', height: '100cqw' } : undefined}
-          className={`absolute ${
-            isRotated ? 'top-1/2 left-1/2 object-cover' : `inset-0 h-full w-full ${useContain ? 'object-contain p-1.5' : 'object-cover'}`
+          className={`absolute inset-0 h-full w-full ${
+            useContain ? 'object-contain p-1.5' : 'object-cover'
           } ${activeItem.blueprintInvert ? 'invert' : ''}`}
         />
       </AnimatePresence>

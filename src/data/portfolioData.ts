@@ -91,7 +91,7 @@ export const PROJECTS: Project[] = [
     id: 'mine-deformation',
     title: 'NEURONEX — AI-Enabled Mine Subsidence Monitoring & Early Warning System',
     category: 'Hardware & IoT',
-    badge: 'SIH 2026 Shortlisted · PS ID: SIH26025 · Team Neuronex',
+    badge: 'SIH 2026 Shortlisted · PS ID: SIH26025 · Team NEURONEX',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -139,14 +139,14 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['ESP32', 'LoRa (5–15 km)', 'AS5048A 14-Bit Encoder', 'Dual-Axis Pendulum', 'Telescopic Joint Meter', 'Wire Extensometer', 'Edge AI Classification', 'Solar + Supercapacitor'],
     summary:
-      'SIH 2026 shortlisted hardware architecture (PS ID: SIH26025, Team Neuronex): solar + supercapacitor ESP32 nodes fusing a 0.01° dual-axis AS5048A magnetic encoder pendulum, MEMS vibration sensing, and wire extensometer telemetry over 5–15 km offline LoRa links to an edge-AI rock-deformation risk dashboard (~₹20k target node cost).',
+      'SIH 2026 shortlisted hardware architecture (PS ID: SIH26025, Team NEURONEX): solar + supercapacitor ESP32 nodes fusing a 0.01° dual-axis AS5048A magnetic encoder pendulum, MEMS vibration sensing, and wire extensometer telemetry over 5–15 km offline LoRa links to an edge-AI rock-deformation risk dashboard (~₹20k target node cost).',
     highlights: [
       'Custom 80 mm Dual-Axis Gravity Pendulum + AS5048A (14-bit): 0.01° resolution, ±0.05° accuracy, and zero silicon thermal drift paired with vibration sensing, telescopic joint meter & wire extensometer',
       'Offline LoRa Telemetry (5–15 km) & Edge-AI Classification: ESP32 base station classifies Normal, Vehicle, Watch & Critical states on a live map view with siren, strobe & local alerts',
       'Solar + Battery + Supercapacitor Stage (~₹20,000 target cost): Designed for autonomous continuous monitoring without internet/cellular dependency (proposed/prototype stage prior to full mine deployment)',
     ],
     caseStudy: {
-      courseOrCode: 'SIH 2026 Shortlisted · PS ID: SIH26025 · Team Neuronex',
+      courseOrCode: 'SIH 2026 Shortlisted · PS ID: SIH26025 · Team NEURONEX',
       dimensionsOrSpec: 'Target Node Cost: ~₹20,000 · LoRa 5–15 km · Prototype / Pre-Mine Deployment',
       scopeTitle:
         'Development of an AI-enabled Low Cost Real Time Mine Subsidence Monitoring, Prediction and Early Warning System for Underground Coal Mines in India',

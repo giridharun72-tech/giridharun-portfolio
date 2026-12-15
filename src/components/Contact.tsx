@@ -409,14 +409,29 @@ export default function Contact() {
                   {status === 'success' && (
                     <div
                       role="status"
-                      className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[12px] backdrop-blur-md ${
+                      className={`real-glass-recessed flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-[12px] ${
                         isDark
-                          ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                          : 'border-emerald-600/30 bg-emerald-50 text-emerald-800'
+                          ? 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-zinc-100'
+                          : 'border-[#DC2626]/35 bg-[#DC2626]/8 text-[#111827]'
                       }`}
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                      <span>Message sent successfully! Thank you for reaching out.</span>
+                      <CheckCircle2
+                        className={`h-4 w-4 shrink-0 mt-0.5 ${
+                          isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'
+                        }`}
+                      />
+                      <div className="space-y-0.5 leading-snug">
+                        <span
+                          className={`block font-mono text-[10px] font-semibold tracking-widest uppercase ${
+                            isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'
+                          }`}
+                        >
+                          // UPLINK_ACK · DISPATCHED
+                        </span>
+                        <p className={isDark ? 'text-zinc-200' : 'text-[#374151]'}>
+                          Payload delivered to {PERSONAL_INFO.email} — I&apos;ll follow up directly.
+                        </p>
+                      </div>
                     </div>
                   )}
 

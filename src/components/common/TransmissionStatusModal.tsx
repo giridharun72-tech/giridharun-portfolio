@@ -105,7 +105,7 @@ export default function TransmissionStatusModal({
           role="dialog"
           aria-modal="true"
           aria-live={isSuccess ? 'polite' : 'assertive'}
-          aria-label={isSuccess ? 'Message Received' : 'Transmission Failed'}
+          aria-label={isSuccess ? 'Uplink Acknowledged' : 'Uplink Failed'}
           className={`fixed inset-0 z-[9200] flex items-center justify-center p-4 backdrop-blur-sm cursor-pointer ${
             isDark ? 'bg-black/62' : 'bg-[#111827]/35'
           }`}
@@ -248,7 +248,7 @@ export default function TransmissionStatusModal({
 
               {/* Telemetry Tag */}
               <span className={`font-mono text-[11px] font-semibold tracking-widest uppercase mb-2 ${accentText}`}>
-                {isSuccess ? '// TRANSMISSION_CONFIRMED' : '// TRANSMISSION_FAILED'}
+                {isSuccess ? '// UPLINK_ACK · DISPATCHED' : '// UPLINK_ERR · FAILED'}
               </span>
 
               {/* Heading */}
@@ -257,7 +257,7 @@ export default function TransmissionStatusModal({
                   isDark ? 'text-white' : 'text-[#111827]'
                 }`}
               >
-                {isSuccess ? 'Message Received' : 'Delivery Interrupted'}
+                {isSuccess ? 'Uplink Acknowledged' : 'Delivery Interrupted'}
               </h3>
 
               {/* Subtext */}
@@ -267,7 +267,7 @@ export default function TransmissionStatusModal({
                 }`}
               >
                 {isSuccess ? (
-                  "Thanks for reaching out. I'll get back to you soon."
+                  `Payload delivered to ${contactEmail || 'giridharun72@gmail.com'} — I'll follow up directly.`
                 ) : (
                   <>
                     {errorMessage || 'Unable to send right now. Please try again'}

@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['ESP32', 'LoRa (5–15 km)', 'AS5048A 14-Bit Encoder', 'Dual-Axis Pendulum', 'Telescopic Joint Meter', 'Wire Extensometer', 'Edge AI Classification', 'Solar + Supercapacitor'],
     summary:
-      'SIH 2026 shortlisted hardware architecture (PS ID: SIH26025, Team Neuronex): fixed solar + supercapacitor ESP32 nodes fusing a custom 0.01° dual-axis AS5048A pendulum, vibration sensing, and wire extensometer over offline LoRa (5–15 km) to an edge-AI mine risk dashboard (~₹20k target node cost).',
+      'SIH 2026 shortlisted hardware architecture (PS ID: SIH26025, Team Neuronex): solar + supercapacitor ESP32 nodes fusing a 0.01° dual-axis AS5048A magnetic encoder pendulum, MEMS vibration sensing, and wire extensometer telemetry over 5–15 km offline LoRa links to an edge-AI rock-deformation risk dashboard (~₹20k target node cost).',
     highlights: [
       'Custom 80 mm Dual-Axis Gravity Pendulum + AS5048A (14-bit): 0.01° resolution, ±0.05° accuracy, and zero silicon thermal drift paired with vibration sensing, telescopic joint meter & wire extensometer',
       'Offline LoRa Telemetry (5–15 km) & Edge-AI Classification: ESP32 base station classifies Normal, Vehicle, Watch & Critical states on a live map view with siren, strobe & local alerts',
@@ -280,7 +280,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['ESP32 DevKit V1', 'DS18B20', 'pH / Turbidity / Conductivity', 'BTS7960 Driver', '12V Pump & Relay', 'SIM800L GSM', '20×4 I2C LCD', 'Blynk Cloud'],
     summary:
-      'Automated portable ESP32 DevKit V1 dairy quality analyzer (40 × 25 × 20 cm) combining multi-sensor & chemical adulteration screening with BTS7960 pump fluid handling, 20×4 LCD UI, SIM800L SMS alerts, and Blynk cloud logging.',
+      "1st Prize winner at WHIZZHACK'26 (ESEC): portable ESP32 DevKit V1 dairy analyzer (40 × 25 × 20 cm) automating sample intake via BTS7960 H-bridge pump control, multi-parameter optical/electrochemical adulteration screening (DS18B20, pH, turbidity, conductivity), 20×4 I2C LCD diagnostics, SIM800L GSM alerts, and Blynk telemetry.",
     highlights: [
       'Engineered within a competitive 12-hour build sprint at WHIZZHACK’26 (ESEC), securing 1st Prize in Hardware Track',
       'Multi-parameter sensor array (DS18B20 temperature, pH GPIO34, turbidity GPIO35, conductivity GPIO32) targeting Fat, SNF, Density, Urea, Sucrose, and Detergent checks',
@@ -411,7 +411,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['ESP32', 'DHT11', 'MQ-135', 'Capacitive Moisture', 'Load Cell + HX711', 'Peltier + 12V Fan', '2-Channel Relay', '0.96" I2C OLED', 'Python Flask'],
     summary:
-      'Closed-loop ESP32 bio-preservation chamber (₹2,830 BOM) monitoring temperature, humidity, MQ-135 gas, moisture, and weight to automate Peltier cooling and predict seed viability.',
+      'Closed-loop ESP32 environmental control chamber (₹2,830 BOM) regulating Peltier thermal cooling and airflow from multi-sensor telemetry (DHT11, MQ-135 VOC/gas, capacitive moisture, HX711 + load cell mass tracking) with 0.96" I2C OLED status readouts and a Python Flask viability prediction backend.',
     highlights: [
       'Paddy seed trial validated at 29.7°C chamber (18.0°C target), 67.6% RH, 304 raw MQ-135 gas, SDI 3.81, and 3.15 mo estimated storage life (12.0 mo reference)',
       'Multi-sensor ESP32 closed-loop control automatically engaging Peltier cooling and 12V circulation fan via a 2-channel relay (GPIO5 & GPIO17)',
@@ -537,7 +537,7 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['LM35DZ (+10 mV/°C)', 'LM358N Dual Op-Amp', 'NE555P Timer', 'IRFZ44N MOSFET', '1N4007 Flyback', 'LM2596 / LM7805', 'Arduino Uno + SSD1306 (Passive)'],
     summary:
-      '100% autonomous analog closed-loop PWM controller (LM35, LM358 Rf = 94 kΩ, NE555 triangle ramp, IRFZ44N MOSFET) with hardware manual override and passive Arduino + OLED telemetry.',
+      'Autonomous analog closed-loop PWM motor controller on soldered dot-PCB—combining an LM35DZ sensor (+10 mV/°C), LM358N op-amp conditioning (Rf = 94 kΩ), NE555P triangle-wave ramp comparator, and IRFZ44N MOSFET power stage with 1N4007 flyback protection, hardware manual override, and passive Arduino + SSD1306 telemetry.',
     highlights: [
       'Pure analog closed-loop control scaling LM35 (+10 mV/°C) via LM358 (Rf = 94 kΩ, 1.67 V–3.33 V) against an NE555 ramp to drive an IRFZ44N MOSFET (RDS(on) ≈ 17.5 mΩ)',
       'Zero-latency switching with 1N4007 flyback protection and a 2-pin emergency gate-pull-down push button override',
@@ -762,99 +762,6 @@ export const PROJECTS: Project[] = [
     },
     iconName: 'Bus',
   },
-  {
-    id: 'olymbia-technologies',
-    title: 'Olymbia Technologies – Enterprise IoT & Engineering Showcase',
-    category: 'IoT & Web Platforms',
-    badge: 'Evoriea Skills Program · Live Web Build',
-    githubUrl: 'https://github.com/giridharun72-tech',
-    media: [
-      {
-        label: 'Enterprise Landing UI',
-        src: '/assets/projects/olymbia-ui.jpg',
-        type: 'image',
-        width: 1024,
-        height: 539,
-        caption: 'Olymbia Technologies campus visual & enterprise IoT showcase launched live at olympia.lovable.app during Day 3–4 of the Evoriea Skills program',
-      },
-      {
-        label: 'Evoriea Certificate',
-        src: '/certificates/evoriea-corporate-communication.png',
-        type: 'image',
-        width: 2924,
-        height: 2053,
-        caption: 'Certificate of Completion: Corporate Communication Mastery Program by Evoriea Skills (Bengaluru) awarded to Giridharun S (ECE B, MKCE)',
-      },
-    ],
-    stack: ['React', 'Tailwind CSS', 'Lovable AI Cloud', 'Corporate Brand Presentation'],
-    summary:
-      'Live dream-company web platform (olymbia.lovable.app) shipped instead of a static PPT during Day 3–4 of the 1-week Corporate Communication Mastery Program (Evoriea Skills, Bengaluru) at MKCE — ECE B.',
-    highlights: [
-      'Went beyond a standard slide deck on Day 3–4 of Evoriea Skills by shipping a live interactive site (olymbia.lovable.app) with Lovable AI',
-      'Produced cohesive dream-company visual identity assets: leadership portrait, business casual dress code poster, and the Olymbia Technologies campus visual',
-      'Linked SeedVault live telemetry directly into the corporate showcase and completed the Evoriea Skills Corporate Communication Mastery Program',
-    ],
-    liveLink: 'https://olymbia.lovable.app',
-    caseStudy: {
-      courseOrCode: 'Corporate Communication Mastery Program · Evoriea Skills (Bengaluru)',
-      dimensionsOrSpec: 'MKCE ECE B · Day 3–4 Dream-Company Live Build · olympia.lovable.app',
-      scopeTitle: 'Dream-Company Brand Launch & Live Enterprise IoT Showcase Built With Lovable AI',
-      architecture: [
-        {
-          stage: 'Live Web Delivery vs. Static PPT (Day 3–4)',
-          detail:
-            'Challenged to pitch a dream engineering company during Days 3–4 of the 1-week Evoriea Skills workshop at MKCE (ECE B), our team shipped an interactive React & Tailwind website at olympia.lovable.app using Lovable AI.',
-        },
-        {
-          stage: 'Corporate Identity & Visual Collateral',
-          detail:
-            'Crafted consistent organizational assets supporting the pitch: executive leadership portrait, business casual dress code policy poster, and the Olymbia Technologies architectural campus hero visual.',
-        },
-        {
-          stage: 'Hardware Ecosystem Integration',
-          detail:
-            'Connected the Olymbia enterprise navigation directly to live SeedVault environmental telemetry and embedded monitoring workflows to ground the corporate pitch in real hardware.',
-        },
-      ],
-      testResults: {
-        title: 'Program Deliverables & Presentation Verification',
-        columns: ['Deliverable', 'Format & Tooling', 'Verified Outcome'],
-        rows: [
-          {
-            condition: 'Dream-Company Showcase',
-            reading: 'olymbia.lovable.app (React + Tailwind + Lovable AI)',
-            outcome: 'Demonstrated live interactive product pages & SeedVault link in classroom pitch',
-          },
-          {
-            condition: 'Brand & Policy Visuals',
-            reading: 'Leadership portrait, business casual poster & campus render',
-            outcome: 'Unified corporate tone across team presentation and digital portal',
-          },
-          {
-            condition: 'Program Credential',
-            reading: 'Evoriea Skills (Arun Sundar, Bengaluru) · MKCE ECE B',
-            outcome: 'Awarded Certificate of Completion for Corporate Communication Mastery Program',
-          },
-        ],
-      },
-      resources: {
-        totalCost: '1-Week Intensive · MKCE (ECE B) + Evoriea Skills',
-        items: [
-          { category: 'Web Platform', item: 'Lovable AI + React + Tailwind CSS', specOrCost: 'olymbia.lovable.app' },
-          { category: 'Visual Collateral', item: 'Campus visual, leadership portrait & dress code poster', specOrCost: 'Day 3–4 Pitch Deck Replacement' },
-          { category: 'Certification', item: 'Evoriea Skills (Arun Sundar, Bengaluru)', specOrCost: 'Verified Certificate' },
-        ],
-      },
-      obstacles: [
-        {
-          stage: 'Standing Out Beyond Slide Decks Under Workshop Time Limits',
-          detail:
-            'Rapidly iterated layout copy, enterprise solution pillars, and live SeedVault navigation links using Lovable AI so the team could demo a deployed URL rather than static slides during Day 3–4 review.',
-        },
-      ],
-    },
-    iconName: 'Layers',
-  },
 ];
 
 export const ACADEMICS: AcademicRecord[] = [
@@ -870,7 +777,6 @@ export const ACADEMICS: AcademicRecord[] = [
     ],
     details: [
       'Register No.: 927625BEC076 · Bilingual Proficiency: English & Tamil',
-      'Affiliated to Anna University, Chennai | Accredited by NAAC with A Grade and NBA',
       'Specializing in Embedded Microcontrollers, Analog Electronics, Signal Processing, and IoT Systems',
       'Active participant in technical symposiums, hackathons, and departmental initiatives',
     ],
@@ -974,7 +880,6 @@ export const CERTIFICATIONS: Certification[] = [
     certificateImage: '/certificates/top-engineers-ml-2025.png',
     breakdown: [
       { label: 'Workshop Venue', value: 'IIT Madras Research Park' },
-      { label: 'Accreditation', value: 'ISO 9001:2015 / MSME' },
     ],
   },
   {
@@ -1012,61 +917,59 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: 'Microcontrollers & Hardware',
-    description: 'Embedded computation, radio frequency nodes, and prototyping',
+    title: 'Embedded Microcontrollers & RF',
+    description: 'Embedded computation, wireless telemetry modules, and hardware prototyping',
     skills: [
       { name: 'ESP32' },
       { name: 'ESP32-S3' },
       { name: 'NodeMCU ESP8266' },
       { name: 'Arduino Uno R3' },
-      { name: 'LoRa Modules (SX1276/78)' },
-      { name: 'Dot PCB Prototyping & Soldering' },
+      { name: 'LoRa (SX1276/78)' },
+      { name: 'SIM800L GSM' },
+      { name: 'Dot-PCB Prototyping & Soldering' },
     ],
   },
   {
-    title: 'Sensors, Analog & Power Electronics',
-    description: 'Analog signal conditioning, transducer arrays, and power switching',
+    title: 'Analog, Power & Sensors',
+    description: 'Signal conditioning, power stages, motor drivers, and sensor interfacing',
     skills: [
-      { name: 'SHT30-D' },
-      { name: 'DHT11 & DHT22' },
-      { name: 'DS18B20 1-Wire' },
-      { name: 'HC-SR04 Ultrasonic' },
-      { name: 'INA219 I2C Current Sensor' },
-      { name: 'ACS712 Hall Current' },
-      { name: 'MPU-6050 6-DoF IMU' },
-      { name: 'MQ-135 Gas Sensor' },
-      { name: 'LM35 Precision Temp' },
-      { name: 'IRFZ44N Power MOSFET' },
       { name: 'LM358 Dual Op-Amp' },
-      { name: 'NE555 Precision Timer' },
-      { name: 'LM7805 Linear Regulator' },
-      { name: 'LM2596 Step-Down Buck' },
+      { name: 'NE555 Timer' },
+      { name: 'IRFZ44N Power MOSFET' },
+      { name: 'LM7805 / LM2596 Regulators' },
+      { name: 'BTS7960 Motor Driver' },
+      { name: 'AS5048A Magnetic Encoder' },
+      { name: 'LM35 / DS18B20 / SHT30-D / DHT22' },
+      { name: 'INA219 / ACS712 Current' },
+      { name: 'MPU-6050 IMU' },
+      { name: 'MQ-135 / HC-SR04 / HX711' },
     ],
   },
   {
-    title: 'Firmware, Protocols & Languages',
-    description: 'Firmware programming, bus protocols, peripherals, and core querying',
+    title: 'Embedded Firmware & Protocols',
+    description: 'Low-level firmware, serial buses, timing peripherals, and interrupt handling',
     skills: [
+      { name: 'Embedded C' },
       { name: 'C' },
       { name: 'C++' },
-      { name: 'Embedded C' },
       { name: 'Python' },
       { name: 'I2C / UART / SPI' },
+      { name: '1-Wire' },
       { name: 'ADC & Hardware PWM' },
-      { name: 'Java (Core)' },
-      { name: 'SQL (Basics)' },
+      { name: 'Interrupts & Timers' },
     ],
   },
   {
-    title: 'Simulation, CAD & IoT Platforms',
-    description: 'Circuit simulation, PCB design, version control, and IoT telemetry platforms',
+    title: 'EDA, Simulation & IoT Backend',
+    description: 'PCB layout, circuit simulation, telemetry backends, and version control',
     skills: [
+      { name: 'KiCad / PCB CAD' },
       { name: 'MATLAB' },
-      { name: 'PCB CAD Design' },
+      { name: 'Multisim' },
       { name: 'Wokwi Digital Twin' },
-      { name: 'Multisim / Tinkercad' },
+      { name: 'Tinkercad' },
+      { name: 'Python Flask' },
       { name: 'Blynk IoT Cloud' },
-      { name: 'Python Flask (IoT Dashboards)' },
       { name: 'Git & GitHub' },
     ],
   },

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Briefcase, CheckCircle, FileText, Play } from 'lucide-react';
 import { INTERNSHIP } from '../data/portfolioData';
 import CertificateModal from './common/CertificateModal';
@@ -7,7 +6,6 @@ import TiltCard from './common/TiltCard';
 import { SectionGlassBacklight } from './common/ModalHudOverlay';
 import { GithubIcon } from './common/Icons';
 import SectionTransition from './common/SectionTransition';
-import { staggerContainerVariants, staggerItemVariants, VIEWPORT_CONFIG } from './common/sectionMotion';
 import { useTheme } from '../context/useTheme';
 
 export default function Internship() {
@@ -85,32 +83,8 @@ export default function Internship() {
                 </div>
               </div>
 
-              {/* Recognitions */}
-              <div className="flex flex-wrap gap-1.5 mb-5" style={{ transform: 'translateZ(20px)' }}>
-                {INTERNSHIP.recognitions.map((r) => (
-                  <span
-                    key={r}
-                    className={`real-glass-recessed text-[11px] rounded px-2.5 py-0.5 transition-colors ${
-                      isDark ? 'text-zinc-200' : 'text-[#111827]'
-                    }`}
-                  >
-                    {r}
-                  </span>
-                ))}
-              </div>
-
-              {/* Remarks */}
-              <p
-                className={`text-[13px] leading-relaxed mb-5 italic transition-colors ${
-                  isDark ? 'text-zinc-300' : 'text-[#374151]'
-                }`}
-                style={{ transform: 'translateZ(14px)' }}
-              >
-                &ldquo;{INTERNSHIP.remarks}&rdquo;
-              </p>
-
               {/* Certificate button */}
-              <div className="mb-6" style={{ transform: 'translateZ(22px)' }}>
+              <div className="mb-5" style={{ transform: 'translateZ(22px)' }}>
                 <button
                   type="button"
                   onClick={() => setShowCert(true)}
@@ -123,7 +97,7 @@ export default function Internship() {
                 </button>
               </div>
 
-              {/* Internship Code & Deliverables Footer Row */}
+              {/* Condensed 3-Bullet Technical Summary + Compact Deliverables Bar */}
               {INTERNSHIP.repos && INTERNSHIP.repos.length > 0 && (
                 <div
                   className={`pt-4 border-t transition-colors ${
@@ -134,85 +108,62 @@ export default function Internship() {
                   <span className={`block font-mono text-[11px] tracking-widest uppercase mb-3 ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
                     // INTERNSHIP CODE &amp; DELIVERABLES
                   </span>
-                  <motion.div
-                    variants={staggerContainerVariants}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={VIEWPORT_CONFIG}
-                    className="grid grid-cols-1 md:grid-cols-2 gap-3.5"
-                  >
-                    {INTERNSHIP.repos.map((repo) => (
-                      <motion.div
+
+                  <ul className={`space-y-2 mb-5 text-[13px] leading-relaxed list-disc pl-4 ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
+                    <li>
+                      Implemented ESP32/C++ ADC analog threshold polling (GPIO 34) to drive relay-switched irrigation pumps and hazardous gas alarm outputs (LED on GPIO 23, siren buzzer on GPIO 25).
+                    </li>
+                    <li>
+                      Interfaced DHT22 environmental sensing (GPIO 15) with an I2C 16×2 LCD (GPIO 21/22) and UART serial diagnostics for live telemetry logging.
+                    </li>
+                    <li>
+                      Engineered HC-SR04 ultrasonic proximity detection (GPIO 5/18) with timed relay actuation (GPIO 23) and software anti-flooding interlocks.
+                    </li>
+                  </ul>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    {INTERNSHIP.repos.map((repo, idx) => (
+                      <div
                         key={repo.label}
-                        variants={staggerItemVariants}
-                        className={`real-glass-recessed rounded-xl p-4 flex flex-col justify-between gap-3 transition-all duration-200 ${
-                          isDark
-                            ? 'hover:border-[#F59E0B]/60 hover:bg-white/[0.08] hover:shadow-[0_10px_28px_rgba(245,158,11,0.08)]'
-                            : 'hover:border-[#DC2626]/70 hover:bg-black/[0.05]'
+                        className={`real-glass-recessed inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-mono ${
+                          isDark ? 'text-zinc-200' : 'text-[#111827]'
                         }`}
                       >
-                        {/* Header: Bold task label on left, subtle C++ badge on right */}
-                        <div className="space-y-2">
-                          <div className="flex items-start justify-between gap-2">
-                            <h4
-                              className={`text-[13px] font-semibold leading-snug ${
-                                isDark ? 'text-zinc-100' : 'text-[#111827]'
-                              }`}
-                            >
-                              {repo.label}
-                            </h4>
-                            {repo.language && (
-                              <span
-                                className={`real-glass-recessed shrink-0 font-mono text-[10px] px-2 py-0.5 rounded ${
-                                  isDark ? 'text-zinc-200' : 'text-[#111827]'
-                                }`}
-                              >
-                                {repo.language}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Body: Concise description */}
-                          <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
-                            {repo.description}
-                          </p>
-                        </div>
-
-                        {/* Action Footer: Two compact links side by side */}
-                        <div className="flex flex-wrap items-center gap-2 pt-1">
-                          <a
-                            href={repo.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`real-glass-recessed inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
-                              isDark
-                                ? 'text-zinc-200 hover:border-[#F59E0B]/55 hover:bg-white/[0.09] hover:text-[#FBBF24]'
-                                : 'text-[#111827] hover:border-[#DC2626] hover:text-[#DC2626]'
-                            }`}
-                          >
-                            <GithubIcon className="h-3.5 w-3.5 shrink-0" />
-                            <span>Code</span>
-                          </a>
-
-                          {repo.wokwiUrl && repo.wokwiUrl.trim() !== '' && (
+                        <span className={isDark ? 'text-zinc-400' : 'text-[#374151]'}>
+                          T{idx + 1}:
+                        </span>
+                        <a
+                          href={repo.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={`${repo.label} — GitHub Code`}
+                          className={`inline-flex items-center gap-1 font-medium transition-colors cursor-pointer focus-amber ${
+                            isDark ? 'text-zinc-200 hover:text-[#FBBF24]' : 'text-[#111827] hover:text-[#DC2626]'
+                          }`}
+                        >
+                          <GithubIcon className="h-3 w-3 shrink-0" />
+                          <span>Code</span>
+                        </a>
+                        {repo.wokwiUrl && repo.wokwiUrl.trim() !== '' && (
+                          <>
+                            <span className={isDark ? 'text-zinc-600' : 'text-zinc-400'}>/</span>
                             <a
                               href={repo.wokwiUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-mono font-medium transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
-                                isDark
-                                  ? 'bg-[#F59E0B]/15 text-[#FBBF24] border-[#F59E0B]/40 hover:bg-[#F59E0B] hover:text-[#16171A]'
-                                  : 'bg-[#DC2626] text-white border-[#DC2626] hover:bg-[#B91C1C]'
+                              title={`${repo.label} — Wokwi Simulation`}
+                              className={`inline-flex items-center gap-1 font-medium transition-colors cursor-pointer focus-amber ${
+                                isDark ? 'text-[#FBBF24] hover:text-white' : 'text-[#DC2626] hover:text-[#991B1B]'
                               }`}
                             >
-                              <Play className="h-3 w-3 shrink-0 fill-current" />
+                              <Play className="h-2.5 w-2.5 shrink-0 fill-current" />
                               <span>Wokwi Sim</span>
                             </a>
-                          )}
-                        </div>
-                      </motion.div>
+                          </>
+                        )}
+                      </div>
                     ))}
-                  </motion.div>
+                  </div>
                 </div>
               )}
             </div>

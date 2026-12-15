@@ -261,7 +261,7 @@ export default function Contact() {
               <LocationGlassCard />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <SocialGlassLink
                 href={PERSONAL_INFO.github}
                 label="GitHub"
@@ -278,7 +278,6 @@ export default function Contact() {
                   </svg>
                 }
               />
-              <SocialGlassLink href={PERSONAL_INFO.iotHub} label="Olymbia" />
             </div>
           </div>
 

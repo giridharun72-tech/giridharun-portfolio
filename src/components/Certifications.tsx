@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, FileText } from 'lucide-react';
+import { Award, ExternalLink, FileText } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
 import type { Certification } from '../types';
 import CertificateModal from './common/CertificateModal';
@@ -15,6 +15,30 @@ interface CertModalData {
   pdfUrl?: string;
   verifyUrl?: string;
   title: string;
+}
+
+function renderLinkedText(text: string, isDark: boolean) {
+  const token = 'olymbia.lovable.app';
+  const idx = text.indexOf(token);
+  if (idx === -1) return text;
+  const before = text.slice(0, idx);
+  const after = text.slice(idx + token.length);
+  return (
+    <>
+      {before}
+      <a
+        href="https://olymbia.lovable.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`underline underline-offset-2 transition-colors focus-amber ${
+          isDark ? 'text-[#FBBF24] hover:text-white' : 'text-[#DC2626] hover:text-[#991B1B]'
+        }`}
+      >
+        {token}
+      </a>
+      {after}
+    </>
+  );
 }
 
 function CertCard({
@@ -65,7 +89,7 @@ function CertCard({
                 }`}
                 style={{ transform: 'translateZ(16px)' }}
               >
-                {cert.scoreOrDetails}
+                {renderLinkedText(cert.scoreOrDetails, isDark)}
               </p>
             )}
 
@@ -80,7 +104,21 @@ function CertCard({
                     }`}
                   >
                     <span className={`mr-1.5 ${isDark ? 'text-zinc-400' : 'text-[#374151]'}`}>{b.label}:</span>
-                    <span className={`font-mono font-medium ${isDark ? 'text-zinc-200' : 'text-[#111827]'}`}>{b.value}</span>
+                    {b.href ? (
+                      <a
+                        href={b.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`inline-flex items-center gap-1 font-mono font-medium underline underline-offset-2 transition-colors focus-amber ${
+                          isDark ? 'text-[#FBBF24] hover:text-white' : 'text-[#DC2626] hover:text-[#991B1B]'
+                        }`}
+                      >
+                        <span>{b.value}</span>
+                        <ExternalLink className="h-3 w-3 shrink-0" />
+                      </a>
+                    ) : (
+                      <span className={`font-mono font-medium ${isDark ? 'text-zinc-200' : 'text-[#111827]'}`}>{b.value}</span>
+                    )}
                   </div>
                 ))}
               </div>

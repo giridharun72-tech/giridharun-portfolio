@@ -130,6 +130,7 @@ export interface Certification {
   breakdown?: {
     label: string;
     value: string;
+    href?: string;
   }[];
 }
 

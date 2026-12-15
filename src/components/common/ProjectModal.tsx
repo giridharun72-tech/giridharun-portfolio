@@ -16,6 +16,7 @@ import {
 import { GithubIcon } from './Icons';
 import type { Project } from '../../types';
 import { STUDIO_EASE } from './sectionMotion';
+import { useTheme } from '../../context/useTheme';
 import {
   DEFAULT_GLASS_VARS,
   MODAL_BACKDROP_CLASSES,
@@ -40,6 +41,7 @@ interface ProjectModalProps {
 type CaseStudyTab = 'architecture' | 'testing' | 'resources' | 'obstacles';
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const { isDark } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
   const [activeMediaIdx, setActiveMediaIdx] = useState(0);
@@ -125,7 +127,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           role="dialog"
           aria-modal="true"
           aria-label={project.title}
-          className={MODAL_BACKDROP_CLASSES}
+          className={`${MODAL_BACKDROP_CLASSES} ${
+            isDark ? '' : '!bg-zinc-900/40'
+          }`}
         >
           <SectionGlassBacklight />
           <motion.div
@@ -134,18 +138,34 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {...panelMotion}
             style={DEFAULT_GLASS_VARS}
             onMouseMove={(e) => handleGlassPointerMove(e, modalRef, prefersReducedMotion)}
-            className={`${MODAL_SHELL_CLASSES} z-10 max-w-3xl w-full my-auto`}
+            className={`${MODAL_SHELL_CLASSES} ${
+              isDark ? 'text-zinc-100' : '!text-[#111827]'
+            } z-10 max-w-3xl w-full my-auto`}
             onClick={(e) => e.stopPropagation()}
           >
             <ModalHudOverlay />
 
             {/* Top Navigation Bar with Category, Badge & Close Button */}
-            <div className={MODAL_HEADER_CLASSES}>
+            <div
+              className={`${MODAL_HEADER_CLASSES} ${
+                isDark ? '' : '!border-black/10 !bg-black/[0.02]'
+              }`}
+            >
               <div className="flex flex-wrap items-center gap-2">
-                <span className={`${MODAL_RECESSED_CLASSES} text-[11px] font-mono tracking-wider uppercase rounded-md px-2.5 py-1 text-zinc-200 font-semibold`}>
+                <span
+                  className={`${MODAL_RECESSED_CLASSES} text-[11px] font-mono tracking-wider uppercase rounded-md px-2.5 py-1 font-semibold ${
+                    isDark ? 'text-zinc-200' : 'text-[#111827]'
+                  }`}
+                >
                   {project.category}
                 </span>
-                <span className="text-[11px] font-medium rounded-md px-2.5 py-1 border border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]">
+                <span
+                  className={`text-[11px] font-medium rounded-md px-2.5 py-1 border ${
+                    isDark
+                      ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]'
+                      : 'border-[#DC2626]/35 bg-[#DC2626]/10 text-[#DC2626]'
+                  }`}
+                >
                   {project.badge}
                 </span>
               </div>
@@ -153,7 +173,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className={MODAL_CLOSE_BTN_CLASSES}
+                className={`${MODAL_CLOSE_BTN_CLASSES} ${
+                  isDark
+                    ? ''
+                    : '!text-[#374151] hover:!text-[#DC2626] hover:!border-[#DC2626]/50 hover:!bg-[#DC2626]/10'
+                }`}
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -169,10 +193,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             >
               {/* Title & Summary */}
               <motion.div variants={itemVariants}>
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight leading-snug mb-2.5 text-white">
+                <h2
+                  className={`text-xl sm:text-2xl font-bold tracking-tight leading-snug mb-2.5 ${
+                    isDark ? 'text-white' : 'text-[#111827]'
+                  }`}
+                >
                   {project.title}
                 </h2>
-                <p className="text-[14px] leading-relaxed text-zinc-300/90">
+                <p
+                  className={`text-[14px] leading-relaxed ${
+                    isDark ? 'text-zinc-300/90' : 'text-[#374151]'
+                  }`}
+                >
                   {project.summary}
                 </p>
               </motion.div>
@@ -193,8 +225,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                               onClick={() => setActiveMediaIdx(idx)}
                               className={`modal-action-shimmer text-[11px] font-mono px-3 py-1 rounded-full border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                                 isActive
-                                  ? 'bg-[#F59E0B] text-[#16171A] border-[#F59E0B] font-semibold shadow-[0_0_14px_rgba(245,158,11,0.28)]'
-                                  : 'border-[#B9BDC3]/15 bg-white/[0.03] text-zinc-300 hover:text-white hover:border-[#B9BDC3]/35'
+                                  ? isDark
+                                    ? 'bg-[#F59E0B] text-[#16171A] border-[#F59E0B] font-semibold shadow-[0_0_14px_rgba(245,158,11,0.28)]'
+                                    : 'bg-[#DC2626] text-white border-[#DC2626] font-semibold shadow-sm'
+                                  : isDark
+                                  ? 'border-[#B9BDC3]/15 bg-white/[0.03] text-zinc-300 hover:text-white hover:border-[#B9BDC3]/35'
+                                  : 'border-black/12 bg-black/[0.03] text-[#374151] hover:text-[#111827] hover:border-black/25'
                               }`}
                             >
                               {item.label}
@@ -207,7 +243,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       <button
                         type="button"
                         onClick={() => setIsFullSize(true)}
-                        className={MODAL_SHIMMER_BTN_CLASSES}
+                        className={`${MODAL_SHIMMER_BTN_CLASSES} ${
+                          isDark
+                            ? ''
+                            : '!text-[#111827] hover:!border-black/25 hover:!bg-black/[0.06] hover:!text-black'
+                        }`}
                       >
                         <Maximize2 className="h-3 w-3" />
                         <span>View Full Size</span>
@@ -216,16 +256,26 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </div>
 
                   {/* 16:9 Centered Studio Showcase Container */}
-                  <div className={`${MODAL_RECESSED_CLASSES} relative aspect-video w-full rounded-xl overflow-hidden flex items-center justify-center p-2`}>
+                  <div
+                    className={`${MODAL_RECESSED_CLASSES} relative aspect-video w-full rounded-xl overflow-hidden flex items-center justify-center p-2 ${
+                      isDark
+                        ? ''
+                        : activeMedia?.blueprintInvert
+                        ? '!bg-zinc-900/95'
+                        : '!bg-zinc-100/90'
+                    }`}
+                  >
                     <PreviewFrameEffects reducedMotion={prefersReducedMotion} />
                     {/* Subtle Ambient Dark Studio Vignette */}
-                    <div
-                      className="pointer-events-none absolute inset-0 z-10"
-                      style={{
-                        background:
-                          'radial-gradient(ellipse at center, transparent 58%, rgba(9, 9, 11, 0.55) 100%)',
-                      }}
-                    />
+                    {(isDark || activeMedia?.blueprintInvert) && (
+                      <div
+                        className="pointer-events-none absolute inset-0 z-10"
+                        style={{
+                          background:
+                            'radial-gradient(ellipse at center, transparent 58%, rgba(9, 9, 11, 0.55) 100%)',
+                        }}
+                      />
+                    )}
 
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -267,15 +317,29 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                             />
                           )
                         ) : (
-                          /* Minimalist Dark Fallback Placeholder */
+                          /* Minimalist Fallback Placeholder */
                           <div className="relative z-20 flex flex-col items-center justify-center text-center p-6 space-y-2 select-none">
-                            <div className="p-3 rounded-full border border-[#B9BDC3]/15 bg-white/[0.03] text-zinc-400 mb-1">
+                            <div
+                              className={`p-3 rounded-full border mb-1 ${
+                                isDark
+                                  ? 'border-[#B9BDC3]/15 bg-white/[0.03] text-zinc-400'
+                                  : 'border-black/10 bg-black/[0.03] text-[#4B5563]'
+                              }`}
+                            >
                               <Cpu className="h-6 w-6" />
                             </div>
-                            <span className="font-mono text-xs uppercase tracking-wider font-semibold text-zinc-300">
+                            <span
+                              className={`font-mono text-xs uppercase tracking-wider font-semibold ${
+                                isDark ? 'text-zinc-300' : 'text-[#111827]'
+                              }`}
+                            >
                               {activeMedia?.label || 'Hardware Build Showcase'}
                             </span>
-                            <span className="text-[12px] text-zinc-500 max-w-sm">
+                            <span
+                              className={`text-[12px] max-w-sm ${
+                                isDark ? 'text-zinc-500' : 'text-[#4B5563]'
+                              }`}
+                            >
                               {activeMedia?.caption || 'Hardware photo / architecture diagram coming soon'}
                             </span>
                           </div>
@@ -286,7 +350,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
                   {/* Subtle Caption Bar */}
                   {activeMedia?.caption && !isMediaFailed && (
-                    <div className={`${MODAL_RECESSED_CLASSES} px-3 py-2 rounded-lg text-[12px] leading-snug text-zinc-200`}>
+                    <div
+                      className={`${MODAL_RECESSED_CLASSES} px-3 py-2 rounded-lg text-[12px] leading-snug ${
+                        isDark ? 'text-zinc-200' : 'text-[#111827]'
+                      }`}
+                    >
                       <span>{activeMedia.caption}</span>
                     </div>
                   )}
@@ -299,7 +367,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   variants={itemVariants}
                   role="tablist"
                   aria-label="Case study sections"
-                  className="flex flex-wrap gap-2 pb-2.5 border-b border-[#B9BDC3]/12"
+                  className={`flex flex-wrap gap-2 pb-2.5 border-b ${
+                    isDark ? 'border-[#B9BDC3]/12' : 'border-black/10'
+                  }`}
                 >
                   {tabList.map((tab) => {
                     const Icon = tab.icon;
@@ -313,8 +383,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                         onClick={() => setActiveTab(tab.id)}
                         className={`relative inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[12px] font-medium transition-colors duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                           selected
-                            ? 'border-transparent text-[#FBBF24] font-semibold'
-                            : `${MODAL_RECESSED_CLASSES} text-zinc-300 hover:text-white hover:border-[#F59E0B]/45`
+                            ? `border-transparent font-semibold ${
+                                isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'
+                              }`
+                            : `${MODAL_RECESSED_CLASSES} ${
+                                isDark
+                                  ? 'text-zinc-300 hover:text-white hover:border-[#F59E0B]/45'
+                                  : 'text-[#374151] hover:text-[#111827] hover:border-[#DC2626]/45'
+                              }`
                         }`}
                       >
                         {selected && (
@@ -326,7 +402,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                                 : { type: 'spring', stiffness: 420, damping: 32 }
                             }
                             aria-hidden="true"
-                            className="real-glass-recessed-active absolute inset-0 rounded-[7px] border border-[#F59E0B]/65 -z-0"
+                            className={`real-glass-recessed-active absolute inset-0 rounded-[7px] border -z-0 ${
+                              isDark ? 'border-[#F59E0B]/65' : 'border-[#DC2626]/55'
+                            }`}
                           />
                         )}
                         <Icon className="relative z-10 h-3.5 w-3.5 shrink-0" />
@@ -356,20 +434,32 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                           {caseStudy.courseOrCode && (
-                            <span className="text-[#FBBF24]">{caseStudy.courseOrCode}</span>
+                            <span className={isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'}>
+                              {caseStudy.courseOrCode}
+                            </span>
                           )}
                           {caseStudy.dimensionsOrSpec && (
-                            <span className="text-zinc-300">{caseStudy.dimensionsOrSpec}</span>
+                            <span className={isDark ? 'text-zinc-300' : 'text-[#374151]'}>
+                              {caseStudy.dimensionsOrSpec}
+                            </span>
                           )}
                         </div>
                         {caseStudy.scopeTitle && (
                           <div className="flex items-start gap-2 pt-1 text-[12px] leading-relaxed">
-                            <FileText className="h-4 w-4 shrink-0 mt-0.5 text-[#F59E0B]" />
+                            <FileText
+                              className={`h-4 w-4 shrink-0 mt-0.5 ${
+                                isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'
+                              }`}
+                            />
                             <div>
-                              <span className="font-mono text-[10px] uppercase tracking-wider block text-zinc-400">
+                              <span
+                                className={`font-mono text-[10px] uppercase tracking-wider block ${
+                                  isDark ? 'text-zinc-400' : 'text-[#4B5563]'
+                                }`}
+                              >
                                 System Specification & Scope
                               </span>
-                              <span className="text-zinc-200 font-medium">
+                              <span className={`font-medium ${isDark ? 'text-zinc-200' : 'text-[#111827]'}`}>
                                 “{caseStudy.scopeTitle}”
                               </span>
                             </div>
@@ -381,22 +471,42 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {caseStudy?.architecture && caseStudy.architecture.length > 0 && (
                       <div className="space-y-3">
                         <motion.div variants={itemVariants} className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
+                          <span
+                            className={`font-mono text-[11px] tracking-widest uppercase ${
+                              isDark ? 'text-zinc-300' : 'text-[#374151]'
+                            }`}
+                          >
                             // SYSTEM ARCHITECTURE &amp; SIGNAL CHAIN
                           </span>
-                          <span className="h-px flex-1 bg-[#B9BDC3]/12" />
+                          <span
+                            className={`h-px flex-1 ${
+                              isDark ? 'bg-[#B9BDC3]/12' : 'bg-black/10'
+                            }`}
+                          />
                         </motion.div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           {caseStudy.architecture.map((block, idx) => (
                             <motion.div
                               key={block.stage}
                               variants={itemVariants}
-                              className={`${MODAL_RECESSED_CLASSES} rounded-xl p-3.5 space-y-1 transition-colors duration-200 hover:border-[#F59E0B]/55 hover:bg-white/[0.08]`}
+                              className={`${MODAL_RECESSED_CLASSES} rounded-xl p-3.5 space-y-1 transition-colors duration-200 ${
+                                isDark
+                                  ? 'hover:border-[#F59E0B]/55 hover:bg-white/[0.08]'
+                                  : 'hover:border-[#DC2626]/55 hover:bg-black/[0.04]'
+                              }`}
                             >
-                              <div className="text-[11px] font-mono font-semibold uppercase tracking-wide text-[#FBBF24]">
+                              <div
+                                className={`text-[11px] font-mono font-semibold uppercase tracking-wide ${
+                                  isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'
+                                }`}
+                              >
                                 0{idx + 1}. {block.stage}
                               </div>
-                              <p className="text-[12.5px] leading-relaxed text-zinc-200">
+                              <p
+                                className={`text-[12.5px] leading-relaxed ${
+                                  isDark ? 'text-zinc-200' : 'text-[#1F2937]'
+                                }`}
+                              >
                                 {block.detail}
                               </p>
                             </motion.div>
@@ -408,10 +518,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {project.highlights && project.highlights.length > 0 && (
                       <div className="space-y-3">
                         <motion.div variants={itemVariants} className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
+                          <span
+                            className={`font-mono text-[11px] tracking-widest uppercase ${
+                              isDark ? 'text-zinc-300' : 'text-[#374151]'
+                            }`}
+                          >
                             // TECHNICAL HIGHLIGHTS
                           </span>
-                          <span className="h-px flex-1 bg-[#B9BDC3]/12" />
+                          <span
+                            className={`h-px flex-1 ${
+                              isDark ? 'bg-[#B9BDC3]/12' : 'bg-black/10'
+                            }`}
+                          />
                         </motion.div>
                         <ul className="space-y-2.5">
                           {project.highlights.map((highlight, idx) => (
@@ -420,8 +538,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                               variants={itemVariants}
                               className="flex items-start gap-2.5 text-[13px] leading-relaxed"
                             >
-                              <CheckCircle2 className="h-4 w-4 shrink-0 mt-0.5 text-[#F59E0B]" />
-                              <span className="text-zinc-200">{highlight}</span>
+                              <CheckCircle2
+                                className={`h-4 w-4 shrink-0 mt-0.5 ${
+                                  isDark ? 'text-[#F59E0B]' : 'text-[#DC2626]'
+                                }`}
+                              />
+                              <span className={isDark ? 'text-zinc-200' : 'text-[#1F2937]'}>
+                                {highlight}
+                              </span>
                             </motion.li>
                           ))}
                         </ul>
@@ -431,17 +555,29 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {/* Full Tech Stack Component Badges */}
                     <div className="space-y-3">
                       <motion.div variants={itemVariants} className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
+                        <span
+                          className={`font-mono text-[11px] tracking-widest uppercase ${
+                            isDark ? 'text-zinc-300' : 'text-[#374151]'
+                          }`}
+                        >
                           // HARDWARE, SENSORS &amp; SOFTWARE STACK
                         </span>
-                        <span className="h-px flex-1 bg-[#B9BDC3]/12" />
+                        <span
+                          className={`h-px flex-1 ${
+                            isDark ? 'bg-[#B9BDC3]/12' : 'bg-black/10'
+                          }`}
+                        />
                       </motion.div>
                       <div className="flex flex-wrap gap-2">
                         {project.stack.map((tech) => (
                           <motion.span
                             key={tech}
                             variants={itemVariants}
-                            className={`modal-action-shimmer ${MODAL_RECESSED_CLASSES} font-mono text-[11px] rounded-lg px-2.5 py-1 text-zinc-200 transition-colors duration-200 hover:border-[#F59E0B]/55 hover:bg-[#F59E0B]/15 hover:text-[#FBBF24]`}
+                            className={`modal-action-shimmer ${MODAL_RECESSED_CLASSES} font-mono text-[11px] rounded-lg px-2.5 py-1 transition-colors duration-200 ${
+                              isDark
+                                ? 'text-zinc-200 hover:border-[#F59E0B]/55 hover:bg-[#F59E0B]/15 hover:text-[#FBBF24]'
+                                : 'text-[#111827] hover:border-[#DC2626]/55 hover:bg-[#DC2626]/10 hover:text-[#DC2626]'
+                            }`}
                           >
                             {tech}
                           </motion.span>
@@ -463,10 +599,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     className="space-y-3"
                   >
                     <motion.div variants={itemVariants} className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
+                      <span
+                        className={`font-mono text-[11px] tracking-widest uppercase ${
+                          isDark ? 'text-zinc-300' : 'text-[#374151]'
+                        }`}
+                      >
                         // {caseStudy.testResults.title}
                       </span>
-                      <span className="h-px flex-1 bg-[#B9BDC3]/12" />
+                      <span
+                        className={`h-px flex-1 ${
+                          isDark ? 'bg-[#B9BDC3]/12' : 'bg-black/10'
+                        }`}
+                      />
                     </motion.div>
 
                     <motion.div
@@ -476,26 +620,46 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-[12.5px]">
                           <thead>
-                            <tr className="border-b border-[#B9BDC3]/12 bg-white/[0.04] font-mono text-[11px] uppercase tracking-wider text-zinc-300">
+                            <tr
+                              className={`border-b font-mono text-[11px] uppercase tracking-wider ${
+                                isDark
+                                  ? 'border-[#B9BDC3]/12 bg-white/[0.04] text-zinc-300'
+                                  : 'border-black/10 bg-black/[0.03] text-[#374151]'
+                              }`}
+                            >
                               <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[0]}</th>
                               <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[1]}</th>
                               <th className="px-4 py-2.5 font-semibold">{caseStudy.testResults.columns[2]}</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-white/[0.06]">
+                          <tbody className={`divide-y ${isDark ? 'divide-white/[0.06]' : 'divide-black/[0.07]'}`}>
                             {caseStudy.testResults.rows.map((row) => (
                               <motion.tr
                                 key={row.condition}
                                 variants={itemVariants}
-                                className="transition-colors hover:bg-white/[0.02]"
+                                className={`transition-colors ${
+                                  isDark ? 'hover:bg-white/[0.02]' : 'hover:bg-black/[0.02]'
+                                }`}
                               >
-                                <td className="px-4 py-3 font-medium whitespace-nowrap text-zinc-100">
+                                <td
+                                  className={`px-4 py-3 font-medium whitespace-nowrap ${
+                                    isDark ? 'text-zinc-100' : 'text-[#111827]'
+                                  }`}
+                                >
                                   {row.condition}
                                 </td>
-                                <td className="px-4 py-3 font-mono font-semibold text-[#FBBF24]">
+                                <td
+                                  className={`px-4 py-3 font-mono font-semibold ${
+                                    isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'
+                                  }`}
+                                >
                                   {row.reading}
                                 </td>
-                                <td className="px-4 py-3 leading-relaxed text-zinc-200">
+                                <td
+                                  className={`px-4 py-3 leading-relaxed ${
+                                    isDark ? 'text-zinc-200' : 'text-[#1F2937]'
+                                  }`}
+                                >
                                   {row.outcome}
                                 </td>
                               </motion.tr>
@@ -522,17 +686,31 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                       variants={itemVariants}
                       className="flex flex-wrap items-center justify-between gap-2"
                     >
-                      <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
+                      <span
+                        className={`font-mono text-[11px] tracking-widest uppercase ${
+                          isDark ? 'text-zinc-300' : 'text-[#374151]'
+                        }`}
+                      >
                         // RESOURCES, COMPONENTS &amp; BILL OF MATERIALS
                       </span>
                       {caseStudy.resources.totalCost && (
-                        <span className="font-mono text-[11px] font-semibold rounded-full px-3 py-1 border border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]">
+                        <span
+                          className={`font-mono text-[11px] font-semibold rounded-full px-3 py-1 border ${
+                            isDark
+                              ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#FBBF24]'
+                              : 'border-[#DC2626]/35 bg-[#DC2626]/10 text-[#DC2626]'
+                          }`}
+                        >
                           {caseStudy.resources.totalCost}
                         </span>
                       )}
                     </motion.div>
 
-                    <div className={`${MODAL_RECESSED_CLASSES} rounded-xl divide-y divide-white/[0.08]`}>
+                    <div
+                      className={`${MODAL_RECESSED_CLASSES} rounded-xl divide-y ${
+                        isDark ? 'divide-white/[0.08]' : 'divide-black/[0.08]'
+                      }`}
+                    >
                       {caseStudy.resources.items.map((res) => (
                         <motion.div
                           key={res.category + res.item}
@@ -540,14 +718,26 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                           className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5"
                         >
                           <div>
-                            <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-400 block">
+                            <span
+                              className={`font-mono text-[10px] uppercase tracking-wider block ${
+                                isDark ? 'text-zinc-400' : 'text-[#4B5563]'
+                              }`}
+                            >
                               {res.category}
                             </span>
-                            <span className="text-[13px] font-medium text-zinc-100">
+                            <span
+                              className={`text-[13px] font-medium ${
+                                isDark ? 'text-zinc-100' : 'text-[#111827]'
+                              }`}
+                            >
                               {res.item}
                             </span>
                           </div>
-                          <span className="font-mono text-[12px] sm:text-right shrink-0 text-[#FBBF24]">
+                          <span
+                            className={`font-mono text-[12px] sm:text-right shrink-0 ${
+                              isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'
+                            }`}
+                          >
                             {res.specOrCost}
                           </span>
                         </motion.div>
@@ -568,10 +758,18 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     className="space-y-3"
                   >
                     <motion.div variants={itemVariants} className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] tracking-widest text-zinc-300 uppercase">
+                      <span
+                        className={`font-mono text-[11px] tracking-widest uppercase ${
+                          isDark ? 'text-zinc-300' : 'text-[#374151]'
+                        }`}
+                      >
                         // OBSTACLES ADDRESSED &amp; ENGINEERING TRADE-OFFS
                       </span>
-                      <span className="h-px flex-1 bg-[#B9BDC3]/12" />
+                      <span
+                        className={`h-px flex-1 ${
+                          isDark ? 'bg-[#B9BDC3]/12' : 'bg-black/10'
+                        }`}
+                      />
                     </motion.div>
 
                     <div className="space-y-2.5">
@@ -579,12 +777,24 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                         <motion.div
                           key={item.stage}
                           variants={itemVariants}
-                          className={`${MODAL_RECESSED_CLASSES} rounded-xl p-4 space-y-1 transition-colors duration-200 hover:border-[#F59E0B]/55 hover:bg-white/[0.08]`}
+                          className={`${MODAL_RECESSED_CLASSES} rounded-xl p-4 space-y-1 transition-colors duration-200 ${
+                            isDark
+                              ? 'hover:border-[#F59E0B]/55 hover:bg-white/[0.08]'
+                              : 'hover:border-[#DC2626]/55 hover:bg-black/[0.04]'
+                          }`}
                         >
-                          <div className="text-[13px] font-semibold text-[#FBBF24]">
+                          <div
+                            className={`text-[13px] font-semibold ${
+                              isDark ? 'text-[#FBBF24]' : 'text-[#DC2626]'
+                            }`}
+                          >
                             {item.stage}
                           </div>
-                          <p className="text-[13px] leading-relaxed text-zinc-200">
+                          <p
+                            className={`text-[13px] leading-relaxed ${
+                              isDark ? 'text-zinc-200' : 'text-[#1F2937]'
+                            }`}
+                          >
                             {item.detail}
                           </p>
                         </motion.div>
@@ -596,14 +806,24 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             </motion.div>
 
             {/* Action Footer */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-3.5 sm:py-4 border-t border-[#B9BDC3]/12 bg-white/[0.02]">
+            <div
+              className={`relative z-10 flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-3.5 sm:py-4 border-t ${
+                isDark
+                  ? 'border-[#B9BDC3]/12 bg-white/[0.02]'
+                  : 'border-black/10 bg-black/[0.02]'
+              }`}
+            >
               <div className="flex flex-wrap items-center gap-3">
                 {/* GitHub Button */}
                 <a
                   href={githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="modal-action-shimmer inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold border border-[#B9BDC3]/18 bg-white/[0.05] text-zinc-200 hover:border-[#B9BDC3]/40 hover:bg-white/[0.1] hover:text-white transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber"
+                  className={`modal-action-shimmer inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold border transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                    isDark
+                      ? 'border-[#B9BDC3]/18 bg-white/[0.05] text-zinc-200 hover:border-[#B9BDC3]/40 hover:bg-white/[0.1] hover:text-white'
+                      : 'border-black/15 bg-black/[0.04] text-[#111827] hover:border-black/30 hover:bg-black/[0.08]'
+                  }`}
                 >
                   <GithubIcon className="h-3.5 w-3.5" />
                   <span>GitHub Repository</span>
@@ -615,7 +835,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={project.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="modal-action-shimmer inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] shadow-[0_0_20px_rgba(245,158,11,0.28)] hover:shadow-[0_0_26px_rgba(251,191,36,0.42)] transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber"
+                    className={`modal-action-shimmer inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                      isDark
+                        ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] shadow-[0_0_20px_rgba(245,158,11,0.28)] hover:shadow-[0_0_26px_rgba(251,191,36,0.42)]'
+                        : 'bg-[#DC2626] text-white hover:bg-[#B91C1C] shadow-sm'
+                    }`}
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Launch Live Demo</span>
@@ -626,7 +850,11 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="modal-action-shimmer text-[12px] font-medium px-4 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.05] transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber"
+                className={`modal-action-shimmer text-[12px] font-medium px-4 py-2 rounded-lg transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
+                  isDark
+                    ? 'text-zinc-300 hover:text-white hover:bg-white/[0.05]'
+                    : 'text-[#374151] hover:text-[#111827] hover:bg-black/[0.05]'
+                }`}
               >
                 Close
               </button>

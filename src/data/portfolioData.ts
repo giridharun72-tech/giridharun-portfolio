@@ -909,7 +909,7 @@ export const CERTIFICATIONS: Certification[] = [
     certificateImage: '/certificates/evoriea-corporate-communication.png',
     breakdown: [
       { label: 'Facilitator', value: 'Arun Sundar · Evoriea Skills (Bengaluru)' },
-      { label: 'Live Deliverable', value: 'Olymbia Technologies (olymbia.lovable.app)' },
+      { label: 'Live Deliverable', value: 'Olymbia Technologies (olymbia.lovable.app)', href: 'https://olymbia.lovable.app' },
       { label: 'Cohort & Institution', value: 'ECE B · M. Kumarasamy College of Engineering' },
     ],
   },

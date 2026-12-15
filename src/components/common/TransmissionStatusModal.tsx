@@ -105,7 +105,7 @@ export default function TransmissionStatusModal({
           role="dialog"
           aria-modal="true"
           aria-live={isSuccess ? 'polite' : 'assertive'}
-          aria-label={isSuccess ? 'Uplink Acknowledged' : 'Uplink Failed'}
+          aria-label={isSuccess ? 'Signal Logged' : 'Uplink Failed'}
           className={`fixed inset-0 z-[9200] flex items-center justify-center p-4 backdrop-blur-sm cursor-pointer ${
             isDark ? 'bg-black/62' : 'bg-[#111827]/35'
           }`}
@@ -257,7 +257,7 @@ export default function TransmissionStatusModal({
                   isDark ? 'text-white' : 'text-[#111827]'
                 }`}
               >
-                {isSuccess ? 'Uplink Acknowledged' : 'Delivery Interrupted'}
+                {isSuccess ? 'Signal Logged' : 'Delivery Interrupted'}
               </h3>
 
               {/* Subtext */}
@@ -267,7 +267,7 @@ export default function TransmissionStatusModal({
                 }`}
               >
                 {isSuccess ? (
-                  `Payload delivered to ${contactEmail || 'giridharun72@gmail.com'} — I'll follow up directly.`
+                  `Routed directly to ${contactEmail || 'giridharun72@gmail.com'} (MKCE ECE). I check messages between lab and study blocks and will reply soon.`
                 ) : (
                   <>
                     {errorMessage || 'Unable to send right now. Please try again'}
@@ -297,7 +297,7 @@ export default function TransmissionStatusModal({
                     : 'bg-[#DC2626] text-white hover:bg-[#B91C1C] shadow-sm'
                 }`}
               >
-                {isSuccess ? 'Done' : 'Close'}
+                {isSuccess ? 'Acknowledge' : 'Close'}
               </button>
             </div>
 

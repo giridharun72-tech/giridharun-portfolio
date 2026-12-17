@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { X, Download, ExternalLink, FileText } from 'lucide-react';
@@ -36,7 +36,6 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const prefersReducedMotion = useReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
   const isMobileDevice = useSyncExternalStore(emptySubscribe, getIsMobileClient, getIsMobileServer);
-  const [iframeFailed, setIframeFailed] = useState(false);
 
   const handleBackdrop = useCallback(
     (e: React.MouseEvent) => {
@@ -127,11 +126,7 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <a
                   href={RESUME_PDF_URL}
                   download={RESUME_DOWNLOAD_FILENAME}
-                  className={`modal-action-shimmer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] sm:text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
-                    isDark
-                      ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] shadow-[0_0_16px_rgba(245,158,11,0.28)]'
-                      : 'bg-[#DC2626] text-white hover:bg-[#B91C1C] shadow-sm'
-                  }`}
+                  className="modal-action-shimmer inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] sm:text-[12px] font-semibold bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] shadow-[0_0_16px_rgba(245,158,11,0.28)] transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber"
                 >
                   <Download className="h-3.5 w-3.5 shrink-0" />
                   <span>Download PDF</span>
@@ -179,28 +174,71 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 className={`${MODAL_RECESSED_CLASSES} relative flex-1 min-h-0 rounded-xl overflow-hidden p-1`}
               >
                 <PreviewFrameEffects reducedMotion={prefersReducedMotion} />
-                {!isMobileDevice && !iframeFailed && (
+                {!isMobileDevice && (
                   <div className="hidden md:block w-full">
-                    <iframe
-                      src={`${RESUME_PDF_URL}#view=FitH`}
-                      title="Giridharun S Resume PDF"
-                      onError={() => setIframeFailed(true)}
-                      className="w-full h-[78vh] border-0 bg-white rounded-b-2xl"
-                    />
+                    <object
+                      data={`${RESUME_PDF_URL}#view=FitH`}
+                      type="application/pdf"
+                      aria-label="Giridharun S Resume PDF"
+                      className="w-full h-[76vh] bg-white rounded-b-2xl block"
+                    >
+                      <div className="flex flex-col items-center justify-center gap-4 p-8 text-center min-h-[320px]">
+                        <div
+                          className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
+                            isDark
+                              ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FBBF24]'
+                              : 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#B45309]'
+                          }`}
+                        >
+                          <FileText className="h-6 w-6" />
+                        </div>
+                        <div className="space-y-1 max-w-sm">
+                          <p className={`text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-[#111827]'}`}>
+                            Inline PDF preview is unavailable in this browser
+                          </p>
+                          <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
+                            Open the resume in a new tab or download the PDF directly.
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap items-center justify-center gap-2.5">
+                          <a
+                            href={RESUME_PDF_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer focus-amber ${
+                              isDark
+                                ? 'border-white/20 bg-white/[0.06] text-zinc-100 hover:border-[#F59E0B]/60 hover:text-[#FBBF24]'
+                                : 'border-black/15 bg-black/[0.04] text-[#111827] hover:border-[#F59E0B] hover:text-[#B45309]'
+                            }`}
+                          >
+                            <ExternalLink className="h-3.5 w-3.5" />
+                            <span>Open in New Tab</span>
+                          </a>
+                          <a
+                            href={RESUME_PDF_URL}
+                            download={RESUME_DOWNLOAD_FILENAME}
+                            className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] transition-colors cursor-pointer focus-amber"
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                            <span>Download PDF</span>
+                          </a>
+                        </div>
+                      </div>
+                    </object>
                   </div>
                 )}
 
-                {/* Mobile / Fallback Card */}
+                {/* Mobile Fallback Card */}
                 <div
                   className={`${
-                    isMobileDevice || iframeFailed ? 'flex' : 'flex md:hidden'
+                    isMobileDevice ? 'flex' : 'flex md:hidden'
                   } flex-col items-center justify-center gap-4 p-6 text-center`}
                 >
                   <div
                     className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
                       isDark
                         ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FBBF24]'
-                        : 'border-[#DC2626]/35 bg-[#DC2626]/10 text-[#DC2626]'
+                        : 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#B45309]'
                     }`}
                   >
                     <FileText className="h-6 w-6" />
@@ -221,20 +259,16 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                       className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer focus-amber ${
                         isDark
                           ? 'border-white/20 bg-white/[0.06] text-zinc-100 hover:border-[#F59E0B]/60 hover:text-[#FBBF24]'
-                          : 'border-black/15 bg-black/[0.04] text-[#111827] hover:border-[#DC2626] hover:text-[#DC2626]'
+                          : 'border-black/15 bg-black/[0.04] text-[#111827] hover:border-[#F59E0B] hover:text-[#B45309]'
                       }`}
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
-                      <span>Open PDF</span>
+                      <span>Open in New Tab</span>
                     </a>
                     <a
                       href={RESUME_PDF_URL}
                       download={RESUME_DOWNLOAD_FILENAME}
-                      className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer focus-amber ${
-                        isDark
-                          ? 'bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24]'
-                          : 'bg-[#DC2626] text-white hover:bg-[#B91C1C]'
-                      }`}
+                      className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] transition-colors cursor-pointer focus-amber"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Download PDF</span>

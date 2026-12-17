@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, useReducedMotion } from 'framer-motion';
-import { Download } from 'lucide-react';
+import { FileText } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { useTheme } from '../../context/useTheme';
 import ThemeToggle from '../common/ThemeToggle';
 import DayHardwareBackground from '../common/DayHardwareBackground';
 import PcbCircuitBackground from '../PcbCircuitBackground';
+import ResumeModal from '../common/ResumeModal';
+import { RESUME_OPEN_EVENT } from '../common/resumeEvents';
 
 interface StudioCockpitFrameProps {
   children: React.ReactNode;
@@ -25,6 +27,13 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
   const [time, setTime] = useState<string>('');
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+
+  useEffect(() => {
+    const onOpenResume = () => setResumeOpen(true);
+    window.addEventListener(RESUME_OPEN_EVENT, onOpenResume);
+    return () => window.removeEventListener(RESUME_OPEN_EVENT, onOpenResume);
+  }, []);
 
   // Scroll progression bar along the frame
   const prefersReducedMotion = useReducedMotion();
@@ -180,19 +189,19 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   </div>
                 )}
 
-                <a
-                  href="/assets/giridharun_resume.pdf"
-                  download="Giridharun_S_Resume.pdf"
-                  aria-label="Download Resume PDF"
+                <button
+                  type="button"
+                  onClick={() => setResumeOpen(true)}
+                  aria-label="View Resume"
                   className={`hidden sm:inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber cta-lift ${
                     isDark
                       ? 'border-[#F59E0B]/60 bg-[#F59E0B]/16 text-[#FBBF24] shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_4px_14px_rgba(245,158,11,0.18)] hover:bg-[#F59E0B] hover:text-[#16171A] hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_0_24px_rgba(245,158,11,0.34)]'
                       : 'border-[#DC2626] bg-[#DC2626] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_4px_14px_rgba(220,38,38,0.22)] hover:bg-[#B91C1C] hover:border-[#B91C1C] hover:shadow-[0_6px_18px_rgba(220,38,38,0.32)]'
                   }`}
                 >
-                  <Download className="h-3.5 w-3.5 shrink-0" />
+                  <FileText className="h-3.5 w-3.5 shrink-0" />
                   <span>Resume</span>
-                </a>
+                </button>
 
                 {/* Minimal Icon-Only Theme Toggle at Far Right */}
                 <ThemeToggle />
@@ -249,19 +258,22 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
                   );
                 })}
                 <div className={`mt-2 flex items-center justify-between gap-3 border-t pt-3 ${isDark ? 'border-white/15' : 'border-[#111827]/12'}`}>
-                  <a
-                    href="/assets/giridharun_resume.pdf"
-                    download="Giridharun_S_Resume.pdf"
-                    onClick={() => setMobileOpen(false)}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      setResumeOpen(true);
+                    }}
+                    aria-label="View Resume"
                     className={`inline-flex min-h-[44px] items-center gap-2 rounded-full border px-4 py-2 text-[13px] font-semibold transition-all duration-150 ease-out active:scale-95 active:duration-[50ms] active:ease-linear motion-reduce:active:scale-100 cursor-pointer focus-amber ${
                       isDark
                         ? 'border-[#F59E0B]/60 bg-[#F59E0B]/16 text-[#FBBF24] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] hover:bg-[#F59E0B] hover:text-[#16171A]'
                         : 'border-[#DC2626] bg-[#DC2626] text-white hover:bg-[#B91C1C]'
                     }`}
                   >
-                    <Download className="h-4 w-4 shrink-0" />
+                    <FileText className="h-4 w-4 shrink-0" />
                     <span>Resume</span>
-                  </a>
+                  </button>
                   {time && (
                     <span className={`font-mono text-[11px] ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
                       {time}
@@ -280,6 +292,8 @@ export default function StudioCockpitFrame({ children }: StudioCockpitFrameProps
         {/* ─── Main Viewport Canvas Container ─── */}
         <div className="relative z-10">{children}</div>
       </div>
+
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }

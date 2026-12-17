@@ -142,4 +142,32 @@ describe('Portfolio UI smoke tests', () => {
 
     vi.unstubAllGlobals();
   });
+
+  it('opens ResumeModal from View Resume buttons and only exposes download inside the viewer', async () => {
+    render(<App initialPath="/" />);
+
+    const resumeButtons = screen.getAllByRole('button', { name: /View Resume/i });
+    expect(resumeButtons.length).toBeGreaterThanOrEqual(3);
+
+    fireEvent.click(resumeButtons[0]);
+
+    const dialog = await screen.findByRole('dialog', { name: /Giridharun S — Resume/i });
+    expect(dialog).toBeInTheDocument();
+
+    const downloadLinks = within(dialog).getAllByRole('link', { name: /Download PDF/i });
+    expect(downloadLinks.length).toBeGreaterThanOrEqual(1);
+    expect(downloadLinks[0]).toHaveAttribute('href', '/assets/giridharun_resume.pdf');
+    expect(downloadLinks[0]).toHaveAttribute('download', 'Giridharun_S_Resume.pdf');
+
+    const newTabLinks = within(dialog).getAllByRole('link', { name: /Open in New Tab/i });
+    expect(newTabLinks.length).toBeGreaterThanOrEqual(1);
+    expect(newTabLinks[0]).toHaveAttribute('href', '/assets/giridharun_resume.pdf');
+    expect(newTabLinks[0]).toHaveAttribute('target', '_blank');
+    expect(newTabLinks[0]).toHaveAttribute('rel', 'noopener noreferrer');
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: /Giridharun S — Resume/i })).not.toBeInTheDocument();
+    });
+  }, 15000);
 });

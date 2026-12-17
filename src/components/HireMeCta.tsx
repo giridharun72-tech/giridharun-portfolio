@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Check, Copy, Download } from 'lucide-react';
+import { ArrowRight, Check, Copy, FileText } from 'lucide-react';
+import { openResumeModal } from './common/resumeEvents';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
 import { useTheme } from '../context/useTheme';
@@ -134,10 +135,10 @@ export default function HireMeCta() {
             )}
           </button>
 
-          {/* Secondary Glass Pill: Download Resume */}
+          {/* Secondary Glass Pill: View Resume */}
           <MagneticButton
-            href="/assets/giridharun_resume.pdf"
-            download="Giridharun_S_Resume.pdf"
+            onClick={openResumeModal}
+            ariaLabel="View Resume"
             className={`real-glass-card rounded-full px-5 py-3.5 text-[13px] font-medium transition-all duration-300 ${
               isDark
                 ? 'text-zinc-200 hover:text-[#FBBF24] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
@@ -145,8 +146,8 @@ export default function HireMeCta() {
             }`}
           >
             <span className="flex items-center gap-2">
-              <Download className="h-4 w-4" />
-              Download Resume
+              <FileText className="h-4 w-4" />
+              View Resume
             </span>
           </MagneticButton>
         </div>

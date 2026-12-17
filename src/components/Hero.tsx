@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { Download, MapPin, Trophy } from 'lucide-react';
+import { FileText, MapPin, Trophy } from 'lucide-react';
+import { openResumeModal } from './common/resumeEvents';
 import { PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
 import MagneticButton from './common/MagneticButton';
 import ProfilePortrait from './common/ProfilePortrait';
@@ -149,8 +150,8 @@ export default function Hero() {
               className="flex flex-wrap items-center gap-3 mb-8"
             >
               <MagneticButton
-                href="/assets/giridharun_resume.pdf"
-                download="Giridharun_S_Resume.pdf"
+                onClick={openResumeModal}
+                ariaLabel="View Resume"
                 wrapperClassName="cta-lift"
                 className={`min-h-[44px] rounded-full px-6 py-3 text-[13px] font-bold transition-all duration-300 ${
                   isDark
@@ -159,8 +160,8 @@ export default function Hero() {
                 }`}
               >
                 <span className="flex items-center gap-2">
-                  <Download className="h-4 w-4 shrink-0" />
-                  Download Resume
+                  <FileText className="h-4 w-4 shrink-0" />
+                  View Resume
                 </span>
               </MagneticButton>
 

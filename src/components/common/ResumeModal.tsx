@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { X, Download, ExternalLink, FileText } from 'lucide-react';
@@ -25,17 +25,154 @@ interface ResumeModalProps {
 const RESUME_PDF_URL = '/assets/giridharun_resume.pdf';
 const RESUME_DOWNLOAD_FILENAME = 'Giridharun_S_Resume.pdf';
 
-const emptySubscribe = () => () => {};
-const getIsMobileClient = () =>
-  typeof navigator !== 'undefined' &&
-  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-const getIsMobileServer = () => false;
+function ResumePdfCanvas({ isDark }: { isDark: boolean }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+
+  useEffect(() => {
+    let cancelled = false;
+    let destroyTask: (() => Promise<void>) | undefined;
+
+    (async () => {
+      try {
+        const pdfjsLib = await import('pdfjs-dist');
+        const workerModule = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
+        pdfjsLib.GlobalWorkerOptions.workerSrc = workerModule.default;
+
+        const loadingTask = pdfjsLib.getDocument({ url: RESUME_PDF_URL });
+        destroyTask = () => loadingTask.destroy();
+        const pdf = await loadingTask.promise;
+
+        if (cancelled || !containerRef.current) return;
+        const container = containerRef.current;
+        container.replaceChildren();
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const containerWidth = Math.max(container.clientWidth || 760, 320);
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum += 1) {
+          const page = await pdf.getPage(pageNum);
+          if (cancelled) return;
+
+          const baseViewport = page.getViewport({ scale: 1 });
+          const displayScale = containerWidth / baseViewport.width;
+          const viewport = page.getViewport({ scale: displayScale * dpr });
+
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            throw new Error('Canvas 2D context unavailable');
+          }
+
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+          canvas.style.width = '100%';
+          canvas.style.height = 'auto';
+          canvas.className = 'block rounded-lg bg-white shadow-md';
+
+          await page.render({ canvasContext: ctx, canvas, viewport }).promise;
+          if (cancelled) return;
+          container.appendChild(canvas);
+        }
+
+        if (!cancelled) {
+          setStatus('ready');
+        }
+      } catch {
+        if (!cancelled) {
+          setStatus('error');
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      if (destroyTask) {
+        void destroyTask().catch(() => {});
+      }
+    };
+  }, []);
+
+  return (
+    <div className="relative w-full">
+      {status === 'loading' && (
+        <div
+          aria-label="Loading resume preview"
+          className={`flex flex-col gap-3 rounded-lg p-5 sm:p-6 min-h-[380px] border ${
+            isDark ? 'border-[#27272A] bg-[#16171A]' : 'border-zinc-200 bg-white'
+          }`}
+        >
+          <div className={`h-5 w-44 rounded animate-pulse ${isDark ? 'bg-zinc-800' : 'bg-zinc-200'}`} />
+          <div className={`h-3 w-72 rounded animate-pulse ${isDark ? 'bg-zinc-800/80' : 'bg-zinc-200/80'}`} />
+          <div className={`mt-3 h-28 w-full rounded-lg animate-pulse ${isDark ? 'bg-zinc-800/60' : 'bg-zinc-100'}`} />
+          <div className={`h-24 w-full rounded-lg animate-pulse ${isDark ? 'bg-zinc-800/60' : 'bg-zinc-100'}`} />
+          <div className={`h-24 w-full rounded-lg animate-pulse ${isDark ? 'bg-zinc-800/60' : 'bg-zinc-100'}`} />
+        </div>
+      )}
+
+      <div
+        ref={containerRef}
+        className={`flex flex-col gap-3 ${status === 'ready' ? 'block' : 'hidden'}`}
+      />
+
+      {status === 'error' && (
+        <div
+          className={`flex flex-col items-center justify-center gap-4 rounded-xl border p-6 sm:p-8 text-center min-h-[280px] ${
+            isDark
+              ? 'border-[#27272A] bg-[#16171A] text-zinc-100'
+              : 'border-zinc-200 bg-white text-[#111827]'
+          }`}
+        >
+          <div
+            className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
+              isDark
+                ? 'border-[#F59E0B]/50 bg-[#27272A] text-[#FBBF24]'
+                : 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-[#B45309]'
+            }`}
+          >
+            <FileText className="h-6 w-6" />
+          </div>
+          <div className="space-y-1.5 max-w-sm">
+            <p className={`text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-[#111827]'}`}>
+              Giridharun S — Core ECE &amp; Embedded Resume (1 Page)
+            </p>
+            <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
+              Preview could not be rendered inline in this environment. Open the PDF in a new tab or download it directly.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={RESUME_PDF_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer focus-amber ${
+                isDark
+                  ? 'border-zinc-700 bg-[#27272A] text-zinc-100 hover:border-[#F59E0B]/70 hover:text-[#FBBF24]'
+                  : 'border-zinc-300 bg-zinc-100 text-[#111827] hover:border-[#F59E0B] hover:text-[#B45309]'
+              }`}
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              <span>Open in New Tab</span>
+            </a>
+            <a
+              href={RESUME_PDF_URL}
+              download={RESUME_DOWNLOAD_FILENAME}
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] transition-colors cursor-pointer focus-amber"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Download PDF</span>
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   const { isDark } = useTheme();
   const prefersReducedMotion = useReducedMotion();
   const modalRef = useRef<HTMLDivElement>(null);
-  const isMobileDevice = useSyncExternalStore(emptySubscribe, getIsMobileClient, getIsMobileServer);
 
   const handleBackdrop = useCallback(
     (e: React.MouseEvent) => {
@@ -162,118 +299,20 @@ export default function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               </div>
             </div>
 
-            {/* PDF Viewer Area */}
+            {/* PDF Canvas Viewer Area */}
             <motion.div
               variants={containerVariants}
               initial="hidden"
               animate="show"
-              className="relative z-10 flex-1 min-h-0 flex flex-col p-3 sm:p-4"
+              className="relative z-10 flex-1 min-h-0 overflow-y-auto p-3 sm:p-4"
             >
               <motion.div
                 variants={itemVariants}
-                className={`${MODAL_RECESSED_CLASSES} relative flex-1 min-h-0 rounded-xl overflow-hidden p-1`}
+                className={`${MODAL_RECESSED_CLASSES} relative rounded-xl overflow-hidden p-2 sm:p-3`}
               >
                 <PreviewFrameEffects reducedMotion={prefersReducedMotion} />
-                {!isMobileDevice && (
-                  <div className="hidden md:block w-full">
-                    <object
-                      data={`${RESUME_PDF_URL}#view=FitH`}
-                      type="application/pdf"
-                      aria-label="Giridharun S Resume PDF"
-                      className="w-full h-[76vh] bg-white rounded-b-2xl block"
-                    >
-                      <div className="flex flex-col items-center justify-center gap-4 p-8 text-center min-h-[320px]">
-                        <div
-                          className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
-                            isDark
-                              ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FBBF24]'
-                              : 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#B45309]'
-                          }`}
-                        >
-                          <FileText className="h-6 w-6" />
-                        </div>
-                        <div className="space-y-1 max-w-sm">
-                          <p className={`text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-[#111827]'}`}>
-                            Inline PDF preview is unavailable in this browser
-                          </p>
-                          <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
-                            Open the resume in a new tab or download the PDF directly.
-                          </p>
-                        </div>
-                        <div className="flex flex-wrap items-center justify-center gap-2.5">
-                          <a
-                            href={RESUME_PDF_URL}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer focus-amber ${
-                              isDark
-                                ? 'border-white/20 bg-white/[0.06] text-zinc-100 hover:border-[#F59E0B]/60 hover:text-[#FBBF24]'
-                                : 'border-black/15 bg-black/[0.04] text-[#111827] hover:border-[#F59E0B] hover:text-[#B45309]'
-                            }`}
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                            <span>Open in New Tab</span>
-                          </a>
-                          <a
-                            href={RESUME_PDF_URL}
-                            download={RESUME_DOWNLOAD_FILENAME}
-                            className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] transition-colors cursor-pointer focus-amber"
-                          >
-                            <Download className="h-3.5 w-3.5" />
-                            <span>Download PDF</span>
-                          </a>
-                        </div>
-                      </div>
-                    </object>
-                  </div>
-                )}
-
-                {/* Mobile Fallback Card */}
-                <div
-                  className={`${
-                    isMobileDevice ? 'flex' : 'flex md:hidden'
-                  } flex-col items-center justify-center gap-4 p-6 text-center`}
-                >
-                  <div
-                    className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
-                      isDark
-                        ? 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-[#FBBF24]'
-                        : 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-[#B45309]'
-                    }`}
-                  >
-                    <FileText className="h-6 w-6" />
-                  </div>
-                  <div className="space-y-1 max-w-sm">
-                    <p className={`text-sm font-semibold ${isDark ? 'text-zinc-100' : 'text-[#111827]'}`}>
-                      Giridharun S — Core ECE &amp; Embedded Resume (1 Page)
-                    </p>
-                    <p className={`text-xs leading-relaxed ${isDark ? 'text-zinc-300' : 'text-[#374151]'}`}>
-                      Open the PDF in your browser viewer or download a copy directly.
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-center gap-2.5">
-                    <a
-                      href={RESUME_PDF_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-xs font-semibold transition-colors cursor-pointer focus-amber ${
-                        isDark
-                          ? 'border-white/20 bg-white/[0.06] text-zinc-100 hover:border-[#F59E0B]/60 hover:text-[#FBBF24]'
-                          : 'border-black/15 bg-black/[0.04] text-[#111827] hover:border-[#F59E0B] hover:text-[#B45309]'
-                      }`}
-                    >
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      <span>Open in New Tab</span>
-                    </a>
-                    <a
-                      href={RESUME_PDF_URL}
-                      download={RESUME_DOWNLOAD_FILENAME}
-                      className="inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold bg-[#F59E0B] text-[#16171A] hover:bg-[#FBBF24] transition-colors cursor-pointer focus-amber"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      <span>Download PDF</span>
-                    </a>
-                  </div>
+                <div className="relative z-10">
+                  <ResumePdfCanvas isDark={isDark} />
                 </div>
               </motion.div>
             </motion.div>

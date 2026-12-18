@@ -92,6 +92,7 @@ export const PROJECTS: Project[] = [
     title: 'NEURONEX — AI-Enabled Mine Subsidence Monitoring & Early Warning System',
     category: 'Hardware & IoT',
     badge: 'SIH 2026 Shortlisted · PS ID: SIH26025 · Team NEURONEX',
+    featuredLabel: 'Lead',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -138,6 +139,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     stack: ['ESP32', 'LoRa (5–15 km)', 'AS5048A 14-Bit Encoder', 'Dual-Axis Pendulum', 'Telescopic Joint Meter', 'Wire Extensometer', 'Edge AI Classification', 'Solar + Supercapacitor'],
+    cardSummary:
+      'Solar ESP32 nodes fusing 0.01° AS5048A pendulum tilt & crack telemetry over 5–15 km LoRa links to an edge-AI mine risk dashboard.',
     summary:
       'SIH 2026 shortlisted hardware architecture (PS ID: SIH26025, Team NEURONEX): solar + supercapacitor ESP32 nodes fusing a 0.01° dual-axis AS5048A magnetic encoder pendulum, MEMS vibration sensing, and wire extensometer telemetry over 5–15 km offline LoRa links to an edge-AI rock-deformation risk dashboard (~₹20k target node cost).',
     highlights: [
@@ -234,6 +237,7 @@ export const PROJECTS: Project[] = [
     title: 'Automated Portable Milk Quality & Adulteration Detection System (MilkScan AI)',
     category: 'Hardware & IoT',
     badge: "1st Prize Winner · WHIZZHACK'26 (ESEC)",
+    featuredLabel: 'Featured',
     // Paste your exact GitHub repository URL below when published:
     githubUrl: 'https://github.com/giridharun72-tech',
     media: [
@@ -279,6 +283,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     stack: ['ESP32 DevKit V1', 'DS18B20', 'pH / Turbidity / Conductivity', 'BTS7960 Driver', '12V Pump & Relay', 'SIM800L GSM', '20×4 I2C LCD', 'Blynk Cloud'],
+    cardSummary:
+      'Portable ESP32 dairy analyzer automating pump intake, optical/pH adulterant checks, 20×4 LCD readouts, and GSM/Blynk alerts.',
     summary:
       "1st Prize winner at WHIZZHACK'26 (ESEC): portable ESP32 DevKit V1 dairy analyzer (40 × 25 × 20 cm) automating sample intake via BTS7960 H-bridge pump control, multi-parameter optical/electrochemical adulteration screening (DS18B20, pH, turbidity, conductivity), 20×4 I2C LCD diagnostics, SIM800L GSM alerts, and Blynk telemetry.",
     highlights: [
@@ -410,6 +416,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     stack: ['ESP32', 'DHT11', 'MQ-135', 'Capacitive Moisture', 'Load Cell + HX711', 'Peltier + 12V Fan', '2-Channel Relay', '0.96" I2C OLED', 'Python Flask'],
+    cardSummary:
+      'Closed-loop ESP32 Peltier preservation chamber (₹2,830 BOM) tracking gas, moisture & mass with OLED readouts and Flask viability alerts.',
     summary:
       'Closed-loop ESP32 environmental control chamber (₹2,830 BOM) regulating Peltier thermal cooling and airflow from multi-sensor telemetry (DHT11, MQ-135 VOC/gas, capacitive moisture, HX711 + load cell mass tracking) with 0.96" I2C OLED status readouts and a Python Flask viability prediction backend.',
     highlights: [
@@ -536,6 +544,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     stack: ['LM35DZ (+10 mV/°C)', 'LM358N Dual Op-Amp', 'NE555P Timer', 'IRFZ44N MOSFET', '1N4007 Flyback', 'LM2596 / LM7805', 'Arduino Uno + SSD1306 (Passive)'],
+    cardSummary:
+      'Zero-MCU analog PWM fan controller using LM35, LM358, NE555 ramp comparator, and IRFZ44N MOSFET with passive OLED telemetry.',
     summary:
       'Autonomous analog closed-loop PWM motor controller on soldered dot-PCB—combining an LM35DZ sensor (+10 mV/°C), LM358N op-amp conditioning (Rf = 94 kΩ), NE555P triangle-wave ramp comparator, and IRFZ44N MOSFET power stage with 1N4007 flyback protection, hardware manual override, and passive Arduino + SSD1306 telemetry.',
     highlights: [
@@ -668,6 +678,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     stack: ['Java 17/21', 'Spring Boot', 'Spring Data JPA', 'STOMP WebSockets', 'MySQL 8.0', 'Leaflet.js', 'HTML5 Geolocation'],
+    cardSummary:
+      'Spring Boot transit platform using smartphone A-GPS telemetry, Haversine ETAs, STOMP WebSockets, and BCU signal-loss fallback.',
     summary:
       'Full-stack Java Spring Boot transit tracking and ticketing platform using driver smartphone A-GPS telemetry, Haversine ETA prediction, STOMP WebSockets, and BCU signal-loss fallback.',
     highlights: [

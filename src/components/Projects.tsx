@@ -113,6 +113,8 @@ function ProjectCard({
   const { isDark } = useTheme();
   const [isCardHovered, setIsCardHovered] = useState(false);
   const githubHref = project.githubUrl || project.githubLink;
+  const visibleStack = project.stack.slice(0, 4);
+  const hiddenStackCount = project.stack.length - visibleStack.length;
 
   return (
     <motion.div
@@ -130,13 +132,26 @@ function ProjectCard({
         <div>
           {/* Badge & Quick Links */}
           <div className="flex items-start justify-between gap-3 mb-4" style={{ transform: 'translateZ(20px)' }}>
-            <span
-              className={`real-glass-recessed inline-block text-[11px] font-medium rounded-md px-2.5 py-1 leading-tight transition-colors ${
-                isDark ? 'text-zinc-200' : 'text-[#111827]'
-              }`}
-            >
-              {project.badge}
-            </span>
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+              {project.featuredLabel && (
+                <span
+                  className={`inline-block text-[10px] font-mono font-semibold uppercase tracking-wider rounded-md px-2 py-1 leading-tight border ${
+                    isDark
+                      ? 'border-[#F59E0B]/55 bg-[#F59E0B]/18 text-[#FBBF24]'
+                      : 'border-[#DC2626]/40 bg-[#DC2626]/10 text-[#DC2626]'
+                  }`}
+                >
+                  {project.featuredLabel}
+                </span>
+              )}
+              <span
+                className={`real-glass-recessed inline-block text-[11px] font-medium rounded-md px-2.5 py-1 leading-tight transition-colors ${
+                  isDark ? 'text-zinc-200' : 'text-[#111827]'
+                }`}
+              >
+                {project.badge}
+              </span>
+            </div>
 
             {/* Quick Action Icons (Top-Right) */}
             <div className="flex items-center gap-2 shrink-0">
@@ -197,20 +212,20 @@ function ProjectCard({
 
           {/* Summary */}
           <p
-            className={`text-[13px] leading-relaxed mb-4 transition-colors ${
+            className={`text-[13px] leading-relaxed mb-4 line-clamp-2 transition-colors ${
               isDark ? 'text-zinc-300' : 'text-[#374151]'
             }`}
             style={{ transform: 'translateZ(14px)' }}
           >
-            {project.summary}
+            {project.cardSummary || project.summary}
           </p>
         </div>
 
         {/* Stack & Details Trigger Footer */}
         <div className="space-y-4 pt-2">
-          {/* Tech Stack Pills */}
+          {/* Tech Stack Pills (capped to 4 for scannability; full BOM/stack in Case Study modal) */}
           <div className="flex flex-wrap gap-1.5" style={{ transform: 'translateZ(20px)' }}>
-            {project.stack.map((tech) => (
+            {visibleStack.map((tech) => (
               <span
                 key={tech}
                 className={`real-glass-recessed text-[11px] rounded px-2 py-0.5 transition-colors ${
@@ -222,6 +237,15 @@ function ProjectCard({
                 {tech}
               </span>
             ))}
+            {hiddenStackCount > 0 && (
+              <span
+                className={`real-glass-recessed text-[11px] font-mono rounded px-2 py-0.5 ${
+                  isDark ? 'text-zinc-400' : 'text-[#4B5563]'
+                }`}
+              >
+                +{hiddenStackCount}
+              </span>
+            )}
           </div>
 
           {/* Subtle View Details Action Indicator */}

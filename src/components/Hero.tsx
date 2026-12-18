@@ -168,10 +168,10 @@ export default function Hero() {
               <MagneticButton
                 href="#projects"
                 wrapperClassName="cta-lift"
-                className={`min-h-[44px] rounded-full border-2 px-6 py-3 text-[13px] font-semibold backdrop-blur-md transition-all duration-300 ${
+                className={`min-h-[44px] rounded-full border px-5 py-3 text-[13px] font-medium backdrop-blur-md transition-all duration-300 ${
                   isDark
-                    ? 'border-[#F59E0B]/75 bg-transparent text-[#F59E0B] hover:border-[#FBBF24] hover:bg-[#F59E0B]/10 hover:text-[#FBBF24] hover:shadow-[0_0_24px_rgba(245,158,11,0.28)]'
-                    : 'border-[#DC2626] bg-transparent text-[#DC2626] hover:border-[#B91C1C] hover:bg-[#DC2626]/8 hover:text-[#B91C1C]'
+                    ? 'border-white/20 bg-white/[0.03] text-zinc-200 hover:border-[#F59E0B]/55 hover:bg-white/[0.06] hover:text-[#FBBF24]'
+                    : 'border-black/15 bg-black/[0.02] text-[#111827] hover:border-[#DC2626]/55 hover:bg-black/[0.04] hover:text-[#DC2626]'
                 }`}
               >
                 <span>See my work</span>
@@ -181,10 +181,10 @@ export default function Hero() {
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`real-glass-card min-h-[44px] rounded-full px-5 py-3 text-[13px] font-medium transition-all duration-300 ${
+                className={`min-h-[44px] rounded-full border px-4 py-3 text-[13px] font-medium transition-all duration-300 ${
                   isDark
-                    ? 'text-zinc-200 hover:text-[#FBBF24] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'text-[#111827] hover:text-[#DC2626]'
+                    ? 'border-white/12 bg-white/[0.02] text-zinc-300 hover:border-white/25 hover:text-[#FBBF24]'
+                    : 'border-black/10 bg-black/[0.015] text-[#374151] hover:border-black/25 hover:text-[#DC2626]'
                 }`}
               >
                 <span className="flex items-center gap-2">
@@ -197,10 +197,10 @@ export default function Hero() {
                 href={PERSONAL_INFO.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`real-glass-card min-h-[44px] rounded-full px-5 py-3 text-[13px] font-medium transition-all duration-300 ${
+                className={`min-h-[44px] rounded-full border px-4 py-3 text-[13px] font-medium transition-all duration-300 ${
                   isDark
-                    ? 'text-zinc-200 hover:text-[#FBBF24] hover:shadow-[0_0_20px_rgba(245,158,11,0.28)]'
-                    : 'text-[#111827] hover:text-[#DC2626]'
+                    ? 'border-white/12 bg-white/[0.02] text-zinc-300 hover:border-white/25 hover:text-[#FBBF24]'
+                    : 'border-black/10 bg-black/[0.015] text-[#374151] hover:border-black/25 hover:text-[#DC2626]'
                 }`}
               >
                 <span className="flex items-center gap-2">

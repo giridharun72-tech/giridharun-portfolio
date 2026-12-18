@@ -48,7 +48,9 @@ export interface Project {
   title: string;
   category: 'Hardware & IoT' | 'Analog Electronics' | 'IoT & Web Platforms';
   badge: string;
+  featuredLabel?: string;
   stack: string[];
+  cardSummary?: string;
   summary: string;
   highlights?: string[];
   caseStudy?: ProjectCaseStudy;

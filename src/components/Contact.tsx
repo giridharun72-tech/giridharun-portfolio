@@ -13,11 +13,13 @@ import { useTheme } from '../context/useTheme';
 function CopyField({
   label,
   value,
+  href,
   icon: Icon,
   showCopiedText = false,
 }: {
   label: string;
   value: string;
+  href?: string;
   icon: React.ComponentType<{ className?: string }>;
   showCopiedText?: boolean;
 }) {
@@ -44,9 +46,20 @@ function CopyField({
       <Icon className="relative z-10 h-4 w-4 text-[var(--text-muted)] shrink-0" />
       <div className="relative z-10 flex-1 min-w-0">
         <span className="text-[11px] text-[var(--text-muted)] block">{label}</span>
-        <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-100' : 'text-[#111827] font-medium'}`}>
-          {value}
-        </span>
+        {href ? (
+          <a
+            href={href}
+            className={`text-[13px] font-mono truncate block hover:underline underline-offset-2 transition-colors focus-amber ${
+              isDark ? 'text-zinc-100 hover:text-[#FBBF24]' : 'text-[#111827] hover:text-[#DC2626] font-medium'
+            }`}
+          >
+            {value}
+          </a>
+        ) : (
+          <span className={`text-[13px] font-mono truncate block ${isDark ? 'text-zinc-100' : 'text-[#111827] font-medium'}`}>
+            {value}
+          </span>
+        )}
       </div>
       <button
         type="button"
@@ -257,7 +270,13 @@ export default function Contact() {
           {/* Left Column: Direct Contact Cards & Links */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-4 h-full">
             <div className="space-y-4">
-              <CopyField label="Email" value={PERSONAL_INFO.email} icon={Mail} showCopiedText />
+              <CopyField
+                label="Email"
+                value={PERSONAL_INFO.email}
+                href={`mailto:${PERSONAL_INFO.email}`}
+                icon={Mail}
+                showCopiedText
+              />
               <LocationGlassCard />
             </div>
 
@@ -405,6 +424,11 @@ export default function Contact() {
                       </>
                     )}
                   </button>
+
+                  <p className={`text-[11.5px] leading-relaxed ${isDark ? 'text-zinc-400' : 'text-[#4B5563]'}`}>
+                    Replies typically within 24 hours. Sent directly to{' '}
+                    <span className="font-mono">{PERSONAL_INFO.email}</span> — never shared or used for marketing.
+                  </p>
 
                   {status === 'success' && (
                     <div
